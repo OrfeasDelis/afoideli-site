@@ -169,7 +169,7 @@ function afoideli_catpage_route( $request ) {
 	$page = isset( $match[4] ) ? (int) $match[4] : 1;
 	// Later pages are the products', …/products/page/2; of a category that lists its collections alone they are its own, …/page/2 (D-228).
 	$by_model = in_array( $match[1], AFOIDELI_LCAT_BY_MODEL, true );
-	// The mirrors have both: their models' and their collections' (D-229).
+	// The mirrors have both: their models' and their collections' (D-230).
 	$by_kind = in_array( $match[1], AFOIDELI_LCAT_BY_KIND, true );
 	if ( isset( $match[4] ) && ( 1 === $page || ( ! $by_kind && $by_model === ( '' !== $match[3] ) ) ) ) {
 		return null;

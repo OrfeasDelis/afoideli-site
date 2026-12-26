@@ -1,4 +1,4 @@
-// The mirrors (D-229) on a real WordPress: the published catalogue, one collection and its printed codes, with nothing to
+// The mirrors (D-230) on a real WordPress: the published catalogue, one collection and its printed codes, with nothing to
 // choose; then the invented mirrors of tests/fixtures/mirrors.mjs, imported, filtered, paged and withdrawn; and nothing of
 // the design's samples anywhere. tests/wp/run.mjs runs it.
 import { spawnSync } from "node:child_process";
@@ -147,7 +147,7 @@ export default async function mirrors({ ROOT, check, read, write, get, wp, impor
   check("the sitemap holds the category's path and no selection", /categories\\?\/mirrors/.test(sitemap) && !/line=|view=/.test(sitemap), sitemap.slice(-300));
 
   // Each address they leave gets its redirect, as a withdrawn record's must.
-  const redirects = Object.keys(files).filter((file) => !file.startsWith("brands/")).flatMap((file) => ["", "/en"].map((root) => ({ from: `${root}/${file.slice(0, -5)}`, to: `${root}/categories/mirrors` })));
+  const redirects = Object.keys(files).flatMap((file) => ["", "/en"].map((root) => ({ from: `${root}/${file.slice(0, -5)}`, to: `${root}/${file.startsWith("brands/") ? "brands" : "categories/mirrors"}` })));
   write("site/redirects.json", [...read("site/redirects.json"), ...redirects]);
   for (const file of Object.keys(files)) unlinkSync(join(dir, file));
   check("withdrawn, they leave the category and the menu", wp(["afd", "retire", "--max=120", `--dir=${dir}`]).ok && importAll().ok && /mi-lone/.test((await get("/categories/mirrors/")).html) && !/zz-mirror|mirrors\/\?line=/.test((await get("/categories/mirrors/")).html) && (await get("/collections/zz-mirror-duo/")).status !== 200);

@@ -93,7 +93,7 @@ const AFOIDELI_LISTING_PIECES = array(
 		'part'        => array( 'el' => 'Μίκτες, διανομείς και εξαρτήματα', 'en' => 'Mixers, diverters and parts' ),
 		'accessory'   => array( 'el' => 'Αξεσουάρ μπάνιου', 'en' => 'Bathroom accessories' ),
 	),
-	// The menu, the line under the opener and the address of the mirrors say these, in this order (D-229).
+	// The menu, the line under the opener and the address of the mirrors say these, in this order (D-230).
 	'mirrors'   => array(
 		'wall'       => array( 'el' => 'Τοίχου', 'en' => 'Wall mirrors' ),
 		'ceiling'    => array( 'el' => 'Οροφής', 'en' => 'Ceiling mirrors' ),
@@ -103,7 +103,7 @@ const AFOIDELI_LISTING_PIECES = array(
 	),
 );
 
-/** What the mirrors are filtered by beside their kind, maker and collection, in the filters' order (D-229). */
+/** What the mirrors are filtered by beside their kind, maker and collection, in the filters' order (D-230). */
 const AFOIDELI_LISTING_MIRRORS = array(
 	'shape' => array(
 		'round'     => array( 'el' => 'Στρογγυλό', 'en' => 'Round' ),
@@ -307,7 +307,7 @@ function afoideli_listing_tap_families( array $record ): array {
 }
 
 /**
- * The versions of a mirror as its record documents them (D-229): one for each entry of `mirror.versions`, what the entry
+ * The versions of a mirror as its record documents them (D-230): one for each entry of `mirror.versions`, what the entry
  * says over what holds of the whole mirror; one alone where it lists none. A trait nobody states is left out of it.
  *
  * @param array $record A product, or a collection without products.
@@ -330,7 +330,7 @@ function afoideli_listing_mirror_versions( array $record ): array {
 }
 
 /**
- * The one kind a mirror is listed under (D-229), from its evidence: a cabinet, then a shelf of its own, then a decorative
+ * The one kind a mirror is listed under (D-230), from its evidence: a cabinet, then a shelf of its own, then a decorative
  * piece, else how every version that says so is mounted. "" where that names none or more than one: it stands in All.
  *
  * @param array $record A product, or a collection without products.

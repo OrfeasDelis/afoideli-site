@@ -9,10 +9,11 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
-## D-229 · 2026-12-26 · Mirrors on the tiles' page, by kind and by what the maker documents
+## D-230 · 2026-12-26 · Mirrors on the tiles' page, by kind and by what the maker documents
 
 **Decided by the owner**, by merging the design of #158 and in his build brief of 26 December 2026: "Same navigation and layout as tiles, normalize
 categories and filters as well." And: "Use Collage and additional official mirror references for this design only." Merging the pull request approves the build.
+The number D-229 is that of the accessories' build (#160), open at the same time.
 
 It replaces D-216 for the mirrors' category page alone. The fourteen primary categories, the furniture catalogue and every other category stay.
 

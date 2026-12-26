@@ -1,6 +1,6 @@
 <?php
 /**
- * The main element of the mirrors (docs/design/pages/CATALOGUE_CATEGORY.md, D-229), printed from afoideli_mirrors_model()
+ * The main element of the mirrors (docs/design/pages/CATALOGUE_CATEGORY.md, D-230), printed from afoideli_mirrors_model()
  * (inc/catalogue-mirrors.php) on the tiles category's markup, which its sheet and its script work on: the opener, the line
  * of kinds with the filters and the two views, the filters when asked, the cards, the makers and the band. Each part is
  * printed only where it offers something. Without script the page is complete: links and a GET form the server answers.

@@ -407,7 +407,7 @@ html:has(.cm-panel[open]) { overflow: hidden; }
   .sb .tl-tools { gap: 4px; }
 }
 
-/* ---- The mirrors (D-229), on the tiles category's sheet: the models' squares, the filters in four columns, one collection alone. */
+/* ---- The mirrors (D-230), on the tiles category's sheet: the models' squares, the filters in four columns, one collection alone. */
 .mi .td-picture.ad-media--empty { background-color: var(--img-contain-bg); background-image: radial-gradient(circle, var(--color-placeholder-dot) 1.25px, transparent 1.5px); background-size: 16px 16px; }
 .mi .td-picture .ad-media__msg { font-size: 13px; }
 .mi .tl-line[hidden] { display: none; }

@@ -65,7 +65,7 @@ const AFOIDELI_LCAT_BY_MAKER = array( 'parquet' );
 const AFOIDELI_LCAT_BY_MODEL = array( 'shading' );
 
 /**
- * The categories listed by collection and by model under kinds of their own (D-229): the kinds and the filters are
+ * The categories listed by collection and by model under kinds of their own (D-230): the kinds and the filters are
  * AFOIDELI_LISTING_PIECES and AFOIDELI_LISTING_MIRRORS, a model's rows its documented versions, a collection's rows those of its models.
  */
 const AFOIDELI_LCAT_BY_KIND = array( 'mirrors' );
@@ -160,7 +160,7 @@ function afoideli_lcat_open_widths( array $record ): array {
 }
 
 /**
- * The rows a mirror is filtered by (D-229): one for each documented version, with its kind, maker and collection, so that
+ * The rows a mirror is filtered by (D-230): one for each documented version, with its kind, maker and collection, so that
  * every choice is met by one version of one model. A trait its maker does not state is in no row.
  *
  * @param array  $record  A record with its `mirror`, or without.
@@ -683,7 +683,7 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 	);
 	$order    = is_int( $record['order'] ?? null ) || is_float( $record['order'] ?? null ) ? $record['order'] : null;
 
-	// A collection of mirrors without a model of its own stands among the models too, as a collection (D-229).
+	// A collection of mirrors without a model of its own stands among the models too, as a collection (D-230).
 	if ( 'reference' === $kind ) {
 		if ( array() === array_intersect( afoideli_listing_categories( $record ), AFOIDELI_LCAT_BY_KIND ) || array() !== ( $context['collections'][ $record['id'] ]['mirrors'][ $lang ] ?? array() ) ) {
 			return null;
@@ -806,7 +806,7 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 	if ( $by_kind ) {
 		$picture = afoideli_lcat_cleared( $record, $lang );
 	}
-	// Of a category under kinds of its own a choice's sample is its key, the same in both languages, as its address says it (D-229).
+	// Of a category under kinds of its own a choice's sample is its key, the same in both languages, as its address says it (D-230).
 	$row     = array( 'maker' => array( $by_kind ? array( $brand_id, $brand['name'], $brand_id ) : array( $brand_id, $brand['name'] ) ) );
 	if ( '' !== $set ) {
 		$row['set'] = array( $by_kind ? array( $set, $parent['name'], $set ) : array( $set, $parent['name'] ) );
@@ -910,12 +910,12 @@ function afoideli_lcat_rank( array $members, string $lang ): array {
 return array(
 	'family'    => 'catalogue-category',
 	'category'  => 'all',
-	'version'   => 7,
+	'version'   => 8,
 	'page_type' => 'list',
 	'kinds'     => array(
 		'collection' => 'collection',
 		'product'    => 'product',
-		// A collection of mirrors with no model of its own, among the models (D-229). No other category has one.
+		// A collection of mirrors with no model of its own, among the models (D-230). No other category has one.
 		'reference'  => 'collection',
 	),
 	'facets'    => array(
@@ -963,10 +963,10 @@ return array(
 				'en' => 'Dimensions',
 			),
 		),
-		// What a mirror is filtered by (D-229): each row is one documented version. The page orders the choices as
+		// What a mirror is filtered by (D-230): each row is one documented version. The page orders the choices as
 		// AFOIDELI_LISTING_MIRRORS does.
 		'shape'  => array(
-			'id'         => 6,
+			'id'         => 11,
 			'order'      => 'text',
 			'count_kind' => 'product',
 			'label'      => array(
@@ -975,7 +975,7 @@ return array(
 			),
 		),
 		'mount'  => array(
-			'id'         => 7,
+			'id'         => 12,
 			'order'      => 'text',
 			'count_kind' => 'product',
 			'label'      => array(
@@ -984,7 +984,7 @@ return array(
 			),
 		),
 		'light'  => array(
-			'id'         => 8,
+			'id'         => 13,
 			'order'      => 'text',
 			'count_kind' => 'product',
 			'label'      => array(
@@ -993,7 +993,7 @@ return array(
 			),
 		),
 		'frame'  => array(
-			'id'         => 9,
+			'id'         => 14,
 			'order'      => 'text',
 			'count_kind' => 'product',
 			'label'      => array(
@@ -1002,7 +1002,7 @@ return array(
 			),
 		),
 		'width'  => array(
-			'id'         => 10,
+			'id'         => 15,
 			'order'      => 'text',
 			'count_kind' => 'product',
 			'label'      => array(

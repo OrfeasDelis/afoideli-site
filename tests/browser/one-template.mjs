@@ -85,7 +85,7 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
   await page.close();
 }
 
-// The codes a maker prints of a whole collection alone (D-229): listed as printed, one marked, none an article.
+// The codes a maker prints of a whole collection alone (D-230): listed as printed, one marked, none an article.
 {
   const page = await open("/collections/antonio-lupi-collage/?cod=collage353w#references");
   assert.equal(await page.locator(".tc-code-list a").count(), 21);

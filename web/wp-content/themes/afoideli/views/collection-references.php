@@ -1,6 +1,6 @@
 <?php
 /**
- * The printed references of a collection (inc/collection-references.php, D-229), a section of views/tile-collection.php.
+ * The printed references of a collection (inc/collection-references.php, D-230), a section of views/tile-collection.php.
  *
  * Expects $afoideli_ref (afoideli_references()) and $afoideli_ref_path (the collection's path).
  *

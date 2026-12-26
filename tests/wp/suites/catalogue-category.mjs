@@ -11,7 +11,7 @@ const SURFACES = ["natural-materials", "parquet", "wall-panels"];
 const ids = (html, name) => [...html.matchAll(new RegExp(`<a class="${name}"[^>]*data-id="([^"]+)"`, "g"))].map((match) => match[1]);
 const NOISE = /<b>(?:Warning|Notice|Fatal error|Deprecated)<\/b>/;
 const PICKED = ["natural-materials", "parquet", "shading"]; // the collections on the tiles' picker (D-226, D-227, D-228)
-/** Listed by collection and by model under kinds of its own (D-229): tests/wp/suites/mirrors.mjs. */
+/** Listed by collection and by model under kinds of its own (D-230): tests/wp/suites/mirrors.mjs. */
 const KINDS = "mirrors";
 const MODELS = "shading"; // chosen by model and finish: its page has a suite of its own, sunbreaks.mjs (D-228)
 const CATEGORIES = ["natural-materials", "parquet", "shading", "accessories", "wall-panels", "radiators", "wellness", "mirrors", "kitchens"];
@@ -47,7 +47,7 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   }
   for (const path of ["/categories/mirrors/", "/en/categories/mirrors/"]) {
     const { status, html } = await get(path);
-    check(`${path}: one h1, and a link to each collection filed there (D-229)`, status === 200 && count(html, /<h1\b/g) === 1 && !NOISE.test(html) && collections.filter((record) => record.category === KINDS).every((record) => html.includes(`/collections/${record.slug}/"`)));
+    check(`${path}: one h1, and a link to each collection filed there (D-230)`, status === 200 && count(html, /<h1\b/g) === 1 && !NOISE.test(html) && collections.filter((record) => record.category === KINDS).every((record) => html.includes(`/collections/${record.slug}/"`)));
   }
   // ---------------------------------------------------------------------------------------- the surfaces (D-223)
   for (const lang of ["el", "en"]) {

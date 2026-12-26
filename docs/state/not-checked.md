@@ -143,7 +143,7 @@ the site (no record has one), Polylang Pro. A visitor who attached a special pie
 Safari, Firefox, a real phone, a screen reader, Polylang Pro, the production stage with approved records, the pictures
 on a real page from the live store, an automated accessibility scan, a child page with more than 96 colours.
 
-## Mirrors (D-229)
+## Mirrors (D-230)
 
 Safari, Firefox, a real phone, a finger's swipe (touch was simulated), a screen reader, Polylang Pro. A populated page with real mirrors: none is in the catalogue, so the line, the filters,
 the models and the later pages were seen on invented records only.

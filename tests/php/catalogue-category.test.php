@@ -249,7 +249,7 @@ return array(
 		afd_same( '11.2x11.2x4.5', afoideli_listing_module( '11,2x11,2x4,5 cm / 4.3”x4.3”x1.8”', 'en' )[0] );
 		afd_same( null, afoideli_listing_module( '60x120 cm', 'el' ) );
 	},
-	'a mirror has one kind, by its evidence: a cabinet, a shelf, a decorative piece, else its one way of mounting (D-229)' => static function () {
+	'a mirror has one kind, by its evidence: a cabinet, a shelf, a decorative piece, else its one way of mounting (D-230)' => static function () {
 		$kind = static fn( ?array $mirror ) => afoideli_listing_mirror_kind( null === $mirror ? array() : array( 'mirror' => $mirror ) );
 		afd_same( 'cabinet', $kind( array( 'storage' => 'cabinet', 'decorative' => true, 'mounting' => 'wall' ) ) );
 		afd_same( 'shelf', $kind( array( 'storage' => 'shelf', 'decorative' => true, 'mounting' => 'ceiling' ) ) );
@@ -261,7 +261,7 @@ return array(
 		afd_same( array( 'Τοίχου', 'Οροφής', 'Με ερμάριο', 'Με ράφι', 'Διακοσμητικοί' ), array_column( array_values( AFOIDELI_LISTING_PIECES['mirrors'] ), 'el' ) );
 		afd_same( array( 'Wall mirrors', 'Ceiling mirrors', 'Mirror cabinets', 'With shelf', 'Decorative' ), array_column( array_values( AFOIDELI_LISTING_PIECES['mirrors'] ), 'en' ) );
 	},
-	'a mirror\'s width is compared in millimetres, each bound its own group\'s, and printed as documented (D-229)' => static function () {
+	'a mirror\'s width is compared in millimetres, each bound its own group\'s, and printed as documented (D-230)' => static function () {
 		$band = static fn( $value, string $unit ) => afoideli_listing_mirror_band( afoideli_listing_mirror_mm( array( 'value' => $value, 'unit' => $unit ) ) );
 		afd_same( array( 'small', 'medium', 'medium', 'large', 'large', 'wide' ), array( $band( 50, 'cm' ), $band( 500.5, 'mm' ), $band( 700, 'mm' ), $band( 70.1, 'cm' ), $band( 90, 'cm' ), $band( 901, 'mm' ) ) );
 		afd_same( null, afoideli_listing_mirror_mm( null ) );
@@ -272,7 +272,7 @@ return array(
 		afd_same( '40, 60, 80 cm', $of( array( $cm( 80 ), $cm( 40 ), $cm( 60 ) ), 'en' ) );
 		afd_same( '40–100 cm', $of( array( $cm( 80 ), $cm( 40 ), $cm( 60 ), $cm( 100 ) ), 'en' ) );
 	},
-	'a mirror has a row for each documented version; what its maker leaves out is in none; a collection without a model is one of the models (D-229)' => static function () use ( $picture, $definition, $text ) {
+	'a mirror has a row for each documented version; what its maker leaves out is in none; a collection without a model is one of the models (D-230)' => static function () use ( $picture, $definition, $text ) {
 		$cleared = $picture( '/m/mirror.webp' );
 		$cleared['card']['rights'] = 'cleared';
 		$range   = array( 'id' => 'fx-lit', 'slug' => 'fx-lit', 'name' => 'Lit', 'brand' => 'fx', 'category' => 'mirrors', 'media' => $picture( '/m/uncleared.webp' ) );

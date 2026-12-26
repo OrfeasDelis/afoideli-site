@@ -124,7 +124,7 @@ export const PREVIEW_PARTS = ["basin", "cabinet", "towel-rail"] as const;
 export type PreviewPart = (typeof PREVIEW_PARTS)[number];
 
 /**
- * What a mirror's maker documents of it (D-229), the values the mirrors' filters read. Their words in both languages, and
+ * What a mirror's maker documents of it (D-230), the values the mirrors' filters read. Their words in both languages, and
  * the kinds the mirrors are listed under, are the plugin's (inc/listing/groups.php).
  */
 export const MIRROR_STORAGE = ["cabinet", "shelf"] as const;

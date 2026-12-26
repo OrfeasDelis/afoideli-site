@@ -722,7 +722,7 @@ html:has(.board-dialog[open]) { overflow: hidden; }
 .tc-uses a:is([aria-current], :hover) { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .tc-pieces .ad-card[hidden] { display: none; }
 
-/* The codes a maker prints of the whole collection alone (D-229): plain links in columns, the one asked for named over them. */
+/* The codes a maker prints of the whole collection alone (D-230): plain links in columns, the one asked for named over them. */
 .tc .tc-codes-printed { display: grid; gap: var(--s-row); grid-template-columns: minmax(0, 1fr); scroll-margin-top: calc(var(--header-h) + 70px); }
 .tc .tc-codes-printed .tc-head { margin: 0; align-self: start; }
 .tc .tc-code-chosen { display: grid; gap: 4px; margin: 0 0 var(--space-4); }

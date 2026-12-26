@@ -1,4 +1,4 @@
-// A mirror's documented evidence (D-229): stated of mirrors alone, and named for review where it gives no one kind.
+// A mirror's documented evidence (D-230): stated of mirrors alone, and named for review where it gives no one kind.
 import { describe, expect, it } from "vitest";
 import { mirrorHasKind, unclassifiedMirrors } from "@/lib/content/mirrors";
 import { checkContent } from "@/lib/content/sources/load";
@@ -8,7 +8,7 @@ const COLLECTION = "collections/brand-a-collection-1.json";
 const PRODUCT = "products/brand-a-product-1.json";
 const source = "A document";
 
-describe("a mirror's evidence (D-229)", () => {
+describe("a mirror's evidence (D-230)", () => {
   it("gives one kind from storage, decoration or one way of mounting, and none from silence or two ways", () => {
     expect([{ storage: "cabinet" }, { decorative: true as const }, { mounting: "wall" }, { mounting: "wall", versions: [{}, { mounting: "wall" }] }].map(mirrorHasKind)).toEqual([true, true, true, true]);
     expect([undefined, {}, { mounting: "wall", versions: [{}, { mounting: "ceiling" }] }].map(mirrorHasKind)).toEqual([false, false, false]);

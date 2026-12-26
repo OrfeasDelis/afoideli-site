@@ -4,7 +4,7 @@ One page for every category without a listing of its own (D-216). The owner's wo
 sunbreaks and accessories need to share the same layout as tiles … i want to emphasize in the collections and product
 browsability … user experience editorial yet straightforward. All should share a similar template if not the entirely same."
 
-## D-229: mirrors, on the tiles' page, by kind
+## D-230: mirrors, on the tiles' page, by kind
 
 **This section holds over every section below for mirrors** (`AFOIDELI_LCAT_BY_KIND`), from the design of #158. `inc/catalogue-mirrors.php`, `views/catalogue-mirrors.php`,
 `views/catalogue-mirror-card.php`, on `tile-category.css` and `tile-category.js`.

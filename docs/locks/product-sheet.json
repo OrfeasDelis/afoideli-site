@@ -4,7 +4,7 @@
   "state": "locked",
   "version": 14,
   "lockedOn": "2026-12-14",
-  "decision": "D-229",
+  "decision": "D-230",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -222,7 +222,7 @@
     {
       "version": 14,
       "date": "2026-12-26",
-      "decision": "D-229",
+      "decision": "D-230",
       "note": "A mirror's page is the shared product sheet"
     }
   ]

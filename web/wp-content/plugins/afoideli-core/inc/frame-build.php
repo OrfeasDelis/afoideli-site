@@ -306,7 +306,7 @@ final class Afoideli_Frame_Builder {
 					}
 				}
 			}
-			// The kinds of the mirrors (D-229): the listing's own, in its order, of what is published. One kind is no choice.
+			// The kinds of the mirrors (D-230): the listing's own, in its order, of what is published. One kind is no choice.
 			if ( 'mirrors' === $id && count( $kinds ) > 1 ) {
 				foreach ( array_intersect_key( AFOIDELI_LISTING_PIECES['mirrors'], $kinds ) as $kind => $words ) {
 					$subs[] = array(

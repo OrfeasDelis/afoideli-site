@@ -6,11 +6,11 @@ strips of related items at the end of a collection's and a product's page (`inc/
 
 | Item | Entry |
 | --- | --- |
-| Pages | `/categories/<category>/` and `/en/categories/<category>/`; a sub-category a collection or a product names, today `/categories/natural-materials/natural-terrazzo/` and wellness's uses; a maker of parquet, today `/categories/parquet/original-parquet/` (D-227); sunbreaks' later collections at `/categories/shading/page/<n>/` (D-228); any of the fourteen categories, or a use, that holds nothing yet (D-223); later products at `…/products/page/<n>/`; the mirrors' later collections at `/categories/mirrors/page/<n>/` and models at `…/products/page/<n>/` (D-229) |
+| Pages | `/categories/<category>/` and `/en/categories/<category>/`; a sub-category a collection or a product names, today `/categories/natural-materials/natural-terrazzo/` and wellness's uses; a maker of parquet, today `/categories/parquet/original-parquet/` (D-227); sunbreaks' later collections at `/categories/shading/page/<n>/` (D-228); any of the fourteen categories, or a use, that holds nothing yet (D-223); later products at `…/products/page/<n>/`; the mirrors' later collections at `/categories/mirrors/page/<n>/` and models at `…/products/page/<n>/` (D-230) |
 | Records | None of its own (`records: null`, D-062) |
 | Pilot | Accessories (3 collections, 29 products) and parquet (1 collection, no product) |
 | Specification | `docs/design/pages/CATALOGUE_CATEGORY.md` |
-| Approved | Asked by the owner on 22 December 2026 (D-216); approved by his merge of the pull request that adds it. The three materials, wellness and the pages on request by D-223; natural materials by D-224 and D-226; parquet by D-227; sunbreaks by D-228; mirrors by D-229 |
+| Approved | Asked by the owner on 22 December 2026 (D-216); approved by his merge of the pull request that adds it. The three materials, wellness and the pages on request by D-223; natural materials by D-224 and D-226; parquet by D-227; sunbreaks by D-228; mirrors by D-230 |
 
 ## 1. What to collect
 
@@ -30,7 +30,7 @@ Nothing for this page alone. It reads:
 | The rooms that open a page | `media.hero`, lying, 1,200 px or more, cleared, without `view` | The first collection's picture |
 | A model's uses, and the photograph of a use's card | `subs`; `gallery[0]` where cleared | The collection's `sub`; the card is its name on paper |
 | A sunbreak's card and filters (D-228) | `media.card`, `alsoIn`; the products' `finishes[]` with `image`, `gallery[]`, `formats[]` with `codes`, else «Size» or «Nominal size» of `keyFacts` | The dotted frame; a finish without a size is in no size filter |
-| A mirror's kind and filters (D-229) | `mirror`, `media.card`; `codes` for the number of printed codes | In «Όλοι» and under no filter it says nothing of; `npm run content:check` names a mirror of no one kind |
+| A mirror's kind and filters (D-230) | `mirror`, `media.card`; `codes` for the number of printed codes | In «Όλοι» and under no filter it says nothing of; `npm run content:check` names a mirror of no one kind |
 | The filters: type, collection, maker | `type.en`, `collection`, `brand` | Left out of that filter; the product stays on the page |
 
 An accessory's or a radiator's type is grouped by a word of `type.en` (`AFOIDELI_LCAT_KINDS`): a new kind of accessory needs a
@@ -45,14 +45,14 @@ Prices, stock, delivery times, discounts and ratings; a maker's own filters.
 
 ## 2. How the page is laid out
 
-As the specification says; natural materials by its section D-224, D-226 and parquet by D-227 (`inc/catalogue-mixes.php`, `views/catalogue-mixes.php`); sunbreaks by D-228 (`inc/catalogue-models.php`, `views/catalogue-models.php`); mirrors by D-229 (`inc/catalogue-mirrors.php`, `views/catalogue-mirrors.php`), on the tiles category's script too. One template, the files of `layout.files`, on `assets/css/tile-category.css`, which the tiles
+As the specification says; natural materials by its section D-224, D-226 and parquet by D-227 (`inc/catalogue-mixes.php`, `views/catalogue-mixes.php`); sunbreaks by D-228 (`inc/catalogue-models.php`, `views/catalogue-models.php`); mirrors by D-230 (`inc/catalogue-mirrors.php`, `views/catalogue-mirrors.php`), on the tiles category's script too. One template, the files of `layout.files`, on `assets/css/tile-category.css`, which the tiles
 category's lock pins. How large the collections stand depends on their number alone: one, two or three, or more.
 
 ## 3. How it is published and found
 
 Title `{Category} · Αφοί Δελή`; the description counts what the page holds and names its makers. One h1; `CollectionPage` with
 an `ItemList` of the collections, and the trail. The canonical is the path alone: a filter has no address of its own for a
-search engine. A selection of sunbreaks or mirrors and their second view are kept from search engines (D-228, D-229). A page that holds nothing yet is kept from search engines and states no list. A later page of products is its own page. Nothing sold is stated.
+search engine. A selection of sunbreaks or mirrors and their second view are kept from search engines (D-228, D-230). A page that holds nothing yet is kept from search engines and states no list. A later page of products is its own page. Nothing sold is stated.
 
 ## 4. What loads when, and its budgets
 

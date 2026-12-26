@@ -4,7 +4,7 @@
   "state": "locked",
   "version": 12,
   "lockedOn": "2026-12-22",
-  "decision": "D-229",
+  "decision": "D-230",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -51,7 +51,7 @@
       "on parquet (D-227): the opening photograph and a card for each maker; on a maker every collection, or every colour up to 96 in all",
       "on wellness: its four uses, then its models; on a use: its collections, then its models",
       "on sunbreaks (D-228): the tools and the first 24 collections, each with its photograph or a module, and a plain link to the next; no choice of a filter",
-      "on mirrors (D-229): the opening photograph, then the one collection alone; or the line, the tools and the first 24 collections or models, and a plain link to the next; no choice of a filter"
+      "on mirrors (D-230): the opening photograph, then the one collection alone; or the line, the tools and the first 24 collections or models, and a plain link to the next; no choice of a filter"
     ],
     "onDemand": [
       "the products of a filter",
@@ -134,12 +134,12 @@
     }
   },
   "pins": {
-    "docs/locks/catalogue-category.md": "ad195e5a33c000d2560d9bab1c13d5ca817d4e136afb45e24bff6c05473263e2",
-    "docs/design/pages/CATALOGUE_CATEGORY.md": "5a555e89ba58607b3db5974b20bfcfff5be516138c39a20bcf234d7cd2704d2f",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "c46460e6ad15529dce2b26ffd8663bd009585c50c9adc6fd50c94bea43a6f882",
-    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "93730668b3b8e0c5b45f46bfcfdd0eacc36ca5c456539488b553129ee85b33e4",
+    "docs/locks/catalogue-category.md": "caa11e4ec7bea5b2ee65204c98e00524c6a001aa743117ccc723812bb1b3346b",
+    "docs/design/pages/CATALOGUE_CATEGORY.md": "f5b197b6c9c07e17d91690d86d00076dc4b3a8c3d84b17c4a6ad03d349d3efbe",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "77536b54ea107f8b29a60a49ec582afc3d2e50e4d2c3b2a498d140fe6a95a67b",
+    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "4337cfc117d174cfede4b07fbe30c0d950e60aef759fd8fbc2c3245baddca785",
     "web/wp-content/themes/afoideli/inc/catalogue-models.php": "dee66a67588e3198714b8107667740cb96cf2a18dbd39619cdb160bf673e90fc",
-    "web/wp-content/themes/afoideli/inc/catalogue-mirrors.php": "82ea1b32420e1529af40087cdb5a57d242acf137bb9b7972f28dc1df337c3680",
+    "web/wp-content/themes/afoideli/inc/catalogue-mirrors.php": "f62c42706f3d3e67a806fb395ac0db157dad85517659ba4fbe0db8503cb13b57",
     "web/wp-content/themes/afoideli/inc/catalogue-views.php": "0a7513ee8bef69c211a3bd700b7e0666c1d23148a95858b99ab1587aa98f6fe5",
     "web/wp-content/themes/afoideli/inc/catalogue-mixes.php": "9c1ba6fb21992751d97a190518c7134234b5d5f4b66ee7750826f08304a81e3d",
     "web/wp-content/themes/afoideli/inc/browse.php": "f649915ae941f7f6272c11b3d9cfa64ed56004dc2dcde345c20920f0d1a4027e",
@@ -147,13 +147,13 @@
     "web/wp-content/themes/afoideli/views/catalogue-surface.php": "e7fdbac516d51b668380b520ac0196d0d3037e5436c9b799ff9157818a4c1874",
     "web/wp-content/themes/afoideli/views/catalogue-mixes.php": "8f97056e71d9531b6cfd8556b3c1196e0f7e5b9c4596e54ef4612c27a6153a9c",
     "web/wp-content/themes/afoideli/views/catalogue-models.php": "2bccc130c85cc1f0ec840a8e4816c0403e54f360b273d97f83fe112612e64314",
-    "web/wp-content/themes/afoideli/views/catalogue-mirrors.php": "14d2a05e4f63316b59b34de8fc5b76187b3ced6312780fa540b7056536354760",
-    "web/wp-content/themes/afoideli/views/catalogue-mirror-card.php": "39d8b1f7fa2c5e810706c832de0847e2e61230775f9285c548b2cf90bc941635",
+    "web/wp-content/themes/afoideli/views/catalogue-mirrors.php": "57e22f6bbeb1a7daee93b46cb152018dfa50f4049244a83cedba15f83a6114e7",
+    "web/wp-content/themes/afoideli/views/catalogue-mirror-card.php": "3f6b7c70bca97ed9932ee8e09af4da60aad1c406d9aa829c33cfd448ebd3ab20",
     "web/wp-content/themes/afoideli/views/catalogue-uses.php": "a02ae84b21281e7cec97636e92f52801bac5bf9eee3a5018ad40d3b443e67522",
     "web/wp-content/themes/afoideli/views/use-cards.php": "602516741e91f68105e384b023989f45315b4b7f56eee67a49e3617924ee3b69",
     "web/wp-content/themes/afoideli/views/category-enquiry.php": "8a30ccb81671b0bd59566c3da8e2d54f1f521f448a38170bb38f57e9b0f782ed",
     "web/wp-content/themes/afoideli/views/catalogue-card.php": "8b72b9fc78873adf6f1a5cd8a3c85fee09fd13bb27d5954a97191babfd2b940a",
-    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "3166e32373256a52ece47baef7c9cda4b9efde48e7de0a5e7aaaf637bcd43372",
+    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "3da3ecb08784c46e2952409671421d28d18bc2ec757d82dc65d6fbdba211aff3",
     "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "5042e9c3d0ba7e9a7afd9b87699272abe24337079ff620ca7a6b3dbeac3674c0"
   },
   "history": [
@@ -226,7 +226,7 @@
     {
       "version": 12,
       "date": "2026-12-26",
-      "decision": "D-229",
+      "decision": "D-230",
       "note": "Mirrors on the tiles' page: kinds, filters and two views from what the maker documents; one collection alone"
     }
   ]

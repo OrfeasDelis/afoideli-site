@@ -1,6 +1,6 @@
 <?php
 /**
- * The mirrors (docs/design/pages/CATALOGUE_CATEGORY.md, "D-229"): /categories/mirrors/ on the tiles category's opener, line,
+ * The mirrors (docs/design/pages/CATALOGUE_CATEGORY.md, "D-230"): /categories/mirrors/ on the tiles category's opener, line,
  * tools, cards and script. Two views, the collections and the models; a collection with no model of its own stands among
  * the models as a collection. The kinds and the filters are the listing's (inc/listing/groups.php of the plugin), and what
  * the page offers follows what is published: a line of kinds from two, a filter where it narrows, a second view where it
