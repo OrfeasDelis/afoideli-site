@@ -1,0 +1,125 @@
+/* The frame, opener, cards, tools and filter controls come from the theme's Tiles sheets. */
+.mi .tl-track { --rooms: 4 }
+.mi .tl-opener:has(.tl-room[data-current].mi-failed) { background:var(--color-text-secondary) }
+.mi .tl-room.mi-failed img { visibility:hidden }
+.mi .tl-line .tl-expand { display:grid; place-items:center; flex:none }
+.mi .tl-expand .ad-icon { width:var(--size-icon-sm) }
+.mi .tl-expand[aria-expanded=true] .ad-icon { transform:rotate(180deg) }
+.mi .tl-line:has([aria-expanded=true]) .tl-looks { flex-wrap:wrap }
+.mi .tl-line:has(.tl-expand:not([hidden]):not([aria-expanded=true])) .tl-looks:not(.at-end) {
+  mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)
+}
+.mi .tl-looks.at-end { mask-image:none !important }
+.mi .tl-looks a:focus-visible { outline-offset:-2px }
+.mi .tl-filter span:empty { display:none }
+.mi .tl-groups { grid-template-columns:1fr; gap:var(--space-5) }
+.mi .tl-group > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 var(--space-3) }
+.mi .tl-group label { gap:var(--space-2); overflow-wrap:anywhere; padding-block:var(--space-1) }
+.mi .tl-group small { font-variant-numeric:tabular-nums; white-space:nowrap; margin-left:2px }
+.mi .tl-group input { margin:0 }
+.mi .tl-group legend { padding:0 }
+.mi .tl-confirm button { padding-inline:var(--space-4) }
+.mi .tl-confirm button:disabled { opacity:.55; cursor:default }
+.mi .tl-applied .mi-chips { display:contents }
+.mi .tl-applied .mi-chips a { gap:var(--space-2) }
+.mi .td-page a { text-decoration:underline; text-underline-offset:var(--space-1) }
+.mi .td-page svg { width:var(--size-icon) }
+.mi #products .td-picture { aspect-ratio:var(--aspect-model-card,1/1) }
+.mi #products .td-card h3 { font-size:var(--catalogue-name); letter-spacing:-.02em; line-height:1.32 }
+.mi #products .td-owner { align-items:start }
+.mi :is(.td-picture,.mi-figure).ad-media--empty, .mi-dialog .ad-media--empty {
+  background-image:radial-gradient(circle,var(--color-placeholder-dot) 1.25px,transparent 1.5px);
+  background-size:16px 16px
+}
+.mi .td-picture .ad-media__msg { padding:var(--space-3); background:var(--card-media-bg) }
+.mi .ad-stack { --ad-stack:var(--space-2) }
+.mi .td-makers a { gap:var(--space-2) }
+@media (max-width:760px) {
+  .mi .tl-line { padding-right:var(--space-2) }
+  .mi .tl-looks { padding-right:var(--space-2) }
+  .mi .tl-line:has(.tl-expand[aria-expanded=true]) { align-items:start }
+  .mi .tl-tools { gap:var(--space-1) }
+  .mi .tl-tools a { gap:var(--space-1) }
+  .mi .tl-views { gap:var(--space-3) }
+  .mi .tl-bar.is-back:has([aria-expanded=true]) { position:static }
+  .mi .tl-confirm button { font-size:var(--catalogue-detail) }
+  .mi .tl-group label { font-size:var(--catalogue-detail) }
+  .mi .tl-group input { width:16px; height:16px }
+}
+@media (max-width:385px) {
+  .mi .tl-views svg { display:none }
+  .mi .tl-views a[aria-current] { text-decoration:underline; text-underline-offset:var(--space-1) }
+  .mi .tl-confirm { gap:var(--space-2) }
+  .mi .tl-confirm button { padding-inline:var(--space-2) }
+}
+@media (min-width:761px) {
+  .mi .tl-groups { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .mi #products .td-card h3 { font-size:var(--t-card) }
+  .mi #products .td-owner { align-items:center }
+}
+@media (min-width:1051px) {
+  .mi .tl-groups { grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--s-row) }
+  .mi #products .td-grid { --columns:4 }
+}
+/* Stand-ins for the mirror details, search and shortlist during review. */
+html:has(dialog[open]) { overflow:hidden }
+.mi-dialog { position:fixed; margin:auto; inset:0; border:0; max-width:100%; width:min(600px,94vw); max-height:91dvh; padding:clamp(18px,3vw,48px); background:var(--paper); color:var(--ink); overscroll-behavior:contain; font:400 1rem/1.6 var(--font-sans) }
+.mi-dialog::backdrop { background:rgb(24 22 17 / 55%) }
+.mi-dialog :focus-visible { outline:2px solid currentColor; outline-offset:2px }
+.mi-dialog :is(button,input,select) { font:inherit; border:0; border-radius:0; background:none; cursor:pointer; padding:0; color:inherit; min-height:var(--size-touch); min-width:var(--size-touch) }
+.mi-dialog :is(input,select) { width:100%; border-bottom:1px solid; margin:0 0 var(--space-3); font-size:1rem }
+.mi-dialog input { cursor:text }
+.mi-dialog button[data-close] { float:right; margin:0 0 var(--space-3) var(--space-3); display:grid; place-items:center }
+.mi-dialog .ad-icon { width:var(--size-icon); height:var(--size-icon) }
+.mi-dialog h2 { font-size:var(--t-section); line-height:1.12; font-weight:400; letter-spacing:var(--display-tracking); overflow-wrap:anywhere; margin:0 0 var(--space-5) }
+.mi-dialog :is(label,.mi-brand) { display:block; font-size:var(--catalogue-detail); color:var(--color-text-secondary) }
+.mi-dialog#piece { width:min(920px,95vw) }
+.mi-sheet { clear:both; display:grid; gap:var(--space-4); align-items:center }
+.mi-figure { display:grid; place-items:center; margin:0; background:var(--card-media-bg); height:clamp(160px,30dvh,360px) }
+.mi-figure img { min-height:0; object-fit:contain; mix-blend-mode:multiply }
+.mi-details { min-width:0 }
+.mi-details .mi-description { margin:var(--space-2) 0 var(--space-4) }
+.mi-article b { margin-left:var(--space-2); font-weight:500; font-variant-numeric:tabular-nums }
+.mi-list button { width:100%; display:flex; align-items:center; gap:var(--space-4); text-align:left; border-top:var(--rule,1px solid var(--line)); padding:var(--space-2) 0 }
+.mi-list img { width:64px; height:64px; object-fit:contain; mix-blend-mode:multiply }
+@media (min-width:761px) {
+  .mi-sheet { grid-template-columns:1fr 1fr; gap:var(--s-row) }
+  .mi-figure { height:auto; aspect-ratio:1 }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ad-page *, .ad-page *::before, .ad-page *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important }
+}
+.mi-dialog [hidden] { display:none !important }
+
+.mi .mi-tag, .mi .mi-code { font-size:var(--catalogue-label); line-height:1.55; color:var(--catalogue-muted) }
+.mi .mi-tag { letter-spacing:.04em; margin-bottom:var(--space-1) }
+.mi .mi-code { margin:0 }
+.mi .mi-group { display:grid; gap:var(--space-4); align-content:start }
+.mi .mi-group:not(:has(fieldset:not([hidden]))) { display:none }
+.mi .tl-groups:not(:has(.mi-group:nth-child(4) fieldset:not([hidden]))) { display:flex; flex-wrap:wrap }
+.mi .tl-groups:not(:has(.mi-group:nth-child(4) fieldset:not([hidden]))) .mi-group { flex:1 1 200px }
+.mi .tl-tools:has(.tl-filter[hidden]) { justify-content:end }
+.mi .tl-filter[hidden] + .tl-views { padding:0; background:none }
+.mi-figure { overflow:hidden; grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,1fr) }
+.mi-figure img { width:100%; height:100%; object-fit:cover; mix-blend-mode:normal }
+.mi-dialog .mi-article { margin:0 }
+.mi-dialog .mi-note, .mi-dialog li, .mi-dialog ul + p { font-size:var(--catalogue-detail); color:var(--color-text-secondary); margin-top:var(--space-2) }
+.mi-dialog .mi-record ul { margin-block:var(--space-2); padding-left:var(--space-4) }
+.mi-dialog .mi-record label { margin-top:var(--space-4) }
+.mi-dialog .mi-source { display:inline-flex; gap:var(--space-2); align-items:center; min-height:var(--size-touch); text-decoration:underline; text-underline-offset:var(--space-1); margin-top:var(--space-2); color:inherit }
+.mi-list button:hover { text-decoration:underline; text-underline-offset:var(--space-1) }
+.mi-list img { object-fit:cover }
+@media (min-width:761px) {
+  .mi .mi-group .tl-group > div { grid-template-columns:minmax(0,1fr) }
+  .mi .mi-group .mi-set > div { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (min-width:1051px) {
+  .mi .mi-group .mi-set > div { grid-template-columns:minmax(0,1fr) }
+}
+@media (max-width:760px) {
+  .mi .mi-tag { font-size:.72rem; margin-bottom:0 }
+  .mi .tl-room[data-collection=ares] .tl-credit { max-width:177px }
+  .mi .tl-words .mi-tag { min-height:18px }
+  .mi .tl-room[data-collection=collage] img { object-position:50% center !important }
+  .mi .tl-room[data-collection=teca] img { object-position:71% center !important }
+}
