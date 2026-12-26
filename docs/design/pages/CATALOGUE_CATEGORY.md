@@ -4,6 +4,27 @@ One page for every category without a listing of its own (D-216). The owner's wo
 sunbreaks and accessories need to share the same layout as tiles … i want to emphasize in the collections and product
 browsability … user experience editorial yet straightforward. All should share a similar template if not the entirely same."
 
+## D-231: kitchens, a room and not a list
+
+**This section holds over every section below for kitchens**, from the design of #159 (`index.html`, `en.html`). `inc/kitchen-category.php`, `views/kitchen-category.php`, its own sheet and script, over
+the kitchens' shared ones (`KITCHEN_COLLECTION.md`). It is the first of the kitchens' three levels.
+
+| Section in reading order | Shows | Read from | When it is silent |
+| --- | --- | --- | --- |
+| 1. Cover | One photograph, edge to edge and as high as the window, under the transparent header; H1 the category; «Δείτε τις παραλλαγές»; the credit, linked to the kitchen pictured; its place, two arrows | `navigation.kitchens.cover[]`: at most four kitchens, each photograph's place in the frame; the kitchen's `portrait` on a phone held upright | An unpublished pick is passed over; none left: the first four kitchens with a photograph; one photograph: no arrows |
+| 2. Each model | H2 its name; its room, its close-up over it, its maker linked, its paragraph, «Ανακαλύψτε την Poetica» | The listing card: `kitchen.image`, `.detail`, `.lead` | The pending frame; no close-up; the maker's summary |
+| 3. «Ποια διάταξη ταιριάζει στον χώρο σας;» (`#plans`) | A choice of the layouts some kitchen has; for the one chosen a kitchen, Afoi Deli's advice and the way to its variations, `?layout=corner#rooms` | `navigation.kitchens.layouts` | Another kitchen of that layout; no advice; one layout: no choice. Several models: a link for each |
+| 4. The invitation | «Πού πίνετε τον πρώτο καφέ της ημέρας;», the counter by the window linked to its kitchen, «Ζητήστε ραντεβού» | `navigation.kitchens.invitation` | «Έχετε ήδη κάτοψη;» and its words; no photograph |
+| 5. The request band | Information or a showroom visit; nothing attached | – | – |
+
+**By hand only.** Arrows, the arrow keys, a swipe; never by itself. The photograph out of sight is inert. **The layout** is kept in the address (`?plan=corner`) for Back and the other language; the canonical is the path.
+**Without script** the first photograph with its credit, and every layout's kitchen, advice and link. **There is no list of products here,** and no later page or sub-category: every kitchen is on its model's page, by plain links.
+
+**Search engines.** Title «Κουζίνες · Αφοί Δελή»; the description names the models and says the first one's paragraph; `CollectionPage` with the models as its `ItemList`, and `BreadcrumbList`.
+
+**Budget** (`list`: 300,000 bytes, 75,000 gzip, no record, 60 queries), measured on 26 December 2026: Greek 54,086 bytes, 10,381 gzip; English 50,150 and 9,066; 20 queries, no record.
+**Tests:** `tests/wp/suites/kitchen-category.mjs`, `tests/browser/kitchens.mjs`.
+
 ## D-229: accessories, as the tiles, by the use of a piece
 
 **This section holds over every section below for accessories** (`AFOIDELI_LCAT_LINES`), from the design of #157. `inc/catalogue-lines.php`,

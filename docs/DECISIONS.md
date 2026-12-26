@@ -9,6 +9,23 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-231 · 2026-12-26 · The Kitchens page opens on a room
+
+**Decided by the owner**, by merging the design of #159 at 1076dcb and in his build brief of 26 December 2026: "Whatever we design here is final." "Open on the full-height, edge-to-edge room photograph with the overlay header, four manually controlled views,
+mobile portrait, swipe, keyboard and arrows. No autoplay." Merging the pull request approves the build.
+
+It replaces D-216 for `/categories/kitchens/` alone: no list of collections and products, no filters. Every other category keeps its page.
+
+1. **The page is a family's own files inside the `catalogue-category` lock** (`inc/kitchen-category.php`): one lock for the categories, and only one draft at a time.
+2. **The picks and the words are Afoi Deli's, in `content/site/navigation.json` (`kitchens`)**: which kitchens open the page, how each photograph is placed, the kitchen and the advice of each layout, the invitation. They change by a pull request, as the
+   records do. A pick that is not published is passed over, so the page never points at nothing.
+3. **It reads the kitchens' listing tables and no record.** A second model stands under the first and joins the layouts without a change to the template.
+
+**Decided by the build, for the owner:**
+
+- With several models the main action goes to the models on this page, and each layout has a link for each model that offers it.
+- The heading over the photograph is the category's name, as on every category page.
+
 ## D-230 · 2026-12-26 · Kitchens: one model name, nine selections, and a model's page of its variations
 
 **Decided by the owner**, by merging the design of #159 at 1076dcb and in his build brief of 26 December 2026: "Whatever we design here is final." And: "Keep one model
