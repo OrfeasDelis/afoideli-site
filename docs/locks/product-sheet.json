@@ -2,9 +2,9 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 13,
+  "version": 14,
   "lockedOn": "2026-12-14",
-  "decision": "D-221",
+  "decision": "D-229",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -132,13 +132,13 @@
     ]
   },
   "pins": {
-    "docs/locks/product-sheet.md": "5a3e3838f4e9a52e0867f39cbbe8452c03a57e2e2420040d73c665358b55b2f3",
+    "docs/locks/product-sheet.md": "c7f959e5f8191ff8c07f16effd7ed46c3c88070a4e68b426bb93e828ef1cfecc",
     "docs/design/pages/PRODUCT_SHEET.md": "7ec1523de865c197f4019f283fc3d5aa28dc2b6f5d6165e01f6cb389d13d1fbd",
-    "web/wp-content/themes/afoideli/inc/product-sheet.php": "00b4198a4e2698334e69f31189d61458089a0c7d9b02dce0a0bc98fda07dde18",
+    "web/wp-content/themes/afoideli/inc/product-sheet.php": "41f28e08236bef2c19875498471d4d3af46d7861fd9f5179b1b97df2e1a4b8ab",
     "web/wp-content/themes/afoideli/inc/product-look.php": "45e77acebd9ba72d8913bc848210d869f26dd4567541d59e1be6542321bf0ab3",
-    "web/wp-content/themes/afoideli/views/product-sheet.php": "c1b5af665bcc3b2b8e9ae27983113a50cfe84f4184b9b5d956796fe2927e95d4",
-    "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "971b587e8f29ffb1be5ee839c89cc96286a6fa612c8f8856b54a5f2b8e871906",
-    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "4c57d4b04a8cc9936bf0eff7f5d3f1142fade6e278fcd38ba4f7a6d2128246e0"
+    "web/wp-content/themes/afoideli/views/product-sheet.php": "f2523063f1a7286530d55d89d9e946ab52f1a8b4eb8fafcbc2930a7f35e856a0",
+    "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "d739cdf3ef0c583ca167d2ff8d0b837671380701a96dc1ccc99dd9ba28ce7672",
+    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "2653769f9727d4197d02e7f0eef67b58a4a9be024a0f709123469b7c28847e7e"
   },
   "history": [
     {
@@ -218,6 +218,12 @@
       "date": "2026-12-24",
       "decision": "D-221",
       "note": "tile decors open in their collection"
+    },
+    {
+      "version": 14,
+      "date": "2026-12-26",
+      "decision": "D-229",
+      "note": "An accessory's finish without a photograph shows the model's, and says so (D-229)"
     }
   ]
 }

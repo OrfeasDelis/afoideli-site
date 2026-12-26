@@ -168,15 +168,18 @@ function afoideli_catpage_route( $request ) {
 	$sub  = $match[2] ?? '';
 	$page = isset( $match[4] ) ? (int) $match[4] : 1;
 	// Later pages are the products', …/products/page/2; of a category that lists its collections alone they are its own, …/page/2 (D-228).
+	// One browsed by use has both (D-229).
 	$by_model = in_array( $match[1], AFOIDELI_LCAT_BY_MODEL, true );
-	if ( isset( $match[4] ) && ( 1 === $page || $by_model === ( '' !== $match[3] ) ) ) {
+	$by_use   = afoideli_catlines_is( $match[1] );
+	if ( isset( $match[4] ) && ( 1 === $page || ! $by_use && $by_model === ( '' !== $match[3] ) ) ) {
 		return null;
 	}
 	// The kitchens' variations are on their models' pages: the category has no later page (D-231).
 	if ( $page > 1 && AFOIDELI_KITCHENS === $match[1] ) {
 		return null;
 	}
-	$key = $lang . ':' . $match[1] . '/' . $sub . ':' . $page;
+	$kind = ! isset( $match[4] ) ? '' : ( '' !== $match[3] ? 'product' : 'collection' );
+	$key  = $lang . ':' . $match[1] . '/' . $sub . ':' . $kind . $page;
 	if ( array_key_exists( $key, $hits ) ) {
 		return $hits[ $key ];
 	}
@@ -200,7 +203,11 @@ function afoideli_catpage_route( $request ) {
 	if ( null === $list || null === $category || null === $term || 0 === array_sum( $list['totals'] ) ) {
 		return null;
 	}
-	$state = $by_model ? afoideli_catmodels_state( $list, $lang ) : afoideli_catpage_state( $list, 'wall-panels' === $match[1] );
+	if ( $by_use ) {
+		$state = afoideli_catlines_state( $list, $match[1], $kind );
+	} else {
+		$state = $by_model ? afoideli_catmodels_state( $list, $lang ) : afoideli_catpage_state( $list, 'wall-panels' === $match[1] );
+	}
 	if ( $page > 1 && ( $page - 1 ) * afoideli_family_batch( AFOIDELI_CATPAGE_FAMILY ) >= $state['total'] ) {
 		return null;
 	}
@@ -309,6 +316,21 @@ function afoideli_catpage_at( $path, $words, $hash = '' ) {
 	return $path . ( array() === $pairs ? '' : '?' . implode( '&', $pairs ) ) . $hash;
 }
 
+/**
+ * A category browsed by use is the tiles' page and runs the tiles' script, not this family's (D-229).
+ *
+ * @param string[]   $files  The page's scripts.
+ * @param array|null $record The page record.
+ * @return string[]
+ */
+function afoideli_catpage_scripts( $files, $record ) {
+	if ( is_array( $record ) && AFOIDELI_CATPAGE_FAMILY === ( $record['family'] ?? null ) && preg_match( '#^/categories/([a-z0-9-]+)(?:/|$)#', (string) $record['key'], $match ) && afoideli_catlines_is( $match[1] ) ) {
+		return array_map( static fn( $file ) => 'assets/js/catalogue-category.js' === $file ? 'assets/js/tile-category.js' : $file, $files );
+	}
+	return $files;
+}
+add_filter( 'afoideli_page_scripts', 'afoideli_catpage_scripts', 20, 2 );
+
 // ------------------------------------------------------------------------------------------------- the page
 
 /**
@@ -325,11 +347,13 @@ function afoideli_catpage_page( $hit, $request ) {
 		return $kitchens;
 	}
 	$over = false;
+	$use  = afoideli_catlines_is( $hit['id'] );
 	$page = afoideli_family_page(
 		AFOIDELI_CATPAGE_FAMILY,
 		$request,
-		static function ( $lang, $frame ) use ( $hit, &$over ) {
-			$model = in_array( $hit['id'], AFOIDELI_LCAT_BY_MODEL, true ) ? afoideli_catmodels_model( $hit, $lang ) : afoideli_catviews_model( afoideli_catpage_model( $hit, $lang ), $hit );
+		static function ( $lang, $frame ) use ( $hit, $use, &$over ) {
+			$model = $use ? afoideli_catlines_model( $hit, $lang ) : null;
+			$model = $model ?? ( in_array( $hit['id'], AFOIDELI_LCAT_BY_MODEL, true ) ? afoideli_catmodels_model( $hit, $lang ) : afoideli_catviews_model( afoideli_catpage_model( $hit, $lang ), $hit ) );
 			$over  = array() !== ( $model['opener'] ?? array() );
 			return array(
 				'main'    => afoideli_family_view( $model['template'], array( 'afoideli_cc' => $model ) ),
@@ -339,7 +363,8 @@ function afoideli_catpage_page( $hit, $request ) {
 			);
 		}
 	);
-	return $over ? afoideli_sanware_over( $page ) : $page;
+	$page = $over ? afoideli_sanware_over( $page ) : $page;
+	return $use ? afoideli_catlines_marked( $page, $hit['state']['keys']['line'][0] ?? '' ) : $page;
 }
 
 /**
@@ -675,7 +700,7 @@ function afoideli_catpage_head( $model, $frame ) {
 				}
 				$view = array() !== $model['collections'] ? array(
 					'cards'  => $model['collections'],
-					'total'  => $model['counts']['coll'],
+					'total'  => $model['listed'] ?? $model['counts']['coll'],
 					'offset' => $model['offset'] ?? 0,
 				) : $model['products'];
 				if ( array() !== $view['cards'] ) {
