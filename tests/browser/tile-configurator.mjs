@@ -280,10 +280,10 @@ try {
       await page.waitForFunction(() => /kry/i.test([...document.querySelectorAll(".pk-img")].at(-1).src));
       assert.match(page.url(), /sur=kry/);
     });
-    await step("WOW Icon has no sizes, Kronos Crush no colours: no empty control", async () => {
+    await step("WOW Icon is chosen by model (D-228), Kronos Crush has no colours: no empty control", async () => {
       await open("/collections/wow-design-icon/");
-      assert.equal(await page.locator("#sizes").count(), 0);
-      assert.equal(await page.locator(".pk-save").isVisible(), false);
+      assert.equal(await page.locator(".pk-tabs, .pk-swatches").count(), 0);
+      assert.equal(await page.locator(".pk-piece:visible").count(), 2);
       await open("/collections/kronos-crush/");
       assert.equal(await page.locator(".pk-swatches, .pk-tabs, #sizes").count(), 0);
       await page.locator(".pk-request").click();

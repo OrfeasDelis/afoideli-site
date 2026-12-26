@@ -79,7 +79,7 @@ export default async function tileCollection({ ROOT, check, read, get, wp, base,
     check(`${lang}: Kronos Rocks: two colours, 16 articles, centimetres with the language's decimals, «Grip» kept apart`,
       count(rocks, /class="pk-swatch"/g) === 2 && count(element(rocks, "details", "sizes"), /data-code="[^"]+"/g) === 16 && rocks.includes(lang === "en" ? "20.2×30.4" : "20,2×30,4") && /<i>Grip/.test(rocks));
     const icon = (await get(`${prefix}/collections/wow-design-icon/`)).html;
-    check(`${lang}: WOW Design Icon: no size, no fold for it, two elements`, !/id="sizes"/.test(icon) && count(icon, /class="pk-piece[ "]/g) === 2);
+    check(`${lang}: WOW Design Icon: two models, no palette and no kinds to switch (D-228)`, !/pk-tabs|pk-swatches/.test(icon) && count(icon, /class="pk-piece[ "]/g) === 2);
     const lunaris = (await get(`${prefix}/collections/ceramica-sant-agostino-lunaris/?cod=CSALUNWK12`)).html;
     check(`${lang}: Lunaris: CSALUNWK12 opens on White's own photograph in Kry`, /kry/i.test(picture(lunaris)) && /data-sur="kry" aria-current="true"/.test(lunaris));
     const crush = (await get(`${prefix}/collections/kronos-crush/`)).html;
@@ -94,7 +94,7 @@ export default async function tileCollection({ ROOT, check, read, get, wp, base,
     for (const prefix of ["", "/en"]) {
       const page = await get(`${prefix}/collections/${record.slug}/`);
       const missing = codes.filter((code) => count(page.html, new RegExp(`<a (?:class="pk-chip" )?href="\\?cod=${escaped(encodeURIComponent(code))}"[^>]*data-code="${escaped(code)}" data-(?:sur|tone)=`, "g")) !== 1);
-      const ok = page.status === 200 && count(page.html, /<h1\b/g) === 1 && count(page.html, /<main\b/g) === 1 && /<main id="main" class="site-main tp pk"/.test(page.html) && missing.length === 0;
+      const ok = page.status === 200 && count(page.html, /<h1\b/g) === 1 && count(page.html, /<main\b/g) === 1 && /<main id="main" class="site-main tp pk(?: pk--models)?"/.test(page.html) && missing.length === 0;
       if (!ok) broken.push(`${prefix || "/el"} ${record.slug} ${page.status} ${missing.slice(0, 3)}`);
     }
   }

@@ -52,4 +52,14 @@ return array(
 		afd_same( array( 'colours' => array( 'raw-white' ), 'finish' => '' ), afoideli_picker_read_colours( 'Raw-White', $names ) );
 		afd_same( array( 'colours' => array(), 'finish' => '' ), afoideli_picker_read_colours( 'Mattone-Oro', $names ) );
 	},
+	'a model finds its own column of the technical table by the heading\'s words, never by its place (D-228)' => function () {
+		$reef = array( 'REEF', 'NARROW REEF' );
+		afd_same( 0, afoideli_picker_model_column( $reef, 'Reef', 'Sand' ) );
+		afd_same( 1, afoideli_picker_model_column( $reef, 'Reef Narrow', 'Sand' ) );
+		$icon = array( 'IPN-UPN INOUT COTTO', 'IPN-UPN INOUT SAND' );
+		afd_same( 1, afoideli_picker_model_column( $icon, 'UPN INOUT', 'Sand' ) );
+		afd_same( 0, afoideli_picker_model_column( $icon, 'IPN INOUT', 'Cotto' ) );
+		afd_same( null, afoideli_picker_model_column( $icon, 'IPN INOUT', 'Grey' ) );
+		afd_same( 1, afoideli_picker_model_column( array( 'Value required', 'Emisferi' ), 'Emisferi', 'Beige' ) );
+	},
 );

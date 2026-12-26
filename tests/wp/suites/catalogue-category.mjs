@@ -10,7 +10,8 @@ const cards = (html) => [...html.matchAll(/<article class="td-card[^"]*" data-id
 const SURFACES = ["natural-materials", "parquet", "wall-panels"];
 const ids = (html, name) => [...html.matchAll(new RegExp(`<a class="${name}"[^>]*data-id="([^"]+)"`, "g"))].map((match) => match[1]);
 const NOISE = /<b>(?:Warning|Notice|Fatal error|Deprecated)<\/b>/;
-const PICKED = ["natural-materials", "parquet"]; // the collections on the tiles' picker (D-226, D-227)
+const PICKED = ["natural-materials", "parquet", "shading"]; // the collections on the tiles' picker (D-226, D-227, D-228)
+const MODELS = "shading"; // chosen by model and finish: its page has a suite of its own, sunbreaks.mjs (D-228)
 const CATEGORIES = ["natural-materials", "parquet", "shading", "accessories", "wall-panels", "radiators", "wellness", "mirrors", "kitchens"];
 
 export default async function catalogueCategory({ ROOT, check, read, write, get, wp, importAll, lastMetric, gzipSync, join, dir, unlinkSync }) {
@@ -21,7 +22,7 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   const parent = Object.fromEntries(collections.map((record) => [record.id, record.category]));
 
   // ---------------------------------------------------------------------------------------- every category
-  for (const category of CATEGORIES.filter((id) => !SURFACES.includes(id) && id !== "wellness")) {
+  for (const category of CATEGORIES.filter((id) => !SURFACES.includes(id) && id !== "wellness" && id !== MODELS)) {
     const sets = collections.filter((record) => record.category === category);
     const own = products.filter((record) => (record.category || parent[record.collection]) === category);
     for (const lang of ["el", "en"]) {
@@ -124,10 +125,12 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
       const path = `${lang === "en" ? "/en" : ""}/collections/${record.slug}/`;
       const { status, html } = await get(path);
       const own = products.filter((entry) => entry.collection === record.id).length;
-      const samples = record.category === "natural-materials" ? (record.colours || []).length : (record.colours || []).filter((colour) => colour.swatch).length;
+      // A finish of a model is a choice of that model, not a colour of the collection.
+      const samples = record.category === MODELS && own ? 0 : record.category === "natural-materials" ? (record.colours || []).length : (record.colours || []).filter((colour) => colour.swatch).length;
       check(`${path}: the collection template, one h1, ${own} product(s), its colours, and collections to look at next`,
         status === 200 && !NOISE.test(html) && (PICKED.includes(record.category) ? /<main[^>]*class="[^"]*\bpk\b/ : /<main[^>]*class="[^"]*\btc\b/).test(html) && count(html, /<h1\b/g) === 1 &&
-        count(section(html, "products"), /<article /g) === own && count(html, PICKED.includes(record.category) ? /class="pk-swatch"/g : /name="colour"/g) === (samples ? record.colours.length : 0) && count(html, /<section class="br"/g) === 1);
+        // A sunbreak's products are its models, chosen on the picker: no cards, a link to the product (D-228).
+        (record.category === MODELS ? count(html, /<article [^>]*data-product/g) === 0 && (!own || /href="[^"]*\/products\//.test(html)) : count(section(html, "products"), /<article /g) === own) && count(html, PICKED.includes(record.category) ? /class="pk-swatch"/g : /name="colour"/g) === (samples ? record.colours.length : 0) && count(html, /<section class="br"/g) === 1);
     }
     const metric = lastMetric(`/collections/${record.slug}/`);
     check(`/collections/${record.slug}/: ${metric?.record_queries} records read, ${metric?.queries} queries`, metric !== null && metric.queries <= types.collection.queries, JSON.stringify(metric));
@@ -184,7 +187,7 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   const bare = await get("/collections/zz-test-natural-sparse/");
   check("a collection with a photograph alone answers without colours, products or documents", bare.status === 200 && !NOISE.test(bare.html) && !/class="pk-swatch"|id="(?:products|documents)"/.test(bare.html) && /id="enquiry"/.test(bare.html));
   const named = await get("/collections/zz-test-shading-bare/");
-  check("a finish without a sample is a word under a fold, not a palette", named.status === 200 && !/id="range"/.test(named.html) && /<ul class="tc-namelist">\s*<li>One<\/li>/.test(named.html));
+  check("a finish without a sample is a word to choose, not an empty circle", named.status === 200 && !NOISE.test(named.html) && /pk-swatches--words/.test(named.html) && /class="pk-name">One</.test(named.html));
   // Supplier, collection, colours (D-217), a range of several collections and what a record may lack (D-224).
   await mixes({ check, read, write, get, wp, importAll, lastMetric, gzipSync, records, sparse, pilot, dir, join, types, readdirSync });
   for (const record of records) unlinkSync(join(dir, `collections/${record.id}.json`));
