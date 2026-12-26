@@ -1,4 +1,4 @@
-> Made on 25 December 2026 from the records of commit a3a4fd9 and uncommitted changes by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 26 December 2026 from the records of commit 7d87c65 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Coverage: parquet
 
@@ -51,7 +51,7 @@
 | `media.hero.height` | 5 |  |  |
 | `media.hero.alt.{el,en}` | 5 |  |  |
 
-Lists with no item (records): `formatLegend[]` 172, `grades[]` 172, `media.gallery[]` 172, `packing.columns[]` 172, `packing.rows[]` 172, `pieces[]` 172, `media.hero.shown[]` 171, `media.card.shown[]` 170, `material.*` 96, `surfaces[]` 47, `formats.*` 33, `thickness[]` 33, `technical.columns[]` 29, `technical.rows[]` 29, `downloads[]` 16, `colours[]` 13, `keyFacts[]` 11, `facts[]` 10.
+Lists with no item (records): `formatLegend[]` 172, `grades[]` 172, `media.gallery[]` 172, `packing.columns[]` 172, `packing.rows[]` 172, `pieces[]` 172, `alsoIn[]` 171, `media.hero.shown[]` 171, `finishSettings[]` 170, `media.card.shown[]` 170, `material.*` 96, `surfaces[]` 47, `formats.*` 33, `thickness[]` 33, `technical.columns[]` 29, `technical.rows[]` 29, `downloads[]` 16, `colours[]` 13, `keyFacts[]` 11, `facts[]` 10.
 
 Held by no record or item of its kind, so not counted: `formats.*[].label`, `media.hero.caption`, `media.hero.shown[].size`, `media.wide.caption`, `media.wide.shown[].role`, `media.wide.shown[].product`, `media.wide.shown[].size`, `media.wide.shown[].code`, `media.wide.shown[].ref.id`, `media.gallery[].caption`, `media.gallery[].position`, `media.gallery[].shown[].role`, `media.gallery[].shown[].size`, `downloads[slot: catalogue].file`, `downloads[slot: none].file`, `downloads[slot: technical].file`, `colours[].still.src`, `colours[].still.width`, `colours[].still.height`, `seo.title.{el,en}`, `seo.description.{el,en}`, `downloads[slot: none].version`, `downloads[slot: technical].version`, `media.card.pdfPage`, `media.card.credit`, `media.wide.pdfPage`, `media.wide.credit`.
 
