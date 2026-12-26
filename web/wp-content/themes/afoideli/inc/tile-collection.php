@@ -659,8 +659,8 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 		)
 	);
 	// Finishes that are names alone, no sample from the maker, are listed as words and are not a palette (D-216). A mix of a
-	// natural material is chosen by its name and code, its picture on file or not (D-224).
-	if ( array() === $colours || ( ! $tiles && ! $by_mix && array() === array_filter( array_column( $colours, 'swatch' ) ) ) ) {
+	// natural material is chosen by its name and code, its picture on file or not (D-224); so is a sunbreak's finish (D-228).
+	if ( array() === $colours || ( ! $tiles && ! $by_mix && ! afoideli_tc_is_modelled( $record ) && array() === array_filter( array_column( $colours, 'swatch' ) ) ) ) {
 		return null;
 	}
 

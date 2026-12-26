@@ -2,7 +2,7 @@
   "id": "tile-collection",
   "title": "Collection page",
   "state": "locked",
-  "version": 27,
+  "version": 28,
   "lockedOn": "2026-12-13",
   "decision": "D-228",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
@@ -305,7 +305,7 @@
   "pins": {
     "docs/locks/tile-collection.md": "6aa4755cbdc3ea1c73e970cc73ae6088e2498dd06bb6ca678a2bdfc32e8f8f0e",
     "docs/design/pages/TILE_COLLECTION.md": "ea35128f7821d60ea783c3ef0bee895e3a323da8cedd5c4b519f3d56fb3e0223",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "46f7e41dfd08c69b5d8a970b9ed0aa0980e6296886dc5df4d289768fb2648e26",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "49d53141f4dcdba3b5782d662c2a72978c06a281b56813711d949e3f67dd849d",
     "web/wp-content/themes/afoideli/views/tile-collection.php": "0bdbe1e05ef8d1beb7a266b55e79f3af991fab1f43b103d6432ba0a352563898",
     "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "120dd57c9b0c9eeb1afcb478930ce541b3c036bb46bf719b88bc4d9c75ea6931",
     "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "da1cfb98c2c783cfc9be4ec4bed9dfae0bdf305f72b7d9a15781f8677d5aed88",
@@ -479,6 +479,12 @@
       "date": "2026-12-26",
       "decision": "D-228",
       "note": "Sunbreaks on the tiles' picker, by model"
+    },
+    {
+      "version": 28,
+      "date": "2026-12-26",
+      "decision": "D-228",
+      "note": "A sunbreak without a product yet shows its finishes, with or without samples"
     }
   ]
 }
