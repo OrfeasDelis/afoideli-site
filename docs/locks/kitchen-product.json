@@ -1,0 +1,84 @@
+{
+  "id": "kitchen-product",
+  "title": "Kitchen variation page",
+  "state": "draft",
+  "version": 0,
+  "lockedOn": null,
+  "decision": null,
+  "specification": "docs/design/pages/KITCHEN_PRODUCT.md",
+  "records": {
+    "type": "product",
+    "categories": [
+      "kitchens"
+    ]
+  },
+  "layout": {
+    "files": [
+      "web/wp-content/themes/afoideli/inc/kitchen-product.php",
+      "web/wp-content/themes/afoideli/views/kitchen-product.php",
+      "web/wp-content/themes/afoideli/assets/css/kitchen-product.css",
+      "web/wp-content/themes/afoideli/assets/js/kitchen-product.js"
+    ],
+    "slots": []
+  },
+  "fields": [
+    "id",
+    "slug",
+    "status",
+    "brand",
+    "collection",
+    "category",
+    "type.el",
+    "type.en",
+    "kitchen.palette",
+    "kitchen.points.image",
+    "kitchen.points.at[].x",
+    "kitchen.points.at[].y",
+    "kitchen.points.at[].part",
+    "kitchen.points.at[].materials[]",
+    "media.card.src",
+    "media.card.width",
+    "media.card.height",
+    "media.card.alt.el",
+    "media.card.alt.en",
+    "enquiry.types[]",
+    "flags[]",
+    "seo.title.el",
+    "seo.title.en",
+    "seo.description.el",
+    "seo.description.en"
+  ],
+  "collect": [],
+  "publish": {
+    "requires": [
+      "name",
+      "brand",
+      "collection",
+      "type.el",
+      "type.en",
+      "media.card.src",
+      "media.card.alt.el",
+      "media.card.alt.en"
+    ]
+  },
+  "page": {
+    "type": "product",
+    "initial": [
+      "the head tags and structured data",
+      "the trail, the kitchen's place among its model's (at most 96) and its two neighbours",
+      "the whole photograph, its points with each part's name and material",
+      "the maker, the model's name, the layout, the two finishes, the appointment and the save",
+      "the model's selected materials, one other variation, the request band"
+    ],
+    "onDemand": [
+      "the photograph itself, for the full view"
+    ],
+    "tests": [
+      "tests/wp/suites/kitchen-product.mjs",
+      "tests/browser/kitchens.mjs",
+      "tests/content/kitchen-doors.test.ts"
+    ]
+  },
+  "pins": {},
+  "history": []
+}
