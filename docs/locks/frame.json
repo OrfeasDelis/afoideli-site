@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 34,
+  "version": 35,
   "lockedOn": "2026-12-18",
-  "decision": "D-230",
+  "decision": "D-231",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -318,6 +318,12 @@
       "date": "2026-12-26",
       "decision": "D-230",
       "note": "the request band may offer fewer kinds of request and a heading of its own; a family's page may answer before the pack's redirect; the kitchens' titles and photographs in the finish layer"
+    },
+    {
+      "version": 35,
+      "date": "2026-12-26",
+      "decision": "D-231",
+      "note": "functions.php loads the Kitchens page"
     }
   ]
 }

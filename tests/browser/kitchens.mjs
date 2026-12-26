@@ -1,4 +1,4 @@
-// The kitchens in a real browser (D-230): a model's page. Usage: node tests/browser/kitchens.mjs [base]; needs playwright and
+// The kitchens in a real browser (D-230, D-231): the Kitchens page and a model's page. Usage: node tests/browser/kitchens.mjs [base]; needs playwright and
 // a site holding the kitchens (`npm run site`). No enquiry is sent.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -91,6 +91,58 @@ const spoken = (page) => page.locator(".ad-shortlist__item").evaluateAll((rows) 
   await context.close();
 }
 
+// ------------------------------------------------------------------------------------------------- the Kitchens page
+{
+  const context = await fresh({ hasTouch: true });
+  const page = await visit(context, "/categories/kitchens/");
+  const at = () => page.evaluate(() => {
+    const slides = [...document.querySelectorAll(".k-slide")];
+    const credits = [...document.querySelectorAll(".k-credits a")];
+    const open = slides.filter((slide) => !slide.inert);
+    const named = credits.filter((credit) => !credit.inert);
+    return { index: slides.indexOf(open[0]), open: open.length, same: named.length === 1 && named[0].href === open[0].href, counter: document.querySelector(".k-counter span").textContent };
+  });
+  assert.deepEqual(await at(), { index: 0, open: 1, same: true, counter: "01" });
+  assert.equal(await page.evaluate(() => Math.round(document.querySelector(".k-cover").getBoundingClientRect().height)), 900, "the cover is as high as the window");
+  await page.waitForTimeout(6500);
+  assert.equal((await at()).index, 0, "it never turns by itself");
+  await page.locator("[data-step='1']").click();
+  assert.deepEqual(await at(), { index: 1, open: 1, same: true, counter: "02" });
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  assert.equal((await at()).index, 0, "the last leads to the first");
+  await page.keyboard.press("ArrowLeft");
+  assert.equal((await at()).index, 3);
+  const swipe = (dx, dy) => page.evaluate(([x, y]) => {
+    const cover = document.querySelector(".k-cover");
+    const touch = (cx, cy) => new Touch({ identifier: 1, target: cover, clientX: cx, clientY: cy });
+    cover.dispatchEvent(new TouchEvent("touchstart", { touches: [touch(600, 400)], changedTouches: [touch(600, 400)], bubbles: true }));
+    cover.dispatchEvent(new TouchEvent("touchend", { touches: [], changedTouches: [touch(600 + x, 400 + y)], bubbles: true }));
+  }, [dx, dy]);
+  await swipe(-120, 10);
+  assert.equal((await at()).index, 0, "a swipe turns it");
+  await swipe(-60, 200);
+  assert.equal((await at()).index, 0, "scrolling does not");
+  // The layouts.
+  await page.goto(`${base}/categories/kitchens/`);
+  for (const layout of ["linear", "corner", "u", "island", "corner"]) {
+    await page.locator(`.k-layout label:has(input[value=${layout}])`).click();
+    assert.equal(await page.locator(".k-examples figure:visible").count(), 1);
+    assert.equal(await page.locator(".k-examples figure:visible").getAttribute("data-example"), layout);
+  }
+  assert.match(page.url(), /\?plan=corner#plans$/);
+  for (const href of await page.locator("a[hreflang=en]").evaluateAll((links) => links.map((link) => link.href))) assert.match(href, /\/en\/categories\/kitchens\/\?plan=corner#plans$/);
+  await page.goBack();
+  assert.equal(await page.locator(".k-examples figure:visible").getAttribute("data-example"), "island");
+  await page.goForward();
+  await page.locator(".k-examples figure:visible .k-link").click();
+  await page.waitForLoadState();
+  assert.match(page.url(), /\/collections\/scavolini-poetica\/\?layout=corner#rooms$/);
+  assert.equal(await shown(page), 3);
+  await context.close();
+}
+
 // ------------------------------------------------------------------------------------------------- without script, and the widths
 {
   const context = await fresh({ javaScriptEnabled: false });
@@ -100,11 +152,15 @@ const spoken = (page) => page.locator(".ad-shortlist__item").evaluateAll((rows) 
   await page.locator("nav.k-filter a", { hasText: "Γωνιακή" }).click();
   assert.equal(await shown(page), 3);
   assert.equal(await page.locator(".k-save:visible").count(), 0);
+  await page.goto(`${base}/categories/kitchens/`);
+  assert.equal(await page.locator(".k-examples figure:visible").count(), 4, "every layout is printed");
+  assert.equal(await page.locator(".k-plan-word:visible").count(), 4);
+  assert.equal(await page.locator(".k-pager:visible, .k-layout:visible").count(), 0);
   await context.close();
 }
 for (const width of [320, 390, 768, 1024, 1440, 1920]) {
   const context = await fresh({ viewport: { width, height: 800 } });
-  for (const path of ["/collections/scavolini-poetica/", "/en/collections/scavolini-poetica/"]) {
+  for (const path of ["/categories/kitchens/", "/collections/scavolini-poetica/"].flatMap((one) => [one, `/en${one}`])) {
     const page = await visit(context, path);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `${path} at ${width}`);
     const small = await page.locator(".k :is(a, button):visible, .k label:visible").evaluateAll((nodes) => nodes.filter((node) => node.getBoundingClientRect().height < 43.5).map((node) => node.outerHTML.slice(0, 90)));

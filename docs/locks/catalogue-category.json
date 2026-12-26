@@ -2,9 +2,9 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 12,
+  "version": 13,
   "lockedOn": "2026-12-22",
-  "decision": "D-230",
+  "decision": "D-231",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -24,7 +24,11 @@
       "web/wp-content/themes/afoideli/views/category-enquiry.php",
       "web/wp-content/themes/afoideli/views/catalogue-card.php",
       "web/wp-content/themes/afoideli/assets/css/catalogue-category.css",
-      "web/wp-content/themes/afoideli/assets/js/catalogue-category.js"
+      "web/wp-content/themes/afoideli/assets/js/catalogue-category.js",
+      "web/wp-content/themes/afoideli/inc/kitchen-category.php",
+      "web/wp-content/themes/afoideli/views/kitchen-category.php",
+      "web/wp-content/themes/afoideli/assets/css/kitchen-category.css",
+      "web/wp-content/themes/afoideli/assets/js/kitchen-category.js"
     ],
     "slots": []
   },
@@ -47,14 +51,16 @@
       "on natural materials: the opening photograph and a card for each family; on a family every collection, or every colour up to 96 in all, else 12 of each collection; or two mixes with their table, closed (D-224, D-226)",
       "on parquet (D-227): the opening photograph and a card for each maker; on a maker every collection, or every colour up to 96 in all",
       "on wellness: its four uses, then its models; on a use: its collections, then its models",
-      "on sunbreaks (D-228): the tools and the first 24 collections, each with its photograph or a module, and a plain link to the next; no choice of a filter"
+      "on sunbreaks (D-228): the tools and the first 24 collections, each with its photograph or a module, and a plain link to the next; no choice of a filter",
+      "on kitchens (D-231): the four photographs of the opener with their credits, every model (at most 24) with its room and close-up, a kitchen and the advice for each layout, the invitation and the request band"
     ],
     "onDemand": [
       "the products of a filter",
       "the next 24 products",
       "another view, choice or search of a material",
       "the opener's other photographs",
-      "on sunbreaks: the filters' choices, a selection, the other view, the next 24 collections"
+      "on sunbreaks: the filters' choices, a selection, the other view, the next 24 collections",
+      "on kitchens: nothing; the photographs after the first and those below the fold load as they come near"
     ],
     "tests": [
       "tests/php/catalogue-category.test.php",
@@ -62,7 +68,9 @@
       "tests/browser/one-template.mjs",
       "tests/browser/catalogue-category.mjs",
       "tests/wp/suites/sunbreaks.mjs",
-      "tests/browser/sunbreaks.mjs"
+      "tests/browser/sunbreaks.mjs",
+      "tests/wp/suites/kitchen-category.mjs",
+      "tests/browser/kitchens.mjs"
     ]
   },
   "listing": {
@@ -125,10 +133,10 @@
     }
   },
   "pins": {
-    "docs/locks/catalogue-category.md": "7d6e3b341f4218ec191bb273f4b2b9a0102cdb36539a43e2236e111bf9313235",
-    "docs/design/pages/CATALOGUE_CATEGORY.md": "53a70957b7d1bc4c020d028f1a5f7617921d9960a5f90928993dd34f3a2c58db",
+    "docs/locks/catalogue-category.md": "73731e34e4cc1244797d35ff25bf3d47c4a19bd2846ef3f3106653a297a7ae66",
+    "docs/design/pages/CATALOGUE_CATEGORY.md": "2037ae08b862bf6f728b729c3be307b8efca0e8f94f0cc2c71242a4d54aad5fb",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "bbaac53e150ca69a36fc7048aca74efc483fe3e2d1b0214df650c2aaab45e4d5",
-    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "e9ea15d4971260bf8d11ea2addca1e19196dbe5efdbaef38fe8339645124e006",
+    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "c2f48037b8dece6ee9af7f0dc185c89adc0619d2811283dcf7795a73475c4d9b",
     "web/wp-content/themes/afoideli/inc/catalogue-models.php": "dee66a67588e3198714b8107667740cb96cf2a18dbd39619cdb160bf673e90fc",
     "web/wp-content/themes/afoideli/inc/catalogue-views.php": "0a7513ee8bef69c211a3bd700b7e0666c1d23148a95858b99ab1587aa98f6fe5",
     "web/wp-content/themes/afoideli/inc/catalogue-mixes.php": "9c1ba6fb21992751d97a190518c7134234b5d5f4b66ee7750826f08304a81e3d",
@@ -142,7 +150,11 @@
     "web/wp-content/themes/afoideli/views/category-enquiry.php": "8a30ccb81671b0bd59566c3da8e2d54f1f521f448a38170bb38f57e9b0f782ed",
     "web/wp-content/themes/afoideli/views/catalogue-card.php": "8b72b9fc78873adf6f1a5cd8a3c85fee09fd13bb27d5954a97191babfd2b940a",
     "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "0e4bba4bfd509be9f02e0dcb2c63b4d36c64487a9be0e4c21df80b86700990fb",
-    "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "5042e9c3d0ba7e9a7afd9b87699272abe24337079ff620ca7a6b3dbeac3674c0"
+    "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "5042e9c3d0ba7e9a7afd9b87699272abe24337079ff620ca7a6b3dbeac3674c0",
+    "web/wp-content/themes/afoideli/inc/kitchen-category.php": "a4a0f10ed27b9d2e78384a98d247c64c3340136f8d0384d85bf8eb59a5e0c75f",
+    "web/wp-content/themes/afoideli/views/kitchen-category.php": "f8bd00b84b2aae1657f9994b507bfaf539759853f1c4ec8ee0fba0b50240d17d",
+    "web/wp-content/themes/afoideli/assets/css/kitchen-category.css": "3b92a19f7a91032fe19f081df4fec1254c167d532f5a41f06b022f42b622205d",
+    "web/wp-content/themes/afoideli/assets/js/kitchen-category.js": "1d4010d7364de12b8626ab2ca94d42615fa55da08f401d1d8d8976a9d278de5f"
   },
   "history": [
     {
@@ -216,6 +228,12 @@
       "date": "2026-12-26",
       "decision": "D-230",
       "note": "a kitchen's card carries its layout and finishes, never the maker's number"
+    },
+    {
+      "version": 13,
+      "date": "2026-12-26",
+      "decision": "D-231",
+      "note": "the Kitchens page of #159: a cover of four photographs, the models, the layouts, the invitation"
     }
   ]
 }

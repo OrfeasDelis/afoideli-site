@@ -2,7 +2,7 @@
 /**
  * The catalogue category pages (docs/design/pages/CATALOGUE_CATEGORY.md, D-216): /categories/<category>/ and
  * /en/categories/<category>/ for every category without a listing of its own, natural materials, parquet, shading,
- * accessories, wall panels, radiators, wellness, mirrors and kitchens. One template on the tiles category's cards and
+ * accessories, wall panels, radiators, wellness, mirrors and kitchens, whose page is inc/kitchen-category.php. One template on the tiles category's cards and
  * sheet: the collections first, then every product of the category on the same page. A category whose makers sell no
  * separate product (a floor, a terrazzo) shows its colours there instead, each opening its collection on that colour.
  *
@@ -172,6 +172,10 @@ function afoideli_catpage_route( $request ) {
 	if ( isset( $match[4] ) && ( 1 === $page || $by_model === ( '' !== $match[3] ) ) ) {
 		return null;
 	}
+	// The kitchens' variations are on their models' pages: the category has no later page (D-231).
+	if ( $page > 1 && AFOIDELI_KITCHENS === $match[1] ) {
+		return null;
+	}
 	$key = $lang . ':' . $match[1] . '/' . $sub . ':' . $page;
 	if ( array_key_exists( $key, $hits ) ) {
 		return $hits[ $key ];
@@ -315,6 +319,11 @@ function afoideli_catpage_at( $path, $words, $hash = '' ) {
  * @return array|null
  */
 function afoideli_catpage_page( $hit, $request ) {
+	// The kitchens open on a room (inc/kitchen-category.php, D-231).
+	$kitchens = AFOIDELI_KITCHENS === $hit['id'] ? afoideli_kitcat_page( $hit, $request ) : null;
+	if ( null !== $kitchens ) {
+		return $kitchens;
+	}
 	$over = false;
 	$page = afoideli_family_page(
 		AFOIDELI_CATPAGE_FAMILY,
