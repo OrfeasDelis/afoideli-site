@@ -30,7 +30,9 @@ export default async function search({ check, wp, importAll, read, write, get, d
         for (const lang of ["el", "en"]) jobs.push({ kind: "collection", lang, name: text(record.name, lang), href: `${lang === "en" ? "/en" : ""}/collections/${set.slug}` });
         continue;
       }
-      for (const lang of ["el", "en"]) jobs.push({ kind, lang, name: text(record.name, lang), href: `${lang === "en" ? "/en" : ""}/${folder}/${record.slug}` });
+      // A kitchen is found by its public name, the model and its two finishes: the maker's number is not one (D-230).
+      const name = record.kitchen?.palette ? { el: `${set.name} ${record.kitchen.palette.join(" ")}`, en: `${set.name} ${record.kitchen.palette.join(" ")}` } : record.name;
+      for (const lang of ["el", "en"]) jobs.push({ kind, lang, name: text(name, lang), href: `${lang === "en" ? "/en" : ""}/${folder}/${record.slug}` });
     }
   }
   const missing = [];
