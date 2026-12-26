@@ -9,6 +9,22 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-232 · 2026-12-26 · A page for each kitchen variation
+
+**Decided by the owner**, by merging the design of #159 at 1076dcb and in his build brief of 26 December 2026: "Whatever we design here is final." "Escape with focus restoration." "Show role and material only." Merging the pull request approves the build; its lock follows in a pull request of its own.
+
+1. **A new family, `kitchen-product`**, for every product of a kitchen collection: one template, on the kitchens' shared parts (D-230).
+2. **Its address is its own again.** The frozen pack sends `/products/scavolini-poetica-…` to the model's page; the family says it answers first (`native`) and the router obeys. It holds for kitchens alone: a kitchen with no published record, and every other
+   redirect of the pack, is as before, and so are `/kitchens/…` and the places on the model's page they lead to. The pack's files are not touched.
+3. **A point belongs to one file.** It is shown only on the photograph it was placed on (`kitchen.points.image`), and says a part and a material the kitchen's own legend prints.
+4. **«Δείτε επίσης»** is the first other variation of the same layout in the model's order, else the first other; the design's nine pairs come out of that rule.
+
+**Decided by the build, for the owner:**
+
+- Two variations of one model share an H1, «Poetica», as designed; their titles, descriptions and structured data differ by layout and finishes.
+- A photograph that fails takes its points and the full view with it.
+- A finish asked for by an older board (`?fin=`) opens the same page: the page has no choice of finishes.
+
 ## D-231 · 2026-12-26 · The Kitchens page opens on a room
 
 **Decided by the owner**, by merging the design of #159 at 1076dcb and in his build brief of 26 December 2026: "Whatever we design here is final." "Open on the full-height, edge-to-edge room photograph with the overlay header, four manually controlled views,

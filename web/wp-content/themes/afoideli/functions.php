@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-foreach ( array( 'pack', 'render', 'router', 'head', 'enqueue', 'frame', 'home', 'setup', 'compat', 'enquiry', 'family', 'product-look', 'browse', 'tile-collection', 'tap-category', 'product-sheet', 'tile-picker', 'tap-collection', 'tap-product', 'tile-category', 'catalogue-category', 'catalogue-models', 'catalogue-views', 'catalogue-mixes', 'sanitary-shared', 'sanitary-category', 'sanitary-collection', 'sanitary-product', 'kitchen-collection', 'kitchen-category', 'search', 'brands', 'moodboards', 'brand', 'finish' ) as $afoideli_part ) {
+foreach ( array( 'pack', 'render', 'router', 'head', 'enqueue', 'frame', 'home', 'setup', 'compat', 'enquiry', 'family', 'product-look', 'browse', 'tile-collection', 'tap-category', 'product-sheet', 'tile-picker', 'tap-collection', 'tap-product', 'tile-category', 'catalogue-category', 'catalogue-models', 'catalogue-views', 'catalogue-mixes', 'sanitary-shared', 'sanitary-category', 'sanitary-collection', 'sanitary-product', 'kitchen-collection', 'kitchen-category', 'kitchen-product', 'search', 'brands', 'moodboards', 'brand', 'finish' ) as $afoideli_part ) {
 	require_once __DIR__ . '/inc/' . $afoideli_part . '.php';
 }
 unset( $afoideli_part );

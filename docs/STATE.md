@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-26, Athens time, on the branch `sunbreaks-v2-build`: **sunbreaks open straight on their collections, each by model and finish (D-228)**, the design of #154, from the owner's brief. `/categories/shading/` shows every collection of every maker with two filters and two views; Icon and Reef, filed under tiles, are listed there too by a new field, `alsoIn`; the three have the tiles' picker by model. Medes, Bloc and Volta are samples of a test only. Tested on SQLite and MariaDB sites and in Chromium at 320 to 1440 px; not on a real phone, Safari, Firefox, with a screen reader, nor with Polylang Pro. **Waiting on the owner:** the merge; deploying is his. **Next for sunbreaks:** the rooms of Emisferi in Light Blue (`ambient-04`) and Brown (`ambient-03`), and of Icon and Reef in Sand and Narrow; records, product identities and pictures for Medes, Bloc and Volta, and Ferrés's brand record. Still open from before: the eight other rooms of Impregnati (the maker's originals, `roomPhoto` in `collected.json`, their widths, his upload, then the sidecar's `settings[]`); his reading of the 42 drafted colour descriptions and of Matheria's nine; photographs and records for outdoor spa and hydromassage bathtubs; Octo X of #143, designed and not built; Itaca's wall-hung WC tracing; the originals of 15 rooms; better pictures of 781821 and 787178; clearance of the two SensiTerre PDFs.
+Updated 2026-12-26, Athens time, on the branch `kitchens-3-variation`: **the kitchens' three pages are built from the design of #159**, from the owner's brief of the same day, in three pull requests that stand on one another: the model's page and what the three share (D-230), the Kitchens page (D-231), a page for each of Poetica's nine variations (D-232). A kitchen is called by its model everywhere; the maker's number stays in the records, the ids and the addresses. Tested on MariaDB and SQLite sites, 638 other pages against `main`, in Chromium at 320 to 1920 px with captured mail; not on a real phone, Safari, Firefox, with a screen reader, nor with Polylang Pro. **Waiting on the owner:** the three merges in that order; then the sixteen new pictures, which the store lacks: copy them into `public/media` and `public/media-widths` and run `upload-images.bat`; deploying is his. **Next for kitchens:** the first pin of `kitchen-product` in a small pull request; then take the picture bridge out of `blueprint.json` and `tests/preview/`. #160 (accessories) changes some of the same files: whichever is merged second needs `main` merged into it and its locks pinned again.
 
 ## Phase
 
@@ -35,11 +35,11 @@ on (D-210).
 
 ## In progress
 
-No lock is a draft. What is being built is in the open pull requests on GitHub, not here: look at them first.
+`kitchen-product` is a draft until its build is merged (D-232); no other lock is. What is being built is in the open pull requests on GitHub, not here: look at them first.
 
 - **v2 is on `main`** (#97). Work starts from `main`; `release/v2` is finished. Its rollback is in `docs/v1-archive.md`.
 - **Redesigned in v2 and locked:** the frame, home, brand pages, Moodboards, tap collection (D-184), tiles category (D-186),
-  kitchen collection (D-205), and the collection page (D-181), which draws every other category's collections since D-216; natural materials (D-226), parquet (D-227) and sunbreaks (D-228) are on the tiles' picker.
+  the kitchens' three pages (D-230 to D-232), and the collection page (D-181), which draws every other category's collections since D-216; natural materials (D-226), parquet (D-227) and sunbreaks (D-228) are on the tiles' picker.
 - **Locked, still with a v1 body in the v2 frame:** the tile product sheet, the tap product and category, and the
   sanitary pages until #141 is merged.
 - **Built from the records and locked:** the bathroom furniture category (D-211, D-213), in its own files since D-222.
@@ -67,6 +67,8 @@ No lock is a draft. What is being built is in the open pull requests on GitHub, 
   not: twelve English collection addresses of families not built yet redirecting to the Greek page, and English
   duplicate addresses ending in `-2`. Both are to be checked again on a site with the Pro licence.
 
+- **The kitchens** (`KITCHEN_COLLECTION.md`): one rule names a kitchen, `afoideli-core/inc/kitchens.php`. The Kitchens page's picks and words are `kitchens` of `content/site/navigation.json`. A family whose page
+  must answer before the frozen pack's redirect returns `native` from its route (`inc/router.php`).
 - **The finish layer is over every page** (D-214): a family built or redesigned later adds its opener to the list in `finish.css` (`afd-photo`,
   once on a page) and its picture frames to `FRAMES`, `SLIDES` or `PHOTOS` in `finish.js`. To see a page without the
   layer, empty `AFOIDELI_FINISH`. `tests/browser/finish.mjs` holds it.

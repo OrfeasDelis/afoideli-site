@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 35,
+  "version": 36,
   "lockedOn": "2026-12-18",
-  "decision": "D-231",
+  "decision": "D-232",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -324,6 +324,12 @@
       "date": "2026-12-26",
       "decision": "D-231",
       "note": "functions.php loads the Kitchens page"
+    },
+    {
+      "version": 36,
+      "date": "2026-12-26",
+      "decision": "D-232",
+      "note": "functions.php loads the kitchen variation's page"
     }
   ]
 }

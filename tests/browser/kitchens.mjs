@@ -1,4 +1,4 @@
-// The kitchens in a real browser (D-230, D-231): the Kitchens page and a model's page. Usage: node tests/browser/kitchens.mjs [base]; needs playwright and
+// The kitchens in a real browser (D-230 to D-232): the Kitchens page, a model and a variation. Usage: node tests/browser/kitchens.mjs [base]; needs playwright and
 // a site holding the kitchens (`npm run site`). No enquiry is sent.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -124,6 +124,13 @@ const spoken = (page) => page.locator(".ad-shortlist__item").evaluateAll((rows) 
   assert.equal((await at()).index, 0, "a swipe turns it");
   await swipe(-60, 200);
   assert.equal((await at()).index, 0, "scrolling does not");
+  // The credit opens the kitchen of the photograph.
+  await page.locator("[data-step='1']").click();
+  const credited = await page.locator(".k-credits a.is-active").getAttribute("href");
+  await page.locator(".k-credits a.is-active").click();
+  await page.waitForLoadState();
+  assert.equal(page.url(), credited);
+  assert.equal(await page.locator("main").getAttribute("data-page"), "variation");
   // The layouts.
   await page.goto(`${base}/categories/kitchens/`);
   for (const layout of ["linear", "corner", "u", "island", "corner"]) {
@@ -143,6 +150,77 @@ const spoken = (page) => page.locator(".ad-shortlist__item").evaluateAll((rows) 
   await context.close();
 }
 
+// ------------------------------------------------------------------------------------------------- a variation
+{
+  const context = await fresh();
+  const page = await visit(context, "/products/scavolini-poetica-1/");
+  assert.equal(await page.evaluate(() => { const img = document.querySelector(".k-scene img"); return Math.abs(img.clientWidth / img.clientHeight - img.getAttribute("width") / img.getAttribute("height")) < 0.01; }), true, "the photograph is not cropped");
+  const zoomed = () => page.locator(".k-scene").evaluate((scene) => scene.classList.contains("is-zoom"));
+  const second = page.locator(".k-dot").nth(1);
+  const [part, material] = (await second.getAttribute("aria-label")).split(/ · (.*)/);
+  await second.focus();
+  await page.keyboard.press("Enter");
+  assert(await zoomed());
+  assert.equal(await page.locator("[data-tip]:visible").count(), 1);
+  assert.equal(await page.locator("[data-tip]:visible strong").innerText(), material);
+  assert.equal((await page.locator("[data-tip]:visible .k-label").textContent()).trim(), part);
+  assert.equal(await page.evaluate(() => document.activeElement.className), "k-clear");
+  await page.keyboard.press("Escape");
+  assert.equal(await zoomed(), false);
+  assert(await second.evaluate((dot) => dot === document.activeElement), "focus returns to the point");
+  await second.click();
+  await page.locator(".k-clear").click();
+  assert.equal(await zoomed(), false);
+  assert.equal(await page.locator(".k-inspect p").isVisible(), true);
+  // The whole photograph on the screen.
+  await page.locator("[data-expand]").click();
+  assert.equal(await page.locator("dialog.k-full").evaluate((dialog) => dialog.open), true);
+  await page.waitForFunction(() => document.querySelector(".k-full img").naturalWidth > 0);
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("dialog.k-full").evaluate((dialog) => dialog.open), false);
+  assert(await page.locator("[data-expand]").evaluate((button) => button === document.activeElement), "and to the button that opened it");
+  // Its appointment asks about this kitchen.
+  await page.locator(".k-actions a").click();
+  await page.waitForFunction(() => document.querySelector("#enquiry input[name=type]:checked")?.value === "showroom");
+  assert.equal(await page.locator("#enquiry input[name=item]").first().inputValue(), '{"kind":"page"}');
+  // Around the nine and back.
+  for (let i = 0; i < 9; i += 1) {
+    assert.equal(await page.locator(".k-siblings span").innerText(), `${i + 1} / 9`);
+    await page.locator(".k-siblings a").nth(1).click();
+    await page.waitForLoadState();
+  }
+  assert.match(page.url(), /scavolini-poetica-1\/$/);
+  await context.close();
+}
+
+// Save both islands on their own pages, change the language, take one out, and look at what the other's request carries.
+{
+  const context = await fresh();
+  const page = await visit(context, "/products/scavolini-poetica-1/");
+  await page.locator(".k-title .k-save").click();
+  await page.goto(`${base}/products/scavolini-poetica-6/`);
+  await page.locator(".k-title .k-save").click();
+  await page.goto(`${base}/en/products/scavolini-poetica-6/`);
+  await page.locator(".k-title .k-save[aria-pressed=true]").waitFor();
+  await page.locator(".fh-saved").click();
+  await page.locator(".ad-shortlist__item", { hasText: "Island · Pecan Ash · Space Black" }).locator(":scope > button").click();
+  await page.locator(".ad-shortlist__item", { hasText: "Island · Steel Stopsol · Fusion White" }).waitFor();
+  assert.equal(await page.locator(".ad-shortlist__item").count(), 1);
+  assert.deepEqual(await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).map((item) => [item.id, new URL(item.href, location.href).pathname.replace(/^\/en|\/$/g, "")]), LIST), [["scavolini-poetica-6", "/products/scavolini-poetica-6"]]);
+  assert((await spoken(page)).every((row) => !NUMBERED.test(row)));
+  await context.close();
+}
+
+// A photograph whose file fails: the pending frame, and nothing to touch on it.
+{
+  const context = await fresh();
+  await context.route(/scavolini-poetica-3-1\/room|poetica-3-1.*room/, (route) => route.abort());
+  const page = await visit(context, "/products/scavolini-poetica-3-1/");
+  await page.locator(".k-scene .k-empty, .k-scene .ad-media--empty").first().waitFor();
+  assert.equal(await page.locator(".k-dot, .k-inspect, [data-expand]").count(), 0);
+  await context.close();
+}
+
 // ------------------------------------------------------------------------------------------------- without script, and the widths
 {
   const context = await fresh({ javaScriptEnabled: false });
@@ -156,11 +234,14 @@ const spoken = (page) => page.locator(".ad-shortlist__item").evaluateAll((rows) 
   assert.equal(await page.locator(".k-examples figure:visible").count(), 4, "every layout is printed");
   assert.equal(await page.locator(".k-plan-word:visible").count(), 4);
   assert.equal(await page.locator(".k-pager:visible, .k-layout:visible").count(), 0);
+  await page.goto(`${base}/products/scavolini-poetica-1/`);
+  assert.equal(await page.locator(".k-dot:visible, .k-inspect:visible, [data-expand]:visible, .k-save:visible").count(), 0);
+  assert(await page.locator(".k-title p", { hasText: "Pecan Ash · Space Black" }).isVisible());
   await context.close();
 }
 for (const width of [320, 390, 768, 1024, 1440, 1920]) {
   const context = await fresh({ viewport: { width, height: 800 } });
-  for (const path of ["/categories/kitchens/", "/collections/scavolini-poetica/"].flatMap((one) => [one, `/en${one}`])) {
+  for (const path of ["/categories/kitchens/", "/collections/scavolini-poetica/", "/products/scavolini-poetica-3-1/"].flatMap((one) => [one, `/en${one}`])) {
     const page = await visit(context, path);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `${path} at ${width}`);
     const small = await page.locator(".k :is(a, button):visible, .k label:visible").evaluateAll((nodes) => nodes.filter((node) => node.getBoundingClientRect().height < 43.5).map((node) => node.outerHTML.slice(0, 90)));
