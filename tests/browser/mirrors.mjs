@@ -82,7 +82,8 @@ try {
       const small = await page.locator(".tl-panel label, .tl-panel button, .tl-panel a").evaluateAll((all) => all.filter((one) => one.getBoundingClientRect().height < 43.5).length);
       assert.equal(small, 0, `${width}: every choice can be pressed`);
     }
-    assert.equal(await page.locator(".tl-expand").isVisible(), await page.locator(".tl-looks").evaluate((rail) => rail.scrollWidth > rail.clientWidth), `${width}: the chevron stands where the line overflows`);
+    // The line is measured again once the fonts are here.
+    await page.waitForFunction(() => { const rail = document.querySelector(".tl-looks"); return document.querySelector(".tl-expand").checkVisibility() === rail.scrollWidth > rail.clientWidth; }, undefined, { timeout: 8000 });
     if ([390, 1440].includes(width)) await shoot(page, `full-${view ? (view.includes("choose") ? "filters" : "models") : "collections"}-${width}${lang ? "-en" : "-el"}`);
     await page.close();
   }

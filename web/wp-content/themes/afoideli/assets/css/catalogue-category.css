@@ -456,6 +456,7 @@ html:has(.cm-panel[open]) { overflow: hidden; }
   .ac .tl-groups:not([data-groups*="kind"]) .ac-finish:last-child { grid-column: 1 / -1; }
   .ac .tl-groups :is(.ac-set, .ac-maker) { grid-column: -2; }
   .ac #products .td-grid { --columns: 4; }
+}
 
 /* ---- The mirrors (D-233), on the tiles category's sheet: the models' squares, the filters in four columns, one collection alone. */
 .mi .td-picture.ad-media--empty { background-color: var(--img-contain-bg); background-image: radial-gradient(circle, var(--color-placeholder-dot) 1.25px, transparent 1.5px); background-size: 16px 16px; }
