@@ -260,7 +260,7 @@ function slotProblem(file: string, path: readonly PathSegment[], data: Collectio
 
 /**
  * A shading collection's settings and pattern (D-194): each setting names a product of the collection, one of its
- * documented finishes and a picture of the collection, each product and finish once; the pattern's pictures exist and
+ * documented finishes and a picture of the collection, each product and finish once on a picture; the pattern's pictures exist and
  * are not the hero, which the page already opens on.
  */
 function checkShading(content: ContentSet): Problem[] {
@@ -274,8 +274,8 @@ function checkShading(content: ContentSet): Problem[] {
       else if (!product.finishes.some((finish) => finish.id === setting.finish && finish.status === "documented" && finish.separate !== true)) {
         problems.push(problem(file, [...path, "finish"], "rule-3", `"${setting.finish}" is not a documented finish of ${setting.product}`));
       }
-      const first = (data.finishSettings ?? []).findIndex((other) => other.product === setting.product && other.finish === setting.finish);
-      if (first < i) problems.push(problem(file, path, "rule-3", `${setting.product} in ${setting.finish} is already setting ${first}`));
+      const first = (data.finishSettings ?? []).findIndex((other) => other.product === setting.product && other.finish === setting.finish && other.picture === setting.picture);
+      if (first < i) problems.push(problem(file, path, "rule-3", `${setting.product} in ${setting.finish} on this picture is already setting ${first}`));
       return [...problems, ...slotProblem(file, [...path, "picture"], data, setting.picture)];
     });
     const pattern = (data.patterns?.pictures ?? []).flatMap((slot, i) => [

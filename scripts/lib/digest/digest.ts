@@ -52,6 +52,9 @@ function checkPlace(ctx: Context): void {
   if (site.sub !== null && !category.subs.some((sub) => sub.id === site.sub)) {
     refuse(ctx.files.site, "sub", `"${site.sub}" is not a sub-category of ${category.id} (${listed(category.subs.map((sub) => sub.id))})`);
   }
+  (site.alsoIn ?? []).forEach((id, index) => {
+    if (id === site.category || !input.taxonomy.some((entry) => entry.id === id) || site.alsoIn?.indexOf(id) !== index) refuse(ctx.files.site, `alsoIn[${index}]`, `"${id}" is not another site category, named once`);
+  });
   if (!site.slug.startsWith(`${ctx.brand.slug}-`)) refuse(ctx.files.site, "slug", `"${site.slug}" must begin with "${ctx.brand.slug}-", the brand's slug and a hyphen`);
 }
 
@@ -446,7 +449,8 @@ export function digestCollection(input: DigestInput): Digest {
     const record = allProducts.find((product) => product.slug === productSlug(ctx, entry));
     return record === undefined ? [] : [{ record, code: entry.code ?? null, name: entry.name }];
   });
-  const shading = mapShading(ctx, shownMedia, printed);
+  // A decor's record joins several printed articles: the sidecar names it by its own name (D-228).
+  const shading = mapShading(ctx, shownMedia, [...printed, ...decorProducts.products.map((record) => ({ record, code: null, name: record.name }))]);
   const collection: SiteCollection = {
     id: site.slug,
     slug: site.slug,
@@ -459,6 +463,7 @@ export function digestCollection(input: DigestInput): Digest {
     brand: ctx.brand.slug,
     category: site.category,
     sub: site.sub,
+    ...(site.alsoIn === undefined ? {} : { alsoIn: [...site.alsoIn] }),
     summary: typeset(site.copy.summary),
     intro: typeset(site.copy.intro),
     ...(site.copy.lead === undefined ? {} : { lead: typeset(site.copy.lead) }),

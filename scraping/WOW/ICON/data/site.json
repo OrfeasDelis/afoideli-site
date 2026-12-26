@@ -2,6 +2,9 @@
   "slug": "wow-design-icon",
   "category": "tiles",
   "sub": null,
+  "alsoIn": [
+    "shading"
+  ],
   "options": "colours",
   "copy": {
     "summary": {
@@ -210,5 +213,27 @@
         }
       }
     ]
-  }
+  },
+  "finishSettings": [
+    {
+      "product": "IPN INOUT",
+      "finish": "Cotto",
+      "picture": "card"
+    },
+    {
+      "product": "UPN INOUT",
+      "finish": "Cotto",
+      "picture": "card"
+    },
+    {
+      "product": "IPN INOUT",
+      "finish": "Cotto",
+      "picture": "hero"
+    },
+    {
+      "product": "UPN INOUT",
+      "finish": "Cotto",
+      "picture": "hero"
+    }
+  ]
 }

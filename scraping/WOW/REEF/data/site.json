@@ -2,6 +2,9 @@
   "slug": "wow-design-reef",
   "category": "tiles",
   "sub": null,
+  "alsoIn": [
+    "shading"
+  ],
   "options": "colours",
   "copy": {
     "summary": {
@@ -226,5 +229,17 @@
         "note": "The REEF column prints its water absorption under the norm «UNE-EN ISO 10545-3:2018» (PDF page 24), the row before."
       }
     ]
-  }
+  },
+  "finishSettings": [
+    {
+      "product": "Reef",
+      "finish": "Sand",
+      "picture": "card"
+    },
+    {
+      "product": "Reef",
+      "finish": "Sand",
+      "picture": "hero"
+    }
+  ]
 }

@@ -49,8 +49,8 @@ export function mapShading(
       const product = found[0]!.record;
       const finish = product.finishes.find((option) => englishOf(option.name) === setting.finish && option.status === "documented" && option.separate !== true);
       if (finish === undefined) refuse(ctx.files.site, `${field}.finish`, `"${setting.finish}" is not a documented finish of ${setting.product}`);
-      const key = `${product.id} ${finish.id}`;
-      if (seen.has(key)) refuse(ctx.files.site, field, `${setting.product} in ${setting.finish} has a setting already`);
+      const key = `${product.id} ${finish.id} ${setting.picture}`;
+      if (seen.has(key)) refuse(ctx.files.site, field, `${setting.product} in ${setting.finish} has this setting already`);
       seen.add(key);
       return { product: product.id, finish: finish.id, picture: checkSlot(ctx, media, setting.picture, `${field}.picture`) };
     });

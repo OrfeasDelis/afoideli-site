@@ -458,6 +458,8 @@ export const SiteSidecarSchema = z.strictObject({
   slug: Slug,
   category: NonEmpty,
   sub: z.string().nullable().default(null),
+  /** The other categories that list it too, by Afoi Deli's decision (D-228): ids of taxonomy/categories.json. */
+  alsoIn: z.array(NonEmpty).min(1).optional(),
   /** Its place among the collections of its category and its maker, by Afoi Deli's decision (D-224); left out, its name decides. */
   order: z.number().int().positive().optional(),
   /** The colours its card shows in a strip, left to right, by their printed names (D-224; range.ts, coverColours). */

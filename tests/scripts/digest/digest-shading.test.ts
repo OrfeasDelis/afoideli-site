@@ -48,7 +48,7 @@ describe("a shading collection's settings, pattern and packing (D-194)", () => {
     ["a product no collected product prints", { finishSettings: [{ product: "RV 999", finish: "Chrome", picture: "card" }] }, /finishSettings\[0\]\.product: "RV 999" is no product's printed code or name/],
     ["a finish the product does not document", { finishSettings: [{ product: "RV 100", finish: "Matt Black", picture: "card" }] }, /finishSettings\[0\]\.finish: "Matt Black" is not a documented finish of RV 100/],
     ["a picture the record does not hold", { finishSettings: [{ product: "RV 100", finish: "Chrome", picture: "wide" }] }, /finishSettings\[0\]\.picture: "wide" is not a picture of this collection/],
-    ["the same product and finish twice", { finishSettings: [{ product: "RV 100", finish: "Chrome", picture: "card" }, { product: "RV 100", finish: "Chrome", picture: "hero" }] }, /finishSettings\[1\]: RV 100 in Chrome has a setting already/],
+    ["the same product, finish and picture twice", { finishSettings: [{ product: "RV 100", finish: "Chrome", picture: "card" }, { product: "RV 100", finish: "Chrome", picture: "card" }] }, /finishSettings\[1\]: RV 100 in Chrome has this setting already/],
     ["the hero in the pattern", { patterns: { title: { el: "α", en: "a" }, body: { el: "β", en: "b" }, pictures: ["hero"] } }, /patterns\.pictures\[0\]: the hero opens the page/],
     ["a packing row with a cell of no column", { packing: { ...PACKING, rows: [{ size: "1", pallet: "2" }] } }, /packing\.rows\[0\]: "pallet" is not a column of the table/],
   ])("refuses %s", (_, extra, message) => {

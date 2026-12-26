@@ -31,7 +31,7 @@ describe("a shading collection's settings and pattern (D-194)", () => {
       { product: "brand-b-product-1", finish: "finish-1", picture: "card" },
       { product: "brand-a-product-1", finish: "finish-2", picture: "card" },
       { product: "brand-a-product-1", finish: "finish-1", picture: "hero" },
-      { product: "brand-a-product-1", finish: "finish-1", picture: 0 },
+      { product: "brand-a-product-1", finish: "finish-1", picture: "hero" },
     ]);
     files = setIn(files, COLLECTION, ["patterns"], { title: { el: "α", en: "a" }, body: { el: "β", en: "b" }, pictures: ["hero"] });
     expect(found(files).map(({ path }) => path)).toEqual([
