@@ -1,0 +1,125 @@
+/* The frame, opener, cards, tools and filter controls come from the theme's Tiles sheets. */
+.ac .tl-track { --rooms: 3 }
+#main.ac .tl-title { font-size:clamp(2.5rem,11.8vw,5.75rem); text-wrap:balance; word-spacing:.065em }
+.ac .tl-opener:has(.tl-room[data-current].ac-failed) { background:var(--color-text-secondary) }
+.ac .tl-room.ac-failed img { visibility:hidden }
+.ac .tl-line .tl-expand { display:grid; place-items:center; flex:none }
+.ac .tl-expand .ad-icon { width:var(--size-icon-sm) }
+.ac .tl-expand[aria-expanded=true] .ad-icon { transform:rotate(180deg) }
+.ac .tl-line:has([aria-expanded=true]) .tl-looks { flex-wrap:wrap }
+.ac .tl-line:has(.tl-expand:not([hidden]):not([aria-expanded=true])) .tl-looks:not(.at-end) {
+  mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)
+}
+.ac .tl-looks.at-end { mask-image:none !important }
+.ac .tl-looks a:focus-visible { outline-offset:-2px }
+.ac .tl-filter span:empty { display:none }
+.ac .tl-groups { grid-template-columns:1fr; gap:var(--space-5) }
+.ac .tl-group > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 var(--space-3) }
+.ac .tl-group label { gap:var(--space-2); overflow-wrap:anywhere; padding-block:var(--space-1) }
+.ac .tl-group small { font-variant-numeric:tabular-nums }
+.ac .tl-group input { margin:0 }
+.ac .tl-panel .ac-origin { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; gap:var(--space-4) }
+.ac .ac-origin .tl-group > div { grid-template-columns:minmax(0,1fr) }
+.ac .tl-group legend { padding:0 }
+.ac .tl-confirm button { padding-inline:var(--space-4) }
+.ac .tl-confirm button:disabled { opacity:.55; cursor:default }
+.ac .tl-applied .ac-chips { display:contents }
+.ac .tl-applied .ac-chips a { gap:var(--space-2) }
+.ac .td-page a { text-decoration:underline; text-underline-offset:var(--space-1) }
+.ac .td-page svg { width:var(--size-icon) }
+.ac #products .td-picture { aspect-ratio:var(--aspect-model-card,1/1) }
+.ac #products .td-picture img { object-fit:contain; mix-blend-mode:multiply }
+.ac #products .td-card h3 { font-size:var(--catalogue-name); letter-spacing:-.02em; line-height:1.32 }
+.ac #products .td-owner { align-items:start }
+.ac .ac-code, .ac .ac-match { margin:var(--space-1) 0 0; font-size:var(--catalogue-label); line-height:1.45; color:var(--catalogue-muted) }
+.ac .ac-match { color:var(--ink) }
+.ac :is(.td-picture,.ac-figure).ad-media--empty, .ac-dialog .ad-media--empty {
+  background-image:radial-gradient(circle,var(--color-placeholder-dot) 1.25px,transparent 1.5px);
+  background-size:16px 16px
+}
+.ac .td-picture .ad-media__msg { padding:var(--space-3); background:var(--card-media-bg) }
+.ac .ad-stack { --ad-stack:var(--space-2) }
+.ac .td-makers a { gap:var(--space-2) }
+@media (max-width:760px) {
+  .ac .tl-line { padding-right:var(--space-2) }
+  .ac .tl-looks { padding-right:var(--space-2) }
+  .ac .tl-line:has(.tl-expand[aria-expanded=true]) { align-items:start }
+  .ac .tl-tools { gap:var(--space-1) }
+  .ac .tl-tools a { gap:var(--space-1) }
+  .ac .tl-views { gap:var(--space-3) }
+  .ac .tl-bar.is-back:has([aria-expanded=true]) { position:static }
+  .ac .tl-confirm button { font-size:var(--catalogue-detail) }
+  .ac .tl-group label { font-size:var(--catalogue-detail) }
+  .ac .tl-group input { width:16px; height:16px }
+}
+@media (max-width:385px) {
+  .ac .tl-views svg { display:none }
+  .ac .tl-views a[aria-current] { text-decoration:underline; text-underline-offset:var(--space-1) }
+  .ac .tl-confirm { gap:var(--space-2) }
+  .ac .tl-confirm button { padding-inline:var(--space-2) }
+}
+@media (min-width:761px) {
+  #main.ac .tl-title { font-size:clamp(3.75rem,7.65vw,10rem) }
+  .ac .tl-groups { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .ac .ac-origin { grid-column:1/-1 }
+  .ac .tl-panel .ac-origin .tl-group > div { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .ac #products .td-card h3 { font-size:var(--t-card) }
+  .ac #products .td-owner { align-items:center }
+}
+@media (min-width:1051px) {
+  .ac .tl-groups { grid-template-columns:2fr 2fr 1fr; gap:var(--s-row) }
+  .ac .tl-panel .ac-origin { grid-column:auto; grid-template-columns:1fr; gap:var(--s-row) }
+  .ac .tl-panel .ac-origin .tl-group > div { grid-template-columns:1fr }
+  .ac #products .td-grid { --columns:4 }
+}
+/* Stand-ins for the product sheet, search and list during review. */
+html:has(dialog[open]) { overflow:hidden }
+.ac-dialog { position:fixed; margin:auto; inset:0; border:0; max-width:100%; width:min(600px,94vw); max-height:91dvh; padding:clamp(18px,3vw,48px); background:var(--paper); color:var(--ink); overscroll-behavior:contain; font:400 1rem/1.6 var(--font-sans) }
+.ac-dialog::backdrop { background:rgb(24 22 17 / 55%) }
+.ac-dialog :focus-visible { outline:2px solid currentColor; outline-offset:2px }
+.ac-dialog :is(button,input,select) { font:inherit; border:0; border-radius:0; background:none; cursor:pointer; padding:0; color:inherit; min-height:var(--size-touch); min-width:var(--size-touch) }
+.ac-dialog :is(input,select) { width:100%; border-bottom:1px solid; margin:0 0 var(--space-3); font-size:1rem }
+.ac-dialog input { cursor:text }
+.ac-dialog button[data-close] { float:right; margin:0 0 var(--space-3) var(--space-3); display:grid; place-items:center }
+.ac-dialog .ad-icon { width:var(--size-icon); height:var(--size-icon) }
+.ac-dialog h2 { font-size:var(--t-section); line-height:1.12; font-weight:400; letter-spacing:var(--display-tracking); overflow-wrap:anywhere; margin:0 0 var(--space-5) }
+.ac-dialog :is(label,.ac-brand) { display:block; font-size:var(--catalogue-detail); color:var(--color-text-secondary) }
+.ac-dialog#piece { width:min(920px,95vw) }
+.ac-sheet { clear:both; display:grid; gap:var(--space-4); align-items:center }
+.ac-figure { display:grid; place-items:center; margin:0; background:var(--card-media-bg); height:clamp(160px,30dvh,360px) }
+.ac-figure img { min-height:0; object-fit:contain; mix-blend-mode:multiply }
+.ac-details { min-width:0 }
+.ac-details .ac-description { margin:var(--space-2) 0 var(--space-4) }
+.ac-article b { margin-left:var(--space-2); font-weight:500; font-variant-numeric:tabular-nums }
+.ac-generic { font-size:var(--catalogue-label); color:var(--color-text-secondary); margin-top:var(--space-2) }
+.ac-dialog .ac-save { display:flex; align-items:center; gap:var(--space-2); margin-top:var(--space-4); border-bottom:1px solid }
+.ac-save[aria-pressed=true] svg { transform:rotate(45deg) }
+.ac-list button { width:100%; display:flex; align-items:center; gap:var(--space-4); text-align:left; border-top:var(--rule,1px solid var(--line)); padding:var(--space-2) 0 }
+.ac-list button:hover { text-decoration:underline; text-underline-offset:4px }
+.ac-list img { width:64px; height:64px; object-fit:contain; mix-blend-mode:multiply }
+@media (min-width:761px) {
+  .ac-sheet { grid-template-columns:1fr 1fr; gap:var(--s-row) }
+  .ac-figure { height:auto; aspect-ratio:1 }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ad-page *, .ad-page *::before, .ad-page *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important }
+}
+.ac .ac-reference { font-size:var(--catalogue-label); color:var(--catalogue-muted) }
+.ac-dialog [hidden] { display:none !important }
+/* Each product uses the same measured bounding box across its finish photographs. */
+.ac #products .td-picture img, .ac-figure img {
+  padding:0;
+  transform:scale(var(--scale,.84)) translate(var(--x,0%),var(--y,0%))
+}
+.ac-figure { overflow:hidden; grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,1fr) }
+.ac-figure img { height:auto; width:auto; max-width:100%; max-height:100% }
+.ac .ac-finish .ad-dot { width:var(--size-icon-sm); height:var(--size-icon-sm) }
+.ac .ac-finish input[value=clear] + .ad-dot { border:1px solid var(--color-border-control); box-shadow:none }
+.ac .tl-groups:has(.ac-kind[hidden]) { grid-template-columns:1fr }
+.ac .ac-origin:not(:has(fieldset:not([hidden]))) { display:none }
+@media (min-width:761px) {
+  .ac .tl-groups:has(.ac-kind[hidden]) .ac-finish > div { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
+@media (min-width:1051px) {
+  .ac .tl-groups:has(.ac-kind[hidden]):has(.ac-origin fieldset:not([hidden])) { grid-template-columns:2fr 1fr }
+}
