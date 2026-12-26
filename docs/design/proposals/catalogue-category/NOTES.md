@@ -1,4 +1,4 @@
-**[Kitchens · Scavolini Poetica and all nine compositions](kitchens/NOTES.md)** · [Greek](kitchens/index.html) · [English](kitchens/en.html)
+**[Kitchens · Scavolini Poetica and all nine variations](kitchens/NOTES.md)** · [Greek](kitchens/index.html) · [English](kitchens/en.html)
 
 **[Mirrors · Tiles navigation, filters and Claude handoff](mirrors/NOTES.md)** · [Greek](mirrors/index.html) · [English](mirrors/en.html)
 

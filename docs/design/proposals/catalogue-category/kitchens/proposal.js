@@ -152,8 +152,8 @@
     }
     const count = index.filter(link => !link.hidden).length
     one('[role="status"]', search).textContent = count
-      ? count + ' ' + (count === 1 ? t('σύνθεση', 'composition') : t('συνθέσεις', 'compositions'))
-      : t('Δεν βρέθηκαν συνθέσεις.', 'No matching compositions.')
+      ? count + ' ' + (count === 1 ? t('παραλλαγή', 'variation') : t('παραλλαγές', 'variations'))
+      : t('Δεν βρέθηκαν παραλλαγές.', 'No matching variations.')
   }
   one('.hbtn--search').onclick = e => {
     query.value = ''
@@ -180,7 +180,7 @@
     }
   }
 
-  // One local list across both languages. Only specific compositions can be saved.
+  // One local list across both languages. Only specific variations can be saved.
   const store = 'afd-kitchens-review-poetica-v1'
   const savedBox = one('#saved')
   const count = document.createElement('span')
@@ -225,7 +225,8 @@
   const fields = one('.site-enquiry__fields', form)
   const room = one('[name=showroom]', form)
   const message = one('textarea', form)
-  const title = 'Scavolini · ' + one('h1').textContent
+  const title = ['Scavolini', one('h1').textContent, one('.k-title .k-type')?.textContent,
+    one('.k-title > p:not(.k-rule)')?.textContent].filter(Boolean).join(' · ')
   const choices = all('input[name=type]', form)
   const choice = () => choices.find(radio => radio.checked)
   function reveal() {
@@ -241,10 +242,6 @@
     choices.find(r => r.value === a.dataset.ask).checked = true
     reveal()
     if (a.dataset.roomChoice) room.value = a.dataset.roomChoice
-    if (a.hasAttribute('data-file')) {
-      const file = a.dataset.file === '0' ? t('Κατάλογος PDF', 'PDF catalogue') : t('Χρωματολόγιο PDF', 'PDF colour chart')
-      if (!message.value.includes(file)) message.value += '\n' + file
-    }
     one('#enquiry').scrollIntoView({block:'start'})
     focus(choice())
   })
