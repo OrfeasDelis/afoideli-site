@@ -1,3 +1,5 @@
+**[Bathroom accessories · Tiles navigation, filters and Claude handoff](accessories/NOTES.md)** · [Greek](accessories/index.html) · [English](accessories/en.html)
+
 # Natural materials → Terrazzo
 
 ## 1. Summary
