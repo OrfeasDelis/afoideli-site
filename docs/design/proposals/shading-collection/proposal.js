@@ -4,8 +4,6 @@
   const all = (selector, root = document) => [...root.querySelectorAll(selector)]
   const en = document.documentElement.lang === 'en'
   const t = (el, english) => en ? english : el
-  const listing = t('mutina.html', 'mutina-en.html')
-  const collection = t('index.html', 'en.html')
   const params = new URLSearchParams(location.search)
   const cycle = (n, length) => (n + length) % length
   const enhance = root => all('[data-enhance]', root).forEach(el => { el.hidden = false })
@@ -68,60 +66,116 @@
     }, { passive: true })
   }
 
-  const opener = one('.tl-opener')
-  if (opener) {
-    const rooms = all('.tl-room')
-    let current = 0
-    const header = one('.fh')
-    const scrollHeader = () => header.classList.toggle('header--solid', window.scrollY > 24)
-    scrollHeader()
-    window.addEventListener('scroll', scrollHeader, { passive: true })
-    enhance(opener)
-    stepping(opener, delta => {
-      const transfer = rooms[current] === document.activeElement
-      current = cycle(current + delta, rooms.length)
-      rooms.forEach((room,i) => {
-        room.hidden = i !== current
-        room.toggleAttribute('data-current', i === current)
-      })
-      one('img', rooms[current]).loading = 'eager'
-      if (transfer) rooms[current].focus({preventScroll:true})
-      one('.tl-at').textContent = String(current + 1).padStart(2, '0')
-      one('.tl-track').style.setProperty('--at', current)
-      one('[role=status]', opener).textContent = one('img', rooms[current]).alt
-    })
-  }
+  const home = t('shading.html','shading-en.html')
+  const detail = one('.op-collection')
+  const path = id => id === 'emisferi' ? t('index.html','en.html') : id + t('.html','-en.html')
+  const linkTo = item => path(item.page) + '?' + new URLSearchParams({model:item.model,col:item.col})
+  const normalClick = event => !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
 
-  // All three lists are ordinary anchor destinations without script.
-  if (one('.op-maker')) {
-    const links = all('[data-view]')
-    const show = key => {
-      const view = links.some(a => a.dataset.view === key) ? key : 'collections'
-      for (const link of links) {
-        const active = link.dataset.view === view
-        one('#' + link.dataset.view).hidden = !active
-        if (active) link.setAttribute('aria-current', 'true')
+  // Keep the grid in place while changing the picture on the cards.
+  const cards = all('.td-grid .td-card')
+  if (cards.length) {
+    const form = one('#filters')
+    const toggle = one('.tl-filter')
+    const choices = all('input',form)
+    const views = all('[data-view]')
+    let kind, applied
+    const values = () => new URLSearchParams(new FormData(form))
+    const variants = new Map(cards.map(card => [card,all('span',one('template',card).content)]))
+    const matches = (card,q) => variants.get(card).find(option => {
+      const sizes = q.getAll('size')
+      const colours = q.getAll('colour')
+      const {size,finish} = option.dataset
+      return (!sizes.length || sizes.includes(size)) &&
+        (!colours.length || colours.some(c => finish === c || finish.startsWith(c + ' ')))
+    })
+    function count() {
+      const q = values()
+      one('output',form).textContent = '(' + cards.filter(c => matches(c,q)).length + ')'
+    }
+    const showForm = open => {
+      form.hidden = !open
+      toggle.setAttribute('aria-expanded', open)
+      for (const box of choices) box.checked = applied.getAll(box.name).includes(box.value)
+      count()
+    }
+    function draw(write) {
+      const models = kind === 'models'
+      let n = 0
+      for (const link of views) {
+        if (link.dataset.view === kind) link.setAttribute('aria-current','true')
         else link.removeAttribute('aria-current')
       }
-      keepLanguage('?view=' + view)
-    }
-    const restore = () => show(new URLSearchParams(location.search).get('view') || location.hash.slice(1))
-    restore()
-    window.addEventListener('popstate', restore)
-    for (const link of links) {
-      link.setAttribute('href', '?view=' + link.dataset.view)
-      link.onclick = event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey) return
-        event.preventDefault()
-        if (link.hasAttribute('aria-current')) return
-        history.pushState(null, '', link.getAttribute('href'))
-        show(link.dataset.view)
+      for (const card of cards) {
+        const a = one('[data-collection]',card)
+        const option = matches(card,applied)
+        card.hidden = !option
+        if (!option) continue
+        n++
+        one('.sb-room',card).hidden = models
+        one('.sb-piece',card).hidden = !models
+        const url = a.getAttribute('href').split('?')[0]
+        const image = one('img',option)
+        if (image && models) {
+          const preview = one('.sb-piece img',card)
+          preview.setAttribute('src',image.getAttribute('src'))
+          preview.alt = option.dataset.terms.trim() + ' · ' + option.dataset.finish
+        }
+        const target = new URLSearchParams()
+        if (models || applied.toString()) target.set('mode','colours')
+        if (applied.toString()) {
+          target.set('model',option.dataset.model)
+          target.set('col',option.dataset.col)
+        }
+        a.setAttribute('href',url + (target.toString() ? '?' + target : ''))
       }
+      const num = Array.from(applied).length
+      one('.tl-applied').hidden = !num
+      one('.tl-applied span').textContent = n + ' ' + (n === 1 ? t('συλλογή','collection') : t('συλλογές','collections'))
+      one('span',toggle).textContent = num ? '('+num+')' : ''
+      const q = new URLSearchParams(applied)
+      if (models) q.set('view',kind)
+      const suffix = q.toString() ? '?' + q.toString() : ''
+      keepLanguage(suffix)
+      if (write) history.pushState(null,'',home + suffix)
+    }
+    function restore() {
+      const q = new URLSearchParams(location.search)
+      kind = q.get('view') === 'models' ? 'models' : 'settings'
+      applied = new URLSearchParams()
+      for (const box of choices) if (q.getAll(box.name).includes(box.value)) applied.append(box.name,box.value)
+      showForm(false)
+      draw(false)
+    }
+    enhance(one('.sb-category'))
+    restore()
+    window.addEventListener('popstate',restore)
+    toggle.onclick = e => { e.preventDefault(); showForm(form.hidden) }
+    form.onchange = count
+    form.onkeydown = e => { if (e.key === 'Escape') { showForm(false); toggle.focus() } }
+    form.onsubmit = e => {
+      e.preventDefault()
+      applied = values()
+      showForm(false)
+      draw(true)
+      toggle.focus()
+    }
+    all('[data-clear]').forEach(a => { a.onclick = e => {
+      e.preventDefault()
+      applied = new URLSearchParams()
+      showForm(false)
+      draw(true)
+      toggle.focus()
+    } })
+    for (const a of views) a.onclick = e => {
+      if (!normalClick(e)) return
+      e.preventDefault()
+      if (a.dataset.view === kind) return
+      kind = a.dataset.view
+      draw(true)
     }
   }
 
-  const samples = all('.pk-swatch')
-  const figures = all('.pk-rail figure')
   const query = one('.hbtn--search')
   query.setAttribute('aria-controls', tools.id)
   query.onclick = () => {
@@ -134,9 +188,22 @@
     const found = element('span', '', 'ad-sr')
     found.setAttribute('role','status')
     panel.append(field, found, result)
-    const items = new Map([[t('Σκίαστρα','Sunbreaks'), t('shading.html','shading-en.html')], ['Mutina',listing], ['Emisferi',collection]])
-    for (const room of all('.tl-room')) items.set(room.dataset.name, room.getAttribute('href'))
-    for (const a of all('.pk-swatch, #colours .cs-shade')) items.set(a.textContent.trim(), a.dataset.col ? collection + '?col=' + a.dataset.col : a.getAttribute('href'))
+    const items = new Map([[t('Σκίαστρα','Sunbreaks'),home]])
+    const catalogue = [
+      ['emisferi','Mutina · Emisferi'], ['icon','WOW Design · Icon'], ['medes','Ceràmica Ferrés · Medes'],
+      ['reef','WOW Design · Reef'], ['bloc','Mutina · Bloc'], ['volta','Ceràmica Ferrés · Volta']
+    ]
+    catalogue.forEach(([id,title]) => items.set(title,path(id)))
+    for (const card of cards) {
+      const url = one('[data-collection]',card).getAttribute('href').split('?')[0]
+      const title = one('h3',card).textContent
+      for (const r of all('span',one('template',card).content)) {
+        const {col,model,terms,finish} = r.dataset
+        const caption = [title,terms.trim(),finish].filter((v,i,a) => a.indexOf(v) === i).join(' · ')
+        items.set(caption,url + '?' + new URLSearchParams({model,col,mode:'colours'}))
+      }
+    }
+    for (const r of all('.sb-matrix a')) items.set(r.dataset.title,linkTo({...r.dataset,page:detail.dataset.page}))
     const simplify = str => str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
     const run = () => {
       result.replaceChildren()
@@ -166,7 +233,7 @@
   tools.onclose = () => { panel.onkeydown = null }
 
   // This prototype saves only the identifiers, never contact details or image bytes.
-  const key = 'shading-review-selection'
+  const key = 'sunbreaks-collections-review'
   let store = { list:[], board:[] }
   try { store = JSON.parse(sessionStorage.getItem(key)) || store } catch {}
   const save = one('.pk-save')
@@ -184,7 +251,7 @@
     for (const item of store[kind]) {
       const line = element('div','','s-row')
       const target = element('a',item.title)
-      target.setAttribute('href',collection + '?col=' + encodeURIComponent(item.col))
+      target.setAttribute('href',linkTo(item))
       const remove = element('button','×')
       remove.setAttribute('aria-label', t('Αφαίρεση','Remove') + ' · ' + item.title)
       remove.onclick = () => {
@@ -194,7 +261,7 @@
         one('button', tools).focus()
       }
       if (kind === 'board') {
-        const sample = samples.find(s => s.dataset.col === item.col)
+        const sample = detail && item.page === detail.dataset.page && all('.sb-matrix a').find(s => s.dataset.col === item.col && s.dataset.model === item.model)
         const picture = sample && one('img', sample).cloneNode()
         if (picture) line.append(picture)
       }
@@ -208,167 +275,211 @@
   }
   nav.forEach(button => { button.onclick = () => review('list') })
   sync()
-  if (!one('.op-collection')) return
-
-  // The product has one fixed size. Only a documented finish changes its identity.
-  const product = one('[data-product]')
-  const productPath = product.getAttribute('href').split('?')[0]
-  const productId = one('.op-collection').dataset.productId
+  if (!detail) return
+  const samples = all('.pk-swatch')
+  const models = all('.sb-model')
+  const entries = all('.sb-matrix a')
+  const figures = all('.pk-rail figure')
   const stage = one('.pk-stage')
   const viewer = one('.pk-viewer')
   const original = one('.pk-enlarge')
-  const swatchName = i => one('.pk-name', samples[i]).textContent
-  const photo = (i,mode) => mode === 'settings' ? one('img', figures[i]) : one('img', samples[i])
-  const alt = (i,mode) => mode === 'settings' ? photo(i,mode).alt : samples[i].dataset.alt
-  let mode = params.get('mode') === 'colours' ? 'colours' : 'settings'
-  let current = 0
-  function showStage() {
-    const picture = photo(current, mode)
-    const src = picture.getAttribute('src')
-    const img = one('.pk-img')
-    const changed = img.getAttribute('src') !== src
-    stage.dataset.mode = mode
-    stage.dataset.col = samples[current].dataset.col
-    original.setAttribute('href',src)
-    img.alt = alt(current,mode)
-    if (changed) {
-      img.classList.remove('op-reveal')
-      img.setAttribute('width',picture.getAttribute('width'))
-      img.setAttribute('height',picture.getAttribute('height'))
-      img.setAttribute('src',src)
-      void img.offsetWidth
-      img.classList.add('op-reveal')
-    }
-    all('.pk-mode button').forEach(button => button.setAttribute('aria-pressed',button.dataset.mode === mode))
-    img.dataset.credit = picture.dataset.credit
-    one('.pk-caption').textContent = mode === 'settings' ? figures[current].dataset.description : (current + 1) + ' / ' + samples.length
-    one('.pk-tone').textContent = swatchName(current)
-  }
-  function select(index, write = true) {
-    current = cycle(index, samples.length)
-    const col = samples[current].dataset.col
-    const title = 'Mutina · Emisferi · ' + swatchName(current)
-    selected = { key: productId + ':' + col, title, col }
-    product.setAttribute('href', productPath + '?fin=' + encodeURIComponent(col))
-    for (const [i,sample] of samples.entries()) {
-      sample.removeAttribute('aria-current')
-      sample.setAttribute('aria-checked',i === current)
-      sample.tabIndex = i === current ? 0 : -1
-      sample.setAttribute('href','?col=' + sample.dataset.col + '&mode=' + mode)
-      const link = one('.pk-shown a',figures[i])
-      link.setAttribute('href','?col=' + sample.dataset.col + '&mode=settings#range')
-      if (i === current) link.setAttribute('aria-current','true')
-      else link.removeAttribute('aria-current')
-    }
-    if (write) one('.pk-invalid').hidden = true
-    showStage()
-    sync()
-    one('.op-live').textContent = one('.pk-mode [aria-pressed=true]').textContent + ' · ' + title
-    shareSelection(write)
-  }
-  function shareSelection(write) {
-    const query = new URLSearchParams({col:selected.col, mode})
-    if (one('#sizes').open) query.set('panel','sizes')
-    else if (one('#files').open) query.set('panel','files')
-    const suffix = '?' + query.toString()
+  const product = one('[data-product]')
+  const isEmisferi = detail.dataset.page === 'emisferi'
+  const pending = !one('.sb-matrix img')
+  const active = () => mode === 'settings' ? figures[room] : row
+  const label = node => node.dataset.description || node.dataset.title
+  const idx = (model,col) => entries.find(r => r.dataset.model === model && r.dataset.col === col)
+  const requested = params.get('col') || params.get('fin') || entries[0].dataset.col
+  const preset = idx(params.get('model') || entries[0].dataset.model,requested)
+  let row = preset || entries[0]
+  let mode = figures.length && (params.get('mode') || (isEmisferi ? 'settings' : 'colours')) === 'settings' ? 'settings' : 'colours'
+  let room = Math.max(0,figures.findIndex(fig => fig.dataset.col === row.dataset.col))
+  let viewed
+  one('.pk-invalid').hidden = !!preset
+
+  function remember(write) {
+    const q = new URLSearchParams({col:row.dataset.col})
+    if (models.length) q.set('model',row.dataset.model)
+    if (figures.length) q.set('mode',mode)
+    if (one('#sizes').open) q.set('panel','sizes')
+    else if (one('#files')?.open) q.set('panel','files')
+    const suffix = '?' + q.toString()
     keepLanguage(suffix)
     if (write) history.replaceState(null,'',suffix)
   }
-  const wantedCol = params.get('col') || params.get('fin')
-  const index = samples.findIndex(s => s.dataset.col === wantedCol)
-  const missing = wantedCol && index < 0
-  one('.pk-invalid').hidden = !missing
+  function stagePhoto() {
+    stage.dataset.mode = mode
+    stage.dataset.col = row.dataset.col
+    const src = one('img',active())
+    if (src) {
+      const img = one('.pk-img')
+      const url = src.getAttribute('src')
+      if (img.getAttribute('src') !== url) {
+        img.classList.remove('op-reveal')
+        for (const k of ['src','alt','width','height']) img.setAttribute(k,src.getAttribute(k))
+        img.dataset.credit = src.dataset.credit || ''
+        original.setAttribute('href',url)
+        void img.offsetWidth
+        img.classList.add('op-reveal')
+      }
+    }
+    const caption = pending ? (original.hidden ? '' : t('Ομαδική φωτογραφία · Εικόνα απόχρωσης σε αναμονή','Group photo · Finish image pending')) :
+      mode === 'settings' ? label(active()) : row.dataset.name + ' · ' + one('.pk-tone').textContent
+    one('.pk-caption').textContent = caption
+    for (const b of all('.pk-mode button')) b.setAttribute('aria-pressed',mode === b.dataset.mode)
+    one('.op-live').textContent = [selected.title,caption].join(' · ')
+  }
+  function mark(options,name) {
+    for (const a of options) {
+      const chosen = a.dataset[name] === row.dataset[name]
+      a.removeAttribute('aria-current')
+      a.setAttribute('aria-checked',chosen)
+      a.tabIndex = chosen ? 0 : -1
+    }
+  }
+  function select(next,write = true) {
+    row = next
+    const {model,col,title,size,code} = row.dataset
+    selected = { key:[detail.dataset.id,model,col].join(':'), title, page:detail.dataset.page, model, col }
+    if (write) one('.pk-invalid').hidden = true
+    if (product) product.setAttribute('href',row.getAttribute('href'))
+    for (const a of models) {
+      const r = idx(a.dataset.model,col)
+      a.setAttribute('href','?model='+a.dataset.model+'&col='+col+'&mode=colours')
+      one('img',a).setAttribute('src',one('img',r).getAttribute('src'))
+    }
+    for (const a of samples) {
+      const r = idx(model,a.dataset.col)
+      a.setAttribute('href','?model='+model+'&col='+a.dataset.col+'&mode='+mode)
+      if (one('img',a)) one('img',a).setAttribute('src',one('img',r).getAttribute('src'))
+      if (col === a.dataset.col) one('.pk-tone').textContent = one('.pk-name',a).textContent
+    }
+    mark(models,'model')
+    mark(samples,'col')
+    if (one('.pk-code')) one('.pk-code').textContent = code
+    if (detail.dataset.page === 'reef') one('.sb-norm').textContent = 'UNE-EN ISO 10545-3:' + (model === 'reef' ? '2018' : '1997')
+    one('.pk-value').textContent = size
+    stagePhoto()
+    sync()
+    remember(write)
+  }
+  function pick(rows,field) {
+    if (!rows.length) return
+    rows[0].parentElement.setAttribute('role','radiogroup')
+    rows.forEach((a,i) => {
+      const set = () => {
+        const next = field === 'model' ? idx(a.dataset.model,row.dataset.col) : idx(row.dataset.model,a.dataset.col)
+        if (isEmisferi) room = entries.indexOf(next)
+        else mode = 'colours'
+        select(next)
+      }
+      a.setAttribute('role','radio')
+      a.onclick = e => {
+        if (!normalClick(e)) return
+        e.preventDefault()
+        set()
+      }
+      a.onkeydown = e => {
+        const keys = {ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:rows.length-1,' ':i}
+        if (!(e.key in keys)) return
+        e.preventDefault()
+        const chosen = rows[cycle(keys[e.key],rows.length)]
+        chosen.click()
+        chosen.focus({preventScroll:true})
+      }
+    })
+  }
+  pick(models,'model')
+  pick(samples,'col')
+  detail.classList.add('is-ready')
+  enhance(detail)
+  select(row,false)
   const fold = params.get('panel') || location.hash.slice(1)
-  if (['sizes','files','documents'].includes(fold)) one(fold === 'sizes' ? '#sizes' : '#files').open = true
-  one('.pk-swatches').setAttribute('role','radiogroup')
-  for (const [i, sample] of samples.entries()) {
-    sample.setAttribute('role','radio')
-    sample.onclick = event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey) return
-      event.preventDefault()
-      select(i)
-    }
-    sample.onkeydown = event => {
-      const to = { ArrowRight:i+1, ArrowDown:i+1, ArrowLeft:i-1, ArrowUp:i-1, Home:0, End:samples.length-1, ' ':i }
-      if (!(event.key in to)) return
-      event.preventDefault()
-      select(to[event.key])
-      samples[current].focus({preventScroll:true})
-    }
-  }
-  for (const button of all('.pk-mode button')) button.onclick = () => {
+  if (['sizes','files'].includes(fold) && one('#'+fold)) one('#'+fold).open = true
+  for (const section of all('.pk-fold')) section.addEventListener('toggle',()=>remember(true))
+  all('.pk-mode button').forEach(button => { button.onclick = () => {
     mode = button.dataset.mode
-    select(current)
-  }
-  stepping(stage, delta => select(current + delta))
-  one('.op-collection').classList.add('is-ready')
-  enhance(one('.op-collection'))
-  select(index < 0 ? 0 : index,false)
-
-  // Keep the address of the live product sheet. Show a short local preview in the stand.
-  product.onclick = event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey) return
-    event.preventDefault()
+    select(row)
+  } })
+  if (!pending) stepping(stage,delta => {
+    if (mode === 'settings') {
+      room = cycle(room+delta,figures.length)
+      select(isEmisferi ? entries[room] : row)
+    } else {
+      const next = cycle(entries.indexOf(row)+delta,entries.length)
+      if (isEmisferi) room = next
+      select(entries[next])
+    }
+  })
+  if (product) product.onclick = e => {
+    if (!normalClick(e)) return
+    e.preventDefault()
     dialog(selected.title)
-    const module = photo(current,'colours').cloneNode()
-    module.alt = alt(current,'colours')
-    module.className = 's-module'
-    panel.append(module,one('#sizes dl').cloneNode(true),one('#sizes p').cloneNode(true))
+    const img = one('img',row).cloneNode()
+    img.className = 's-module'
+    panel.append(img,one('#sizes dl').cloneNode(true))
   }
-
-  for (const fold of all('.pk-fold')) {
-    fold.addEventListener('toggle', () => shareSelection(true))
-  }
-
-  // Browsing enlarged settings leaves the chosen finish untouched until Select colour.
-  let viewed, viewMode
-  function view(i, how) {
-    viewed = cycle(i,samples.length)
-    viewMode = how
-    one('.pk-whole').src = photo(viewed,how).getAttribute('src')
-    one('.pk-whole').alt = alt(viewed,how)
-    one('.op-view-name').textContent = how === 'settings' ? figures[viewed].dataset.description : swatchName(viewed)
-    one('.op-credit').textContent = photo(viewed,how).dataset.credit
-    one('.op-view-count').textContent = (viewed+1) + ' / ' + samples.length
-    if (!viewer.open) viewer.showModal()
-  }
-  function choose(i, how) {
+  // An installation can show several models. Keep it separate from the selected piece.
+  function choose(node) {
     if (viewer.open) viewer.close()
-    mode = how
-    select(i)
-    samples[current].focus({preventScroll:true})
+    if (figures.includes(node)) {
+      room = figures.indexOf(node)
+      mode = 'settings'
+      const model = detail.dataset.page === 'reef' ? 'reef' : row.dataset.model
+      select(idx(model,node.dataset.col) || row)
+    } else {
+      mode = 'colours'
+      select(node)
+      if (isEmisferi) room = entries.indexOf(node)
+    }
+    one('.pk-swatch[aria-checked=true]').focus({preventScroll:true})
     one('#range').scrollIntoView({block:'start'})
   }
-  original.onclick = event => { event.preventDefault(); view(current,mode) }
-  stepping(viewer, delta => view(viewed + delta,viewMode))
-  one('[data-choose]').onclick = event => { event.preventDefault(); choose(viewed,viewMode) }
-  figures.forEach((figure,i) => {
-    one('.pk-shot',figure).onclick = event => { event.preventDefault(); view(i,'settings') }
-    one('.pk-shown a',figure).onclick = event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey) return
-      event.preventDefault()
-      choose(i,'settings')
-    }
-  })
-  const rail = one('.pk-rail')
-  const showSteps = () => { one('.pk-slide').hidden = rail.scrollWidth <= rail.clientWidth + 1 }
-  showSteps()
-  window.addEventListener('resize', showSteps, { passive:true })
-  stepping(one('.pk-slide'), delta => {
-    const step = figures[1].offsetLeft - figures[0].offsetLeft
-    const end = rail.scrollWidth - rail.clientWidth
-    const dest = rail.scrollLeft + step * delta
-    if (delta > 0) rail.scrollLeft = rail.scrollLeft >= end - 2 ? 0 : Math.min(dest,end)
-    else rail.scrollLeft = rail.scrollLeft <= 2 ? end : Math.max(0,dest)
-  })
-
-  save.onclick = () => {
+  function view(node) {
+    viewed = node
+    const img = one('img',node)
+    const sequence = figures.includes(node) ? figures : entries
+    const show = one('.pk-whole')
+    show.src = img.getAttribute('src')
+    show.alt = img.alt
+    one('.op-view-name').textContent = label(node) || img.alt
+    one('.op-credit').textContent = img.dataset.credit || ''
+    one('.op-view-count').textContent = sequence.includes(node) ? (sequence.indexOf(node)+1)+' / '+sequence.length : ''
+    one('[data-choose]').hidden = !node.dataset.col
+    if (!viewer.open) viewer.showModal()
+  }
+  if (viewer) {
+    original.onclick = e => { e.preventDefault(); view(pending ? original : active()) }
+    if (!pending) stepping(viewer,delta => {
+      const sequence = figures.includes(viewed) ? figures : entries
+      view(sequence[cycle(sequence.indexOf(viewed)+delta,sequence.length)])
+    })
+    one('[data-choose]').onclick = e => { e.preventDefault(); choose(viewed) }
+  }
+  for (const fig of figures) {
+    one('.pk-shot',fig).onclick = e => { e.preventDefault(); view(fig) }
+    const a = one('.pk-shown a',fig)
+    if (a) a.onclick = e => { e.preventDefault(); choose(fig) }
+  }
+  if (figures.length > 1) {
+    const rail = one('.pk-rail')
+    const showSteps = () => { one('.pk-slide').hidden = rail.scrollWidth <= rail.clientWidth + 1 }
+    showSteps()
+    window.addEventListener('resize',showSteps,{passive:true})
+    stepping(one('.pk-slide'),delta => {
+      const step = figures[1].offsetLeft - figures[0].offsetLeft
+      const end = rail.scrollWidth - rail.clientWidth
+      if (delta > 0) rail.scrollLeft = rail.scrollLeft >= end - 2 ? 0 : Math.min(rail.scrollLeft+step,end)
+      else rail.scrollLeft = rail.scrollLeft <= 2 ? end : Math.max(0,rail.scrollLeft-step)
+    })
+  }
+  if (save) save.onclick = () => {
     if (store.list.some(x => x.key === selected.key)) store.list = store.list.filter(x => x.key !== selected.key)
     else store.list.push(selected)
     sync()
     one('.op-live').textContent = save.getAttribute('aria-pressed') === 'true' ? t('Αποθηκεύτηκε','Saved') : t('Αφαιρέθηκε','Removed')
   }
-  one('.mb-add').onclick = () => {
+  if (save) one('.mb-add').onclick = () => {
     if (!store.board.some(x => x.key === selected.key)) store.board.push(selected)
     sync()
     review('board')
@@ -384,9 +495,9 @@
     one('#enquiry').scrollIntoView({block:'start'})
     message.focus({preventScroll:true})
   }
-  one('[data-sample]').onclick = event => {
+  one('.pk-solid').onclick = event => {
     event.preventDefault()
-    ask('samples', selected.title)
+    ask(save ? 'samples' : 'info', selected.title)
   }
   all('[data-doc]').forEach(a => {
     a.onclick = event => {
