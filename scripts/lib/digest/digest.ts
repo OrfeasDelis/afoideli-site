@@ -488,6 +488,7 @@ export function digestCollection(input: DigestInput): Digest {
     ...(technical === undefined ? {} : { technical: technical.table }),
     ...(configurations === undefined ? {} : { configurations: configurations.table }),
     ...(codes === undefined ? {} : { codes }),
+    ...(site.mirror === undefined ? {} : { mirror: site.mirror }),
     ...(charts.charts === undefined ? {} : { charts: [...charts.charts] }),
     ...shading,
     ...(pieces.pieces === undefined ? {} : { pieces: [...pieces.pieces] }),

@@ -1,4 +1,4 @@
-> Made on 26 December 2026 from the records of commit 7d87c65 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 26 December 2026 from the records of commit f99b0f5 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Listings
 
@@ -59,6 +59,8 @@ What each category page's cards and filters read of its records (`listing.reads`
 | `grades` | 0 |  |
 | `keyFacts` | 0 |  |
 | `alsoIn` | 0 |  |
+| `codes` | 0 |  |
+| `mirror` | 0 |  |
 
 ### Products: 0
 
@@ -75,6 +77,7 @@ What each category page's cards and filters read of its records (`listing.reads`
 | `formats[].codes` | 0 |  |
 | `keyFacts[].label` | 0 |  |
 | `keyFacts[].value` | 0 |  |
+| `mirror` | 0 |  |
 
 ## furniture-category (furniture)
 

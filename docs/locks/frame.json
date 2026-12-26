@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 37,
+  "version": 38,
   "lockedOn": "2026-12-18",
-  "decision": "D-232",
+  "decision": "D-233",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -79,15 +79,15 @@
     ]
   },
   "pins": {
-    "docs/locks/frame.md": "5109ad338fd39175bf6fb004c4c3c8094b59c5c9cdae336b4be4a5e7dc192bef",
+    "docs/locks/frame.md": "a1cbfce3559490a7476b74998c726f6df01062790cbd0a5f1d91997c4fbd54ec",
     "docs/design/pages/FRAME.md": "964717b32db7ea2d5c4f36608cefd0ac096385ea7eab1038a52ff74733f3494b",
     "web/wp-content/themes/afoideli/views/frame-header.php": "db6234965b2fa947f71b8a5f809ae0d0e0b8d5fbabd40ba7d883be1e72a8f736",
     "web/wp-content/themes/afoideli/views/frame-footer.php": "34c5dd34d31b73102d4370750882f768704184f2695fddaa0fa485a1400c6889",
     "web/wp-content/themes/afoideli/inc/frame.php": "c5fdeae38f6f1a9e5fcdc152a3f5f5603022a44be87abc190667c15ef90d2492",
     "web/wp-content/themes/afoideli/assets/css/menu.css": "66e2bf34334e3682c7af38082051e8e9c89d75dbfc746d6600fa87c214f669de",
     "web/wp-content/themes/afoideli/assets/js/core.js": "b60aae8fc56a7b4aaa9faf1660e1b500eb47869f962ae34da8bd55648087a52f",
-    "web/wp-content/plugins/afoideli-core/inc/frame.php": "20f655679a81f7b654c4572dfbcc0264611e4739eab2b2b7de4fc7e6f9bbb867",
-    "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "b790a4a1fc328179e31df81f0ac7597a218b738c94101af0b84c1ea97ed8d0b7",
+    "web/wp-content/plugins/afoideli-core/inc/frame.php": "1627d386ae3ea396ee3cb59e7bb6e2a536fbd03ef10c94a62310db93eb653984",
+    "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "154d5dba49fb26cf7c942a608ff6060eefb3900290b64e2cdf97b0e8da6759cb",
     "web/wp-content/themes/afoideli/views/home.php": "73c7865bae01ab5d4ca88c320d15e4090147f2388813ed0a34c49e3411c82c85",
     "web/wp-content/themes/afoideli/inc/home.php": "93c331be8966c61cbf53c8e134685efdbd94a94375045ddf29ac9a0245c338c9",
     "web/wp-content/themes/afoideli/assets/css/home.css": "dc545d4efd45de88d5c22565310187bce2d62ae3a67567bdf5658e5d4ed0dc3f",
@@ -100,7 +100,7 @@
     "web/wp-content/themes/afoideli/assets/js/finish.js": "1c1806d37cf6ff844d5007f90b5270031c3950b89301c76fee8d219bffccc1bd",
     "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js": "e5dc77d0b79e519f688340d6d3db28dcd0e98267c7a63353a13c9bae4ee0207b",
     "web/wp-content/plugins/afoideli-core/inc/listing/values.php": "93c07daf19d6356b14f10f59f9c7caefecccbefba14df4ab1c3356705e58356c",
-    "web/wp-content/plugins/afoideli-core/inc/listing/groups.php": "d0bc2ff1a151b51c8c309a4a446c11c3b51541623844e494899cd26446a7e986",
+    "web/wp-content/plugins/afoideli-core/inc/listing/groups.php": "d7106dfeddc677d4a1d49fe4ff949d9e99fc115651ed486f92aad62dde8d1fe0",
     "web/wp-content/plugins/afoideli-core/inc/listing-build.php": "c2049f4615a444d24cde427c579aedff94839be4af07efe53086471f80b334a5",
     "web/wp-content/plugins/afoideli-core/inc/listing.php": "10a62bef7bd4837ed23768c240866446119d069753938b30babdb8c003dff7b0",
     "web/wp-content/themes/afoideli/assets/css/enquiries.css": "819c03d2e06e75bef03b49ef38713faad4a1a996e152ad85bb2372ece249aeb3",
@@ -336,6 +336,12 @@
       "date": "2026-12-26",
       "decision": "D-232",
       "note": "functions.php loads the kitchen variation's page"
+    },
+    {
+      "version": 38,
+      "date": "2026-12-26",
+      "decision": "D-233",
+      "note": "The mirrors' kinds in the menu; the shared vocabulary of the mirrors"
     }
   ]
 }

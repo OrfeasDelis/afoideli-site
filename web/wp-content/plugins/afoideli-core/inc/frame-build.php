@@ -268,6 +268,8 @@ final class Afoideli_Frame_Builder {
 		// nothing goes under the menu's «More categories» and leads to its enquiry.
 		$holds   = array();
 		$where   = array();
+		$ranges  = array();
+		$kinds   = array();
 		$lines   = self::lines();
 		$grouped = array();
 		foreach ( $this->source->records( 'collection' ) as $uid => $record ) {
@@ -278,6 +280,9 @@ final class Afoideli_Frame_Builder {
 			}
 			// A category that only lists a collection filed elsewhere holds it too (D-228).
 			$holds = array_fill_keys( afoideli_listing_categories( $record ), true ) + $holds;
+			if ( in_array( 'mirrors', afoideli_listing_categories( $record ), true ) ) {
+				$ranges[ $uid ] = afoideli_listing_mirror_kind( $record );
+			}
 		}
 		foreach ( $this->source->records( 'product' ) as $uid => $record ) {
 			if ( ! $this->source->published( 'product', $uid, $lang ) ) {
@@ -287,10 +292,16 @@ final class Afoideli_Frame_Builder {
 			if ( '' !== $category ) {
 				$holds[ $category ] = true;
 			}
+			if ( 'mirrors' === $category ) {
+				unset( $ranges[ (string) ( $record['collection'] ?? '' ) ] );
+				$kinds[ afoideli_listing_mirror_kind( $record ) ] = true;
+			}
 			if ( isset( $lines[ $category ] ) ) {
 				$grouped[ $category ][ afoideli_lcat_piece( $record, $category )['line'] ?? '' ] = true;
 			}
 		}
+		// A collection without a model of its own is listed by its own kind; the empty key, no kind, names nothing below.
+		$kinds = array_intersect_key( $kinds + array_fill_keys( $ranges, true ), AFOIDELI_LISTING_PIECES['mirrors'] );
 
 		$categories = array();
 		foreach ( $order as $id ) {
@@ -306,6 +317,19 @@ final class Afoideli_Frame_Builder {
 							'holds' => isset( $held[ $id ][ $sub ] ),
 						);
 					}
+				}
+			}
+			// The kinds of the mirrors (D-233): the listing's own, in its order, of what is published. One kind is no choice.
+			if ( 'mirrors' === $id && count( $kinds ) > 1 ) {
+				foreach ( array_intersect_key( AFOIDELI_LISTING_PIECES['mirrors'], $kinds ) as $kind => $words ) {
+					$subs[] = array(
+						'id'    => $kind,
+						'label' => $words[ $lang ],
+						'short' => $words[ $lang ],
+						'href'  => self::path( '/categories/mirrors', $lang ) . '?line=' . $kind . '&view=products#browse',
+						'holds' => true,
+						'line'  => true,
+					);
 				}
 			}
 			// The groups that hold a published piece in the language, each a view of the category's one page (D-229).

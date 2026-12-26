@@ -2,9 +2,9 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 14,
+  "version": 15,
   "lockedOn": "2026-12-14",
-  "decision": "D-229",
+  "decision": "D-233",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -134,7 +134,7 @@
   "pins": {
     "docs/locks/product-sheet.md": "c7f959e5f8191ff8c07f16effd7ed46c3c88070a4e68b426bb93e828ef1cfecc",
     "docs/design/pages/PRODUCT_SHEET.md": "7ec1523de865c197f4019f283fc3d5aa28dc2b6f5d6165e01f6cb389d13d1fbd",
-    "web/wp-content/themes/afoideli/inc/product-sheet.php": "41f28e08236bef2c19875498471d4d3af46d7861fd9f5179b1b97df2e1a4b8ab",
+    "web/wp-content/themes/afoideli/inc/product-sheet.php": "5c73640a844026622fd6b85c73c9480a4f3857246a14dd264b54a2b43b6fc78f",
     "web/wp-content/themes/afoideli/inc/product-look.php": "45e77acebd9ba72d8913bc848210d869f26dd4567541d59e1be6542321bf0ab3",
     "web/wp-content/themes/afoideli/views/product-sheet.php": "f2523063f1a7286530d55d89d9e946ab52f1a8b4eb8fafcbc2930a7f35e856a0",
     "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "d739cdf3ef0c583ca167d2ff8d0b837671380701a96dc1ccc99dd9ba28ce7672",
@@ -224,6 +224,12 @@
       "date": "2026-12-26",
       "decision": "D-229",
       "note": "An accessory's finish without a photograph shows the model's, and says so (D-229)"
+    },
+    {
+      "version": 15,
+      "date": "2026-12-26",
+      "decision": "D-233",
+      "note": "A mirror's page is the shared product sheet"
     }
   ]
 }

@@ -722,3 +722,19 @@ html:has(.board-dialog[open]) { overflow: hidden; }
 .tc-uses a:is([aria-current], :hover) { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .tc-pieces .ad-card[hidden] { display: none; }
 
+/* The codes a maker prints of the whole collection alone (D-233): plain links in columns, the one asked for named over them. */
+.tc .tc-codes-printed { display: grid; gap: var(--s-row); grid-template-columns: minmax(0, 1fr); scroll-margin-top: calc(var(--header-h) + 70px); }
+.tc .tc-codes-printed .tc-head { margin: 0; align-self: start; }
+.tc .tc-code-chosen { display: grid; gap: 4px; margin: 0 0 var(--space-4); }
+.tc .tc-code-chosen b { font-size: clamp(1.5rem, 2.3vw, 2.4rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.2; overflow-wrap: anywhere; }
+.tc .tc-code-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 0 var(--space-3); margin: 0; padding: 0; list-style: none; }
+.tc .tc-code-list a { display: flex; align-items: center; min-height: var(--size-touch); font-size: 15px; font-variant-numeric: tabular-nums; color: var(--color-text-secondary); text-decoration: none; }
+.tc .tc-code-list a:is(:hover, [aria-current]) { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.tc .tc-code-note { max-width: 62ch; margin: var(--space-3) 0 0; color: var(--color-text-secondary); }
+.tc .tc-codes-printed h3 { margin: var(--space-5) 0 var(--space-3); }
+.tc .tc-builds { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-4); margin: 0; }
+.tc .tc-builds dt { font-weight: 600; }
+.tc .tc-builds dd { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+@media (min-width: 900px) {
+  .tc .tc-codes-printed { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--pad); }
+}

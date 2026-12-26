@@ -93,6 +93,45 @@ const AFOIDELI_LISTING_PIECES = array(
 		'part'        => array( 'el' => 'Μίκτες, διανομείς και εξαρτήματα', 'en' => 'Mixers, diverters and parts' ),
 		'accessory'   => array( 'el' => 'Αξεσουάρ μπάνιου', 'en' => 'Bathroom accessories' ),
 	),
+	// The menu, the line under the opener and the address of the mirrors say these, in this order (D-233).
+	'mirrors'   => array(
+		'wall'       => array( 'el' => 'Τοίχου', 'en' => 'Wall mirrors' ),
+		'ceiling'    => array( 'el' => 'Οροφής', 'en' => 'Ceiling mirrors' ),
+		'cabinet'    => array( 'el' => 'Με ερμάριο', 'en' => 'Mirror cabinets' ),
+		'shelf'      => array( 'el' => 'Με ράφι', 'en' => 'With shelf' ),
+		'decorative' => array( 'el' => 'Διακοσμητικοί', 'en' => 'Decorative' ),
+	),
+);
+
+/** What the mirrors are filtered by beside their kind, maker and collection, in the filters' order (D-233). */
+const AFOIDELI_LISTING_MIRRORS = array(
+	'shape' => array(
+		'round'     => array( 'el' => 'Στρογγυλό', 'en' => 'Round' ),
+		'oval'      => array( 'el' => 'Οβάλ', 'en' => 'Oval' ),
+		'rectangle' => array( 'el' => 'Ορθογώνιο', 'en' => 'Rectangular' ),
+	),
+	'mount' => array(
+		'wall'    => array( 'el' => 'Τοίχος', 'en' => 'Wall' ),
+		'ceiling' => array( 'el' => 'Οροφή', 'en' => 'Ceiling' ),
+	),
+	'light' => array(
+		'led'   => array( 'el' => 'Με LED', 'en' => 'With LED' ),
+		'unlit' => array( 'el' => 'Χωρίς φωτισμό', 'en' => 'Without lighting' ),
+	),
+	'frame' => array(
+		'metal'   => array( 'el' => 'Μέταλλο', 'en' => 'Metal' ),
+		'glass'   => array( 'el' => 'Γυαλί', 'en' => 'Glass' ),
+		'wood'    => array( 'el' => 'Ξύλο', 'en' => 'Wood' ),
+		'ceramic' => array( 'el' => 'Κεραμικό', 'en' => 'Ceramic' ),
+	),
+	// By the nominal width or the diameter; `to` is the widest that belongs, in millimetres. `open` are the words of a group
+	// that holds a width between two whole centimetres (50.5 cm), which the plain words would leave out.
+	'width' => array(
+		'small'  => array( 'el' => 'Έως 50 cm', 'en' => 'Up to 50 cm', 'to' => 500 ),
+		'medium' => array( 'el' => '51–70 cm', 'en' => '51–70 cm', 'to' => 700, 'open' => array( 'el' => 'Πάνω από 50 έως 70 cm', 'en' => 'Over 50 to 70 cm' ) ),
+		'large'  => array( 'el' => '71–90 cm', 'en' => '71–90 cm', 'to' => 900, 'open' => array( 'el' => 'Πάνω από 70 έως 90 cm', 'en' => 'Over 70 to 90 cm' ) ),
+		'wide'   => array( 'el' => 'Πάνω από 90 cm', 'en' => 'Over 90 cm', 'to' => PHP_INT_MAX ),
+	),
 );
 
 /**
@@ -265,4 +304,69 @@ function afoideli_listing_tap_families( array $record ): array {
 		}
 	}
 	return array() !== $out || '' === $type ? $out : array( 'part' );
+}
+
+/**
+ * The versions of a mirror as its record documents them (D-233): one for each entry of `mirror.versions`, what the entry
+ * says over what holds of the whole mirror; one alone where it lists none. A trait nobody states is left out of it.
+ *
+ * @param array $record A product, or a collection without products.
+ * @return array<int, array{shape?: string, mount?: string, light?: string, frame?: string[], size?: array}>
+ */
+function afoideli_listing_mirror_versions( array $record ): array {
+	$mirror = is_array( $record['mirror'] ?? null ) ? $record['mirror'] : array();
+	$found  = array();
+	foreach ( is_array( $mirror['versions'] ?? null ) && array() !== $mirror['versions'] ? $mirror['versions'] : array( array() ) as $version ) {
+		$one = array();
+		foreach ( array( 'shape' => 'shape', 'mount' => 'mounting', 'light' => 'lighting', 'frame' => 'frame', 'size' => 'size' ) as $trait => $field ) {
+			$value = $version[ $field ] ?? $mirror[ $field ] ?? null;
+			if ( null !== $value ) {
+				$one[ $trait ] = $value;
+			}
+		}
+		$found[] = $one;
+	}
+	return $found;
+}
+
+/**
+ * The one kind a mirror is listed under (D-233), from its evidence: a cabinet, then a shelf of its own, then a decorative
+ * piece, else how every version that says so is mounted. "" where that names none or more than one: it stands in All.
+ *
+ * @param array $record A product, or a collection without products.
+ * @return string A key of AFOIDELI_LISTING_PIECES['mirrors'], or "".
+ */
+function afoideli_listing_mirror_kind( array $record ): string {
+	$mirror = is_array( $record['mirror'] ?? null ) ? $record['mirror'] : array();
+	if ( isset( $mirror['storage'] ) || ! empty( $mirror['decorative'] ) ) {
+		$kind = (string) ( $mirror['storage'] ?? 'decorative' );
+	} else {
+		$ways = array_values( array_unique( array_column( afoideli_listing_mirror_versions( $record ), 'mount' ) ) );
+		$kind = 1 === count( $ways ) ? (string) $ways[0] : '';
+	}
+	return isset( AFOIDELI_LISTING_PIECES['mirrors'][ $kind ] ) ? $kind : '';
+}
+
+/**
+ * A documented size in millimetres, or null.
+ *
+ * @param mixed $size { of, value, unit }.
+ */
+function afoideli_listing_mirror_mm( $size ): ?float {
+	$value = is_array( $size ) ? ( $size['value'] ?? null ) : null;
+	return is_int( $value ) || is_float( $value ) ? round( $value * ( 'cm' === ( $size['unit'] ?? '' ) ? 10 : 1 ), 3 ) : null;
+}
+
+/**
+ * The group of widths a size belongs to.
+ *
+ * @param float $mm Millimetres.
+ */
+function afoideli_listing_mirror_band( float $mm ): string {
+	foreach ( AFOIDELI_LISTING_MIRRORS['width'] as $band => $words ) {
+		if ( $mm <= $words['to'] ) {
+			return $band;
+		}
+	}
+	return 'wide';
 }

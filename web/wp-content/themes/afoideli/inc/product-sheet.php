@@ -30,7 +30,7 @@ defined( 'ABSPATH' ) || exit;
 const AFOIDELI_PS_FAMILY = 'product-sheet';
 
 /** The categories whose products use this sheet until each has a page of its own design (D-215). */
-const AFOIDELI_PS_OTHERS = array( 'furniture', 'wall-panels', 'accessories', 'radiators', 'wellness', 'shading' );
+const AFOIDELI_PS_OTHERS = array( 'furniture', 'wall-panels', 'accessories', 'radiators', 'wellness', 'shading', 'mirrors' );
 
 /**
  * The lock's slots (docs/locks/product-sheet.md, D-046): the products whose front views were reviewed by the designer,

@@ -29,6 +29,7 @@ The frame shows no record of its own: nothing is collected for it.
 | --- | --- | --- |
 | A category's label | `content/taxonomy/categories.json` | The category's id |
 | Whether a category holds something, and its brands and first picture on the home | Published collections and products by `category`, collections by `alsoIn` too (D-228) | The category answers with its enquiry |
+| The fold of the mirrors (D-233) | The kinds their published records give, in the listing's order, from two, each a view of the category's one page; the kind shown is marked | No fold |
 | The fold of accessories (D-229) | The groups of the listing mapping (`AFOIDELI_LCAT_LINES`) that hold a published piece, in its order, each a view of the category's one page (`?line=<key>&view=products#browse`); the group shown is marked. Not in the route's data, nor an enquiry's subject | A group that holds nothing is left out |
 | A category's fold in the menu (D-224) | Its sub-categories that hold something, from one; before, from two | No fold |
 | Contact with a colour named (D-224) | `?items=<collection>.<colour>[,…]`, at most two, named from the records (`inc/enquiry/site.php`), listed over the fields and sent as the request's choices | What the records do not hold is left out |

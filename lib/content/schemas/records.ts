@@ -1,6 +1,6 @@
 // The record types: one file per record, both languages inside.
 import { z } from "zod";
-import { APPLICATIONS, FORMAT_GROUPS, IMAGE_MODES, MOUNTINGS, PREVIEW_PARTS, PRODUCT_USES, SANITARY_KINDS } from "../constants.ts";
+import { APPLICATIONS, FORMAT_GROUPS, IMAGE_MODES, MIRROR_FRAMES, MIRROR_LIGHTING, MIRROR_MOUNTINGS, MIRROR_SHAPES, MIRROR_STORAGE, MOUNTINGS, PREVIEW_PARTS, PRODUCT_USES, SANITARY_KINDS } from "../constants.ts";
 import {
   Download,
   EditorialBlock,
@@ -64,6 +64,40 @@ export const ProductPreview = z.strictObject({
     )
     .min(1, { error: "outlines at least one part" })
     .refine((parts) => new Set(parts.map((entry) => entry.part)).size === parts.length, { error: "outlines each part once" }),
+});
+
+/** What is true of a mirror in every version, or of one documented version (D-233). A trait no source states is left out. */
+const mirrorTraits = {
+  shape: z.enum(MIRROR_SHAPES).optional(),
+  mounting: z.enum(MIRROR_MOUNTINGS).optional(),
+  /** «unlit» only where the maker offers it without a light: a source that says nothing leaves this out. */
+  lighting: z.enum(MIRROR_LIGHTING).optional(),
+  /** What the mirror's own frame is made of; never the body of its cabinet. */
+  frame: z
+    .array(z.enum(MIRROR_FRAMES))
+    .min(1, { error: "names at least one material, or is left out" })
+    .refine((list) => new Set(list).size === list.length, { error: "names each material once" })
+    .optional(),
+  /** The nominal width, or a round mirror's diameter, in the unit printed. Never a frame's thickness. */
+  size: z.strictObject({ of: z.enum(["width", "diameter"]), value: Measure, unit: z.enum(["mm", "cm"]) }).optional(),
+};
+
+/**
+ * What a mirror's maker documents of it (D-233): the evidence its kind and its filters are derived from at import, never
+ * read off a code, a photograph or another piece. `versions` are the articles as the maker offers them, one entry for each
+ * documented combination; what an entry says holds over the traits above it. `source` is the document that says it all.
+ */
+export const MirrorFacts = z.strictObject({
+  /** A cabinet behind the mirror, or an open shelf that is part of it. Shelves inside a cabinet are a cabinet. */
+  storage: z.enum(MIRROR_STORAGE).optional(),
+  /** The maker presents the mirror as a decorative piece: a printed image, an artwork. */
+  decorative: z.literal(true).optional(),
+  ...mirrorTraits,
+  versions: z
+    .array(z.strictObject({ code: NonEmpty.optional(), ...mirrorTraits }))
+    .min(1, { error: "lists at least one version, or is left out" })
+    .optional(),
+  source: NonEmpty,
 });
 
 /** A brand: a maker the business carries, with its page's copy and media. */
@@ -310,6 +344,8 @@ export const CollectionSchema = z.strictObject({
   technical: TechTable.optional(),
   configurations: ConfigurationTable.optional(),
   codes: CodeList.optional(),
+  /** Mirrors alone (D-233): what holds of every mirror of the collection. Integrity rule 2. */
+  mirror: MirrorFacts.optional(),
   charts: z.array(ColourChart).min(1, { error: "holds at least one chart, or is left out" }).optional(),
   /** A kitchen collection's doors shown close up (D-197); left out where the maker singles out none. */
   doorDetails: z.array(DoorDetail).min(1, { error: "holds at least one door, or is left out" }).optional(),
@@ -366,6 +402,8 @@ export const ProductSchema = z.strictObject({
     .min(1, { error: "lists at least one sub-category, or is left out" })
     .refine((list) => new Set(list).size === list.length, { error: "lists each sub-category once" })
     .optional(),
+  /** Mirrors alone (D-233): the evidence for its kind and its filters. Integrity rule 2. */
+  mirror: MirrorFacts.optional(),
   features: z.array(Localized).optional(),
   /**
    * The name of each part of a combined finish («Crystal clear / Chrome»: glass, handle), in the parts' order, as the

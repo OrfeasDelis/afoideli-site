@@ -332,4 +332,53 @@ return array(
 		afd_same( '11.2x11.2x4.5', afoideli_listing_module( '11,2x11,2x4,5 cm / 4.3”x4.3”x1.8”', 'en' )[0] );
 		afd_same( null, afoideli_listing_module( '60x120 cm', 'el' ) );
 	},
+	'a mirror has one kind, by its evidence: a cabinet, a shelf, a decorative piece, else its one way of mounting (D-233)' => static function () {
+		$kind = static fn( ?array $mirror ) => afoideli_listing_mirror_kind( null === $mirror ? array() : array( 'mirror' => $mirror ) );
+		afd_same( 'cabinet', $kind( array( 'storage' => 'cabinet', 'decorative' => true, 'mounting' => 'wall' ) ) );
+		afd_same( 'shelf', $kind( array( 'storage' => 'shelf', 'decorative' => true, 'mounting' => 'ceiling' ) ) );
+		afd_same( 'decorative', $kind( array( 'decorative' => true, 'mounting' => 'wall' ) ) );
+		afd_same( 'ceiling', $kind( array( 'versions' => array( array( 'mounting' => 'ceiling' ), array() ) ) ) );
+		afd_same( '', $kind( array( 'versions' => array( array( 'mounting' => 'ceiling' ), array( 'mounting' => 'wall' ) ) ) ) );
+		afd_same( '', $kind( array( 'shape' => 'round' ) ) );
+		afd_same( '', $kind( null ) );
+		afd_same( array( 'Τοίχου', 'Οροφής', 'Με ερμάριο', 'Με ράφι', 'Διακοσμητικοί' ), array_column( array_values( AFOIDELI_LISTING_PIECES['mirrors'] ), 'el' ) );
+		afd_same( array( 'Wall mirrors', 'Ceiling mirrors', 'Mirror cabinets', 'With shelf', 'Decorative' ), array_column( array_values( AFOIDELI_LISTING_PIECES['mirrors'] ), 'en' ) );
+	},
+	'a mirror\'s width is compared in millimetres, each bound its own group\'s, and printed as documented (D-233)' => static function () {
+		$band = static fn( $value, string $unit ) => afoideli_listing_mirror_band( afoideli_listing_mirror_mm( array( 'value' => $value, 'unit' => $unit ) ) );
+		afd_same( array( 'small', 'medium', 'medium', 'large', 'large', 'wide' ), array( $band( 50, 'cm' ), $band( 500.5, 'mm' ), $band( 700, 'mm' ), $band( 70.1, 'cm' ), $band( 90, 'cm' ), $band( 901, 'mm' ) ) );
+		afd_same( null, afoideli_listing_mirror_mm( null ) );
+		$of = static fn( array $sizes, string $lang ) => str_replace( "\u{00A0}", ' ', afoideli_lcat_mirror_width( array( 'mirror' => array( 'versions' => array_map( static fn( $size ) => array( 'size' => $size ), $sizes ) ) ), $lang ) );
+		$cm = static fn( $value, string $what = 'width' ) => array( 'of' => $what, 'value' => $value, 'unit' => 'cm' );
+		afd_same( '95,5 cm', $of( array( $cm( 95.5 ), $cm( 95.5 ) ), 'el' ) );
+		afd_same( 'Ø 90 cm', $of( array( $cm( 90, 'diameter' ) ), 'en' ) );
+		afd_same( '40, 60, 80 cm', $of( array( $cm( 80 ), $cm( 40 ), $cm( 60 ) ), 'en' ) );
+		afd_same( '40–100 cm', $of( array( $cm( 80 ), $cm( 40 ), $cm( 60 ), $cm( 100 ) ), 'en' ) );
+	},
+	'a mirror has a row for each documented version; what its maker leaves out is in none; a collection without a model is one of the models (D-233)' => static function () use ( $picture, $definition, $text ) {
+		$cleared = $picture( '/m/mirror.webp' );
+		$cleared['card']['rights'] = 'cleared';
+		$range   = array( 'id' => 'fx-lit', 'slug' => 'fx-lit', 'name' => 'Lit', 'brand' => 'fx', 'category' => 'mirrors', 'media' => $picture( '/m/uncleared.webp' ) );
+		$print   = array( 'id' => 'fx-print', 'slug' => 'fx-print', 'name' => 'Print', 'brand' => 'fx', 'category' => 'mirrors', 'media' => $cleared, 'mirror' => array( 'decorative' => true ), 'codes' => array( 'codes' => array( array( 'code' => 'p1' ), array( 'code' => 'P1W' ) ) ) );
+		$bath    = array( 'id' => 'fx-set', 'slug' => 'fx-set', 'name' => 'Set', 'brand' => 'fx', 'category' => 'furniture' );
+		$one     = array( 'id' => 'fx-lit-1', 'slug' => 'fx-lit-1', 'name' => 'One', 'brand' => 'fx', 'collection' => 'fx-lit', 'type' => $text( 'Καθρέπτης', 'Mirror' ), 'media' => $cleared, 'mirror' => array( 'shape' => 'round', 'mounting' => 'wall', 'versions' => array( array( 'lighting' => 'led', 'size' => array( 'of' => 'width', 'value' => 50.5, 'unit' => 'cm' ) ), array( 'frame' => array( 'wood', 'metal' ) ) ) ) );
+		$vanity  = array( 'id' => 'fx-vanity', 'slug' => 'fx-vanity', 'name' => 'Vanity with mirror', 'brand' => 'fx', 'collection' => 'fx-set', 'type' => $text( 'Έπιπλο με καθρέπτη', 'Cabinet with mirror' ) );
+		$context = call_user_func( $definition['prepare'], new Afd_Test_Source( array( 'brand' => array( array( 'id' => 'fx', 'name' => 'Fx' ) ), 'collection' => array( $range, $print, $bath ), 'product' => array( $one, $vanity ) ) ), 'catalogue-category' );
+		$project = static fn( string $kind, array $record, string $lang = 'el' ) => call_user_func( $definition['project'], $kind, $record, $lang, $context );
+		$keys    = static fn( array $row ) => array_map( static fn( $values ) => implode( '+', array_column( $values, 0 ) ), $row );
+		$found   = $project( 'product', $one );
+		afd_same( array(
+			array( 'maker' => 'fx', 'set' => 'fx-lit', 'line' => 'wall', 'shape' => 'round', 'mount' => 'wall', 'light' => 'led', 'width' => 'medium' ),
+			array( 'maker' => 'fx', 'set' => 'fx-lit', 'line' => 'wall', 'shape' => 'round', 'mount' => 'wall', 'frame' => 'wood+metal' ),
+		), array_map( $keys, $found['rows'] ) );
+		afd_same( 'Πάνω από 50 έως 70 cm', $found['rows'][0]['width'][0][1] );
+		afd_same( array_map( $keys, $found['rows'] ), array_map( $keys, $project( 'collection', $range )['rows'] ) );
+		afd_same( '', $project( 'collection', $range )['card']['picture']['src'] );
+		afd_same( null, $project( 'reference', $range ) );
+		$alone = $project( 'reference', $print );
+		afd_same( array( array( 'maker' => 'fx', 'set' => 'fx-print', 'line' => 'decorative' ) ), array_map( $keys, $alone['rows'] ) );
+		afd_same( array( 2, 'Διακοσμητικοί', '/m/mirror.webp' ), array( $alone['card']['codes'], $alone['card']['kind'], $alone['card']['picture']['src'] ) );
+		afd_same( null, $project( 'reference', $bath ) );
+		afd_same( false, in_array( 'mirrors', $project( 'product', $vanity )['subs'], true ) );
+	},
 );

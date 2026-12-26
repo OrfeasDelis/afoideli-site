@@ -122,3 +122,13 @@ export type Mounting = (typeof MOUNTINGS)[number];
  */
 export const PREVIEW_PARTS = ["basin", "cabinet", "towel-rail"] as const;
 export type PreviewPart = (typeof PREVIEW_PARTS)[number];
+
+/**
+ * What a mirror's maker documents of it (D-233), the values the mirrors' filters read. Their words in both languages, and
+ * the kinds the mirrors are listed under, are the plugin's (inc/listing/groups.php).
+ */
+export const MIRROR_STORAGE = ["cabinet", "shelf"] as const;
+export const MIRROR_SHAPES = ["round", "oval", "rectangle"] as const;
+export const MIRROR_MOUNTINGS = ["wall", "ceiling"] as const;
+export const MIRROR_LIGHTING = ["led", "unlit"] as const;
+export const MIRROR_FRAMES = ["metal", "glass", "wood", "ceramic"] as const;

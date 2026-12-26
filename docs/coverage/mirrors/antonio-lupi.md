@@ -1,4 +1,4 @@
-> Made on 26 December 2026 from the records of commit 7d87c65 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 26 December 2026 from the records of commit f99b0f5 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Coverage: mirrors, Antonio Lupi
 
@@ -10,6 +10,6 @@
 
 | Collection | Publish | Notes | Missing |
 | --- | :---: | ---: | --- |
-| `antonio-lupi-collage` | yes | 4 | sub; media.card.caption; media.card.position; media.hero.position; media.portraits; media.wide.src; media.wide.alt.{el,en}; media.wide.width; media.wide.height; media.wide.position; technical.source.{el,en}; media.hero.pdfPage; media.hero.credit; no colours[]; no material.*; no surfaces[]; no formats.*; no formatLegend[]; no thickness[]; no media.card.shown[]; no media.hero.shown[]; no media.gallery[]; no technical.columns[]; no technical.rows[]; no grades[]; no packing.columns[]; no packing.rows[]; no pieces[]; no alsoIn[]; no finishSettings[] |
+| `antonio-lupi-collage` | yes | 4 | sub; media.card.caption; media.card.position; media.portraits; media.wide.src; media.wide.alt.{el,en}; media.wide.width; media.wide.height; media.wide.position; technical.source.{el,en}; media.hero.pdfPage; media.hero.credit; no colours[]; no material.*; no surfaces[]; no formats.*; no formatLegend[]; no thickness[]; no media.card.shown[]; no media.hero.shown[]; no media.gallery[]; no technical.columns[]; no technical.rows[]; no grades[]; no packing.columns[]; no packing.rows[]; no pieces[]; no alsoIn[]; no finishSettings[] |
 
 Notes: the count of the record's `unknown[]` and `flags[]`, what the maker does not state or what is in conflict. `npm run coverage -- --product=<id>` prints them with every gap.

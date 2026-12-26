@@ -11,6 +11,8 @@ const SURFACES = ["natural-materials", "parquet", "wall-panels"];
 const ids = (html, name) => [...html.matchAll(new RegExp(`<a class="${name}"[^>]*data-id="([^"]+)"`, "g"))].map((match) => match[1]);
 const NOISE = /<b>(?:Warning|Notice|Fatal error|Deprecated)<\/b>/;
 const PICKED = ["natural-materials", "parquet", "shading"]; // the collections on the tiles' picker (D-226, D-227, D-228)
+/** Listed by collection and by model under kinds of its own (D-233): tests/wp/suites/mirrors.mjs. */
+const KINDS = "mirrors";
 const USES = "accessories"; // browsed by the use of a piece, on the tiles' page: its suite is accessories.mjs (D-229)
 const MODELS = "shading"; // chosen by model and finish: its page has a suite of its own, sunbreaks.mjs (D-228)
 // The kitchens' page has a suite of its own, kitchen-category.mjs (D-231).
@@ -24,7 +26,7 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   const parent = Object.fromEntries(collections.map((record) => [record.id, record.category]));
 
   // ---------------------------------------------------------------------------------------- every category
-  for (const category of CATEGORIES.filter((id) => !SURFACES.includes(id) && id !== "wellness" && id !== MODELS && id !== USES)) {
+  for (const category of CATEGORIES.filter((id) => !SURFACES.includes(id) && id !== "wellness" && id !== MODELS && id !== USES && id !== KINDS)) {
     const sets = collections.filter((record) => record.category === category);
     const own = products.filter((record) => (record.category || parent[record.collection]) === category);
     for (const lang of ["el", "en"]) {
@@ -44,6 +46,10 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
     }
     const metric = lastMetric(`/categories/${category}/`);
     check(`/categories/${category}/: no whole record is read, ${metric?.queries} queries`, metric !== null && metric.record_queries <= types.list.record_queries && metric.queries <= types.list.queries, JSON.stringify(metric));
+  }
+  for (const path of ["/categories/mirrors/", "/en/categories/mirrors/"]) {
+    const { status, html } = await get(path);
+    check(`${path}: one h1, and a link to each collection filed there (D-233)`, status === 200 && count(html, /<h1\b/g) === 1 && !NOISE.test(html) && collections.filter((record) => record.category === KINDS).every((record) => html.includes(`/collections/${record.slug}/"`)));
   }
   // ---------------------------------------------------------------------------------------- the surfaces (D-223)
   for (const lang of ["el", "en"]) {

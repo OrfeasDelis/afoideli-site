@@ -2,9 +2,9 @@
   "id": "search",
   "title": "Site search",
   "state": "locked",
-  "version": 9,
+  "version": 10,
   "lockedOn": "2026-12-18",
-  "decision": "D-230",
+  "decision": "D-233",
   "specification": "docs/design/pages/SEARCH.md",
   "records": null,
   "layout": {
@@ -36,9 +36,9 @@
     ]
   },
   "pins": {
-    "docs/locks/search.md": "b282d8d405743852222bb7a1802629375180d339d98d4de63facf6612b876099",
+    "docs/locks/search.md": "f92f2d9ed32d07a57ed2b39ea02ac3a5afb979abbb994c5f3b954bac3131ed3f",
     "docs/design/pages/SEARCH.md": "034deacb7e4fc6cd475794ccd77a7e5b9cbbf08f0d80f5ec7568e22287570e52",
-    "web/wp-content/plugins/afoideli-core/inc/search/entries.php": "6f1fbf98c949ae8677e4af93b8e8660b71df51f7fbbda308c6f01f6e86d37233",
+    "web/wp-content/plugins/afoideli-core/inc/search/entries.php": "4abb32190e7d42e9e000bcc360180a622f89369785b0b2eb7651d6421b2b8538",
     "web/wp-content/themes/afoideli/inc/search.php": "e143115b2e36d62a51acec8c507d7422ea2d42c602a59f1fefa91b3657e8c3af",
     "web/wp-content/themes/afoideli/assets/js/search.js": "819e344f62530e56faba6feff3671e07475f973e0e322dae5bfd327d57d636a9"
   },
@@ -96,6 +96,12 @@
       "date": "2026-12-26",
       "decision": "D-230",
       "note": "a kitchen is found and shown by its model, layout and finishes"
+    },
+    {
+      "version": 10,
+      "date": "2026-12-26",
+      "decision": "D-233",
+      "note": "A code printed of a whole collection leads to it on the collection's page"
     }
   ]
 }

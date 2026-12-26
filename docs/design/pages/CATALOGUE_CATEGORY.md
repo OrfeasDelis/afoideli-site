@@ -4,6 +4,36 @@ One page for every category without a listing of its own (D-216). The owner's wo
 sunbreaks and accessories need to share the same layout as tiles … i want to emphasize in the collections and product
 browsability … user experience editorial yet straightforward. All should share a similar template if not the entirely same."
 
+## D-233: mirrors, on the tiles' page, by kind
+
+**This section holds over every section below for mirrors** (`AFOIDELI_LCAT_BY_KIND`), from the design of #158. `inc/catalogue-mirrors.php`, `views/catalogue-mirrors.php`,
+`views/catalogue-mirror-card.php`, on `tile-category.css` and `tile-category.js`.
+
+| Part | Shows | Left out when |
+| --- | --- | --- |
+| Opener, the H1 on it | The photographs of the first four collections that have one, in the collections' order; name and maker, to the collection. Arrows, keys, swipe; never by itself | No cleared, described, lying `media.hero` of 1,200 px: the trail and the H1. One photograph: no arrows, no count |
+| One collection alone | Maker, to the profile; H2 the name; summary; «Δείτε τη συλλογή»; «21 κωδικοί», to `#references` | More than one collection, or one with a model: the parts below |
+| The line | «Όλοι», then each kind that holds a mirror | Fewer than two kinds |
+| Filters | Shape, mounting, lighting, frame, width, maker, collection; `?choose=filters` prints the form, which opens the models | A group that would not narrow the kind; a choice the kind has none of. A choice the rest leaves empty is off |
+| «Συλλογές» | Cards 4:5, two across, three from 1,051 px. Of several models the one a selection leaves gives its photograph | – |
+| «Μοντέλα» | Cards 1:1, two across, four from 1,051 px: name, maker, kind · width; a collection without a model as «Συλλογή» | No collection has a model: no second view |
+| Makers, the showroom invitation | As the tiles' | A maker without a profile |
+
+**Address.** `line` (one), `shape`, `mount`, `light`, `frame`, `width`, `maker`, `set` (any of a group), `view=products|collections`, `choose`: keys, the same in both languages. A
+selection without `view` opens the models. Later pages: `/page/<n>/` of the collections, `/products/page/<n>/` of the models, 24 each. A kind keeps the filters where they leave it
+a mirror. Unknown words are ignored.
+
+| Field | | Read from |
+| --- | --- | --- |
+| Kind | Derived | `mirror.storage`, `.decorative`, `.mounting`, in that order |
+| Shape, mounting, lighting, frame | New, the maker states it | `mirror`, and `mirror.versions[]` over it |
+| Width | New, the maker states it | `mirror.size`: the nominal width or a diameter, as printed; its group derived at import |
+| Photograph | Exists | `media.card`, cleared; else the dotted frame |
+| Number of codes | Derived | `codes.codes[]` |
+
+**Search engines.** Title «Καθρέπτες · Αφοί Δελή»; the counts and the makers; `CollectionPage` with the collections as its `ItemList`. A selection, the models' first page and the open
+form are `noindex`; the canonical is the path, and the menu's selections are in no sitemap.
+
 ## D-231: kitchens, a room and not a list
 
 **This section holds over every section below for kitchens**, from the design of #159 (`index.html`, `en.html`). `inc/kitchen-category.php`, `views/kitchen-category.php`, its own sheet and script, over

@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Collection page",
   "state": "locked",
-  "version": 28,
+  "version": 29,
   "lockedOn": "2026-12-13",
-  "decision": "D-228",
+  "decision": "D-233",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -33,7 +33,9 @@
       "web/wp-content/themes/afoideli/inc/tile-picker.php",
       "web/wp-content/themes/afoideli/views/tile-picker.php",
       "web/wp-content/themes/afoideli/assets/css/tile-picker.css",
-      "web/wp-content/themes/afoideli/assets/js/tile-picker.js"
+      "web/wp-content/themes/afoideli/assets/js/tile-picker.js",
+      "web/wp-content/themes/afoideli/inc/collection-references.php",
+      "web/wp-content/themes/afoideli/views/collection-references.php"
     ],
     "slots": []
   },
@@ -304,10 +306,10 @@
   },
   "pins": {
     "docs/locks/tile-collection.md": "6aa4755cbdc3ea1c73e970cc73ae6088e2498dd06bb6ca678a2bdfc32e8f8f0e",
-    "docs/design/pages/TILE_COLLECTION.md": "ea35128f7821d60ea783c3ef0bee895e3a323da8cedd5c4b519f3d56fb3e0223",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "49d53141f4dcdba3b5782d662c2a72978c06a281b56813711d949e3f67dd849d",
-    "web/wp-content/themes/afoideli/views/tile-collection.php": "0bdbe1e05ef8d1beb7a266b55e79f3af991fab1f43b103d6432ba0a352563898",
-    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "120dd57c9b0c9eeb1afcb478930ce541b3c036bb46bf719b88bc4d9c75ea6931",
+    "docs/design/pages/TILE_COLLECTION.md": "a98b268d7316ff7aa276cece4531604b910e114be2259c4d2d648b670bb9138d",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "d39c3ad5a47661344aab07d075fd6d727315cda6afacfb8ab8212e1c8f4392ef",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "63d35fe901f292bb647cce8f609cc7b89661a77a8f15ba0aad23ce9f9a4006af",
+    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "5c1d14371d9f98508bcda1ea305d50c3db8f4e7290ad0e7ba0d82035aaef6921",
     "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "da1cfb98c2c783cfc9be4ec4bed9dfae0bdf305f72b7d9a15781f8677d5aed88",
     "web/wp-content/themes/afoideli/inc/family.php": "56d55199c6313a399c5d03d2f14cc0b111aa841295023f06e991bc6cb47a67d1",
     "web/wp-content/themes/afoideli/inc/pictures.php": "4eae4e219d28e3907058543117bfc932a22cdf54a7604bb1b274c8a317501354",
@@ -315,7 +317,9 @@
     "web/wp-content/themes/afoideli/inc/tile-picker.php": "5f30999ae49dd30143f52339ece6cd70f16eaad3fd4235aa2e88f239534b7f03",
     "web/wp-content/themes/afoideli/views/tile-picker.php": "ec304d1d77e8b346139f4e96406c4518515f73a365902b12a57c95c6f2459e71",
     "web/wp-content/themes/afoideli/assets/css/tile-picker.css": "26ddd9b61eff6d2dab64110e1d7ba6bb22d9dd26f95e396f0bbf52260338d383",
-    "web/wp-content/themes/afoideli/assets/js/tile-picker.js": "cdb4615771b64f7989147127376ad65344acc1263209a0e1faea62d77b61724e"
+    "web/wp-content/themes/afoideli/assets/js/tile-picker.js": "cdb4615771b64f7989147127376ad65344acc1263209a0e1faea62d77b61724e",
+    "web/wp-content/themes/afoideli/inc/collection-references.php": "aa6b700f310997f0cb9a8885fcddad154d326c8dbe1d9af9175ca214c413c102",
+    "web/wp-content/themes/afoideli/views/collection-references.php": "3310f696b145fdff8c70ef8c3172cdc34a763ce674894d1d2e402a664bdebc7d"
   },
   "history": [
     {
@@ -485,6 +489,12 @@
       "date": "2026-12-26",
       "decision": "D-228",
       "note": "A sunbreak without a product yet shows its finishes, with or without samples"
+    },
+    {
+      "version": 29,
+      "date": "2026-12-26",
+      "decision": "D-233",
+      "note": "The codes a maker prints of a whole collection alone, listed on its page"
     }
   ]
 }
