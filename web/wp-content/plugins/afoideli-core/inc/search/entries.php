@@ -239,7 +239,9 @@ function afoideli_search_entry( string $kind, array $record, string $lang, array
 			$extra = $summary;
 			$pieces = array_map( static fn( $codes ) => is_array( $codes ) ? $codes : array(), (array) ( $context['pieces'][ $uid ][ $lang ] ?? array() ) );
 			$codes  = 'tiles' === ( $record['category'] ?? '' ) ? afoideli_search_codes( array_merge( ...array_values( array_filter( (array) ( $record['formats'] ?? array() ), 'is_array' ) ) ) ) : array();
-			$more   = array_merge( array( $filed['category'] ), $filed['subs'], array_map( 'strval', array_keys( $pieces ) ), $codes, ...array_values( $pieces ) );
+			// The other categories that list it (D-228) find it too, as one result.
+			$places = array_map( static fn( $id ) => (string) ( $context['categories'][ $id ][ $lang ] ?? '' ), array_slice( afoideli_listing_categories( $record ), 1 ) );
+			$more   = array_merge( array( $filed['category'] ), $places, $filed['subs'], array_map( 'strval', array_keys( $pieces ) ), $codes, ...array_values( $pieces ) );
 			$card   = array(
 				'brand'    => $brand,
 				'image'    => afoideli_search_image( $record['media']['card'] ?? null, $lang ),

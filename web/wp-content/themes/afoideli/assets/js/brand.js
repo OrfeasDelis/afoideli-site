@@ -194,7 +194,7 @@
     const query = fold(input ? input.value : "");
     const lookValue = look ? look.value : "";
     let shown = local
-      ? rows.filter((row) => (!kind || row.dataset.kind === kind) && (!lookValue || row.dataset.look === lookValue) && fold(row.textContent).includes(query))
+      ? rows.filter((row) => (!kind || row.dataset.kind === kind || (row.dataset.also || "").split(" ").includes(kind)) && (!lookValue || row.dataset.look === lookValue) && fold(row.textContent).includes(query))
       : rows;
     if (view === "index") shown = shown.slice().sort((a, b) => collator.compare(name(a), name(b)));
     range.dataset.view = view;

@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 $afoideli_brand_c   = $afoideli_brand_card;
 $afoideli_brand_pic = $afoideli_brand_c['picture'];
 ?>
-<li data-kind="<?php echo esc_attr( $afoideli_brand_c['category'] ); ?>" data-look="<?php echo esc_attr( $afoideli_brand_c['look'] ); ?>" data-collection="<?php echo esc_attr( $afoideli_brand_c['id'] ); ?>" data-brand-name="<?php echo esc_attr( $afoideli_brand_maker ); ?>">
+<li data-kind="<?php echo esc_attr( $afoideli_brand_c['category'] ); ?>" data-look="<?php echo esc_attr( $afoideli_brand_c['look'] ); ?>" data-collection="<?php echo esc_attr( $afoideli_brand_c['id'] ); ?>" data-brand-name="<?php echo esc_attr( $afoideli_brand_maker ); ?>"<?php echo '' !== $afoideli_brand_c['also'] ? ' data-also="' . esc_attr( $afoideli_brand_c['also'] ) . '"' : ''; ?>>
 	<a href="<?php echo esc_url( afoideli_url( $afoideli_brand_c['path'] ) ); ?>">
 		<span class="maker-tile"><?php
 		if ( '' === $afoideli_brand_pic['url'] ) {

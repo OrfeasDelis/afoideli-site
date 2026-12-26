@@ -266,7 +266,8 @@ final class Afoideli_Frame_Builder {
 			if ( '' === $category || ! $this->source->published( 'collection', $uid, $lang ) ) {
 				continue;
 			}
-			$holds[ $category ] = true;
+			// A category that only lists a collection filed elsewhere holds it too (D-228).
+			$holds = array_fill_keys( afoideli_listing_categories( $record ), true ) + $holds;
 		}
 		foreach ( $this->source->records( 'product' ) as $uid => $record ) {
 			if ( ! $this->source->published( 'product', $uid, $lang ) ) {
@@ -628,8 +629,10 @@ final class Afoideli_Frame_Builder {
 			if ( '' === $category || ! $this->source->published( 'collection', $uid, $lang ) ) {
 				continue;
 			}
-			$collections[ $category ][]                          = $record;
-			$brands_of[ $category ][ (string) $record['brand'] ] = true;
+			foreach ( afoideli_listing_categories( $record ) as $place ) {
+				$collections[ $place ][]                          = $record;
+				$brands_of[ $place ][ (string) $record['brand'] ] = true;
+			}
 		}
 		foreach ( $this->source->records( 'product' ) as $uid => $record ) {
 			if ( ! $this->source->published( 'product', $uid, $lang ) ) {

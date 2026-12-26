@@ -215,9 +215,18 @@ function afoideli_lbrand_project( string $kind, array $record, string $lang, arr
 	$credit   = afoideli_lbrand_credit( $record );
 	$order    = $record['order'] ?? null;
 
-	$row = array();
+	$row    = array();
+	$listed = array();
 	if ( '' !== $label ) {
 		$row['category'] = array( array( $category, $label, $category ) );
+		// The other categories that list it (D-228): the maker's page finds it under each.
+		foreach ( array_slice( afoideli_listing_categories( $record ), 1 ) as $other ) {
+			$also = trim( (string) ( $context['categories'][ $other ]['labels'][ $lang ] ?? '' ) );
+			if ( '' !== $also ) {
+				$row['category'][] = array( $other, $also, $other );
+				$listed[]          = $other;
+			}
+		}
 	}
 	if ( '' !== $words ) {
 		$row['look'] = array( array( $look, $words, $look ) );
@@ -238,7 +247,7 @@ function afoideli_lbrand_project( string $kind, array $record, string $lang, arr
 			'words'    => $words,
 			'credit'   => $credit,
 			'picture'  => afoideli_listing_picture( $record, $lang ),
-		),
+		) + ( array() !== $listed ? array( 'also' => $listed ) : array() ),
 		'set'    => '',
 		'subs'   => array( $page ),
 		'search' => $search,
@@ -297,7 +306,7 @@ return array(
 	'family'    => 'brand',
 	// A maker's page lists its collections of every category: it belongs to none (D-130, D-171).
 	'category'  => 'all',
-	'version'   => 1,
+	'version'   => 2,
 	'page_type' => 'brand',
 	'kinds'     => array(
 		'maker'      => 'brand',
@@ -325,7 +334,7 @@ return array(
 	),
 	'reads'     => array(
 		'brand'      => array( 'id', 'slug', 'name', 'summary' ),
-		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'media.card', 'media.hero', 'keyFacts[].label', 'keyFacts[].value' ),
+		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'alsoIn', 'order', 'media.card', 'media.hero', 'keyFacts[].label', 'keyFacts[].value' ),
 	),
 	'prepare'   => 'afoideli_lbrand_prepare',
 	'project'   => 'afoideli_lbrand_project',

@@ -203,6 +203,7 @@ function afoideli_brand_dress( $cards, $lang ) {
 			'name'     => (string) ( $card['name'] ?? '' ),
 			'path'     => $prefix . '/collections/' . (string) ( $card['slug'] ?? '' ),
 			'category' => (string) ( $card['category'] ?? '' ),
+			'also'     => implode( ' ', (array) ( $card['also'] ?? array() ) ),
 			'look'     => (string) ( $card['look'] ?? '' ),
 			'meta'     => implode( ' · ', $meta ),
 			'picture'  => afoideli_brand_picture( $card['picture'] ?? null ),

@@ -95,8 +95,8 @@ function afoideli_lbrands_prepare( $source, string $family ): array {
 			if ( ! $source->published( 'collection', (string) $uid, $lang ) ) {
 				continue;
 			}
-			if ( '' !== $category ) {
-				$context['kinds'][ $brand ][ $lang ][ $category ] = true;
+			foreach ( afoideli_listing_categories( $record ) as $place ) {
+				$context['kinds'][ $brand ][ $lang ][ $place ] = true;
 			}
 			$hero    = $record['media']['hero'] ?? null;
 			$card    = $record['media']['card'] ?? null;
@@ -244,7 +244,7 @@ return array(
 	'family'    => 'brands',
 	// The directory lists the makers of every category: it belongs to none (D-130).
 	'category'  => 'all',
-	'version'   => 1,
+	'version'   => 2,
 	'page_type' => 'list',
 	'kinds'     => array( 'brand' => 'brand' ),
 	'facets'    => array(
@@ -260,7 +260,7 @@ return array(
 	),
 	'reads'     => array(
 		'brand'      => array( 'id', 'slug', 'name', 'media.card' ),
-		'collection' => array( 'brand', 'category', 'order', 'name', 'media.hero', 'media.card' ),
+		'collection' => array( 'brand', 'category', 'alsoIn', 'order', 'name', 'media.hero', 'media.card' ),
 		'product'    => array( 'brand', 'category', 'collection' ),
 	),
 	'prepare'   => 'afoideli_lbrands_prepare',
