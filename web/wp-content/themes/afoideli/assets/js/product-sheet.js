@@ -200,7 +200,11 @@
           sel: [collection, nameOf(input), groupOf(input), ...factsOf(input)].filter(Boolean).join(" · "),
           href: path + query,
         };
-    if (photo !== null) selection.image = photo.src;
+    // The model's photograph stands for a finish that has none, and says so (D-229). Where it is another finish's own, the list,
+    // which has no room to say it, keeps the choice without a picture.
+    const generic = one(".ps-generic"), own = input !== null && Boolean(input.dataset.photo);
+    if (generic !== null) generic.hidden = own;
+    if (photo !== null && (own || !("borrowed" in sheet.dataset))) selection.image = photo.src;
     if (request !== null) request.href = query + "#enquiry";
     const saved = site().saved;
     if (save !== null && saved && typeof saved.toggle === "function") saved.toggle(save, { variant: "secondary", item: selection });

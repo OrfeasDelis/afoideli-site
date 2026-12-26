@@ -258,6 +258,9 @@ html:has(.ps-viewer[open]) { overflow: hidden; }
 .ps-piece.ad-media--empty, .ps-zoom.ad-media--empty { display: grid; place-items: center; }
 .ps-open:not([href]) { cursor: default; }
 .ps-open:not([href]) .ps-expand { display: none; }
+/* The model's photograph where the finish has none of its own (D-229). */
+.ps-generic { position: absolute; z-index: 1; left: var(--space-4); bottom: var(--space-4); color: var(--color-text-secondary); }
+.ps-generic[hidden] { display: none; }
 
 /* The record's sentence, where the maker prints one (the pilot has none). */
 .ps-lead { max-width: var(--layout-measure, 65ch); }

@@ -10,7 +10,7 @@ strips of related items at the end of a collection's and a product's page (`inc/
 | Records | None of its own (`records: null`, D-062) |
 | Pilot | Accessories (3 collections, 29 products) and parquet (1 collection, no product) |
 | Specification | `docs/design/pages/CATALOGUE_CATEGORY.md` |
-| Approved | Asked by the owner on 22 December 2026 (D-216); approved by his merge of the pull request that adds it. The three materials, wellness and the pages on request by D-223; natural materials by D-224 and D-226; parquet by D-227; sunbreaks by D-228 |
+| Approved | Asked by the owner on 22 December 2026 (D-216); approved by his merge of the pull request that adds it. The three materials, wellness and the pages on request by D-223; natural materials by D-224 and D-226; parquet by D-227; sunbreaks by D-228; accessories by D-229 |
 
 ## 1. What to collect
 
@@ -30,10 +30,11 @@ Nothing for this page alone. It reads:
 | The rooms that open a page | `media.hero`, lying, 1,200 px or more, cleared, without `view` | The first collection's picture |
 | A model's uses, and the photograph of a use's card | `subs`; `gallery[0]` where cleared | The collection's `sub`; the card is its name on paper |
 | A sunbreak's card and filters (D-228) | `media.card`, `alsoIn`; the products' `finishes[]` with `image`, `gallery[]`, `formats[]` with `codes`, else «Size» or «Nominal size» of `keyFacts` | The dotted frame; a finish without a size is in no size filter |
+| An accessory's group and type, its finishes and the card of one (D-229) | `type.en`; `finishes[].name` in English, `.note` or `formats[].codes`, `.image` into `gallery[]`, `.status`, `.separate` | «Όλα» alone; no family; the model's photograph, said to be one |
 | The filters: type, collection, maker | `type.en`, `collection`, `brand` | Left out of that filter; the product stays on the page |
 
-An accessory's or a radiator's type is grouped by a word of `type.en` (`AFOIDELI_LCAT_KINDS`): a new kind of accessory needs a
-line there. An accessory or a tap whose name is only a code leads with its type.
+A radiator's type is grouped by a word of `type.en` (`AFOIDELI_LCAT_KINDS`), an accessory's by `AFOIDELI_LCAT_LINES` (D-229). An accessory of a type
+no group knows is named by `wp afd import` («for editorial review»): it needs a word there, chosen by an editor. An accessory or a tap whose name is only a code leads with its type.
 
 **For a comparison between two collections to say anything** (D-224) each table keeps the property's printed name with the same English label, the
 standard as printed (`norm`), and the value with its unit. One column for each colour, headed by its code and name.
@@ -44,14 +45,14 @@ Prices, stock, delivery times, discounts and ratings; a maker's own filters.
 
 ## 2. How the page is laid out
 
-As the specification says; natural materials by its section D-224, D-226 and parquet by D-227 (`inc/catalogue-mixes.php`, `views/catalogue-mixes.php`); sunbreaks by D-228 (`inc/catalogue-models.php`, `views/catalogue-models.php`). One template, the files of `layout.files`, on `assets/css/tile-category.css`, which the tiles
+As the specification says; natural materials by its section D-224, D-226 and parquet by D-227 (`inc/catalogue-mixes.php`, `views/catalogue-mixes.php`); sunbreaks by D-228 (`inc/catalogue-models.php`, `views/catalogue-models.php`); accessories by D-229 (`inc/catalogue-lines.php`, `views/catalogue-lines.php`), on the tiles' script. Its three slots are the collections whose photographs open accessories, in the approved order. One template, the files of `layout.files`, on `assets/css/tile-category.css`, which the tiles
 category's lock pins. How large the collections stand depends on their number alone: one, two or three, or more.
 
 ## 3. How it is published and found
 
 Title `{Category} · Αφοί Δελή`; the description counts what the page holds and names its makers. One h1; `CollectionPage` with
 an `ItemList` of the collections, and the trail. The canonical is the path alone: a filter has no address of its own for a
-search engine. A selection of sunbreaks and their second view are kept from search engines (D-228). A page that holds nothing yet is kept from search engines and states no list. A later page of products is its own page. Nothing sold is stated.
+search engine. A selection of sunbreaks and their second view are kept from search engines (D-228), and so are those of accessories (D-229). A page that holds nothing yet is kept from search engines and states no list. A later page of products is its own page. Nothing sold is stated.
 
 ## 4. What loads when, and its budgets
 

@@ -2,7 +2,7 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 12,
+  "version": 14,
   "lockedOn": "2026-12-22",
   "decision": "D-230",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
@@ -12,6 +12,7 @@
       "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php",
       "web/wp-content/themes/afoideli/inc/catalogue-category.php",
       "web/wp-content/themes/afoideli/inc/catalogue-models.php",
+      "web/wp-content/themes/afoideli/inc/catalogue-lines.php",
       "web/wp-content/themes/afoideli/inc/catalogue-views.php",
       "web/wp-content/themes/afoideli/inc/catalogue-mixes.php",
       "web/wp-content/themes/afoideli/inc/browse.php",
@@ -19,6 +20,7 @@
       "web/wp-content/themes/afoideli/views/catalogue-surface.php",
       "web/wp-content/themes/afoideli/views/catalogue-mixes.php",
       "web/wp-content/themes/afoideli/views/catalogue-models.php",
+      "web/wp-content/themes/afoideli/views/catalogue-lines.php",
       "web/wp-content/themes/afoideli/views/catalogue-uses.php",
       "web/wp-content/themes/afoideli/views/use-cards.php",
       "web/wp-content/themes/afoideli/views/category-enquiry.php",
@@ -26,7 +28,11 @@
       "web/wp-content/themes/afoideli/assets/css/catalogue-category.css",
       "web/wp-content/themes/afoideli/assets/js/catalogue-category.js"
     ],
-    "slots": []
+    "slots": [
+      "decor-walther-crystal",
+      "decor-walther-stone",
+      "decor-walther-brownie"
+    ]
   },
   "fields": [],
   "collect": [],
@@ -47,14 +53,16 @@
       "on natural materials: the opening photograph and a card for each family; on a family every collection, or every colour up to 96 in all, else 12 of each collection; or two mixes with their table, closed (D-224, D-226)",
       "on parquet (D-227): the opening photograph and a card for each maker; on a maker every collection, or every colour up to 96 in all",
       "on wellness: its four uses, then its models; on a use: its collections, then its models",
-      "on sunbreaks (D-228): the tools and the first 24 collections, each with its photograph or a module, and a plain link to the next; no choice of a filter"
+      "on sunbreaks (D-228): the tools and the first 24 collections, each with its photograph or a module, and a plain link to the next; no choice of a filter",
+      "on accessories (D-229): the opening photograph and the addresses of the others, the groups, the view shown, collections or the first 24 products, with a plain link to the other and to the next; no choice of a filter"
     ],
     "onDemand": [
       "the products of a filter",
       "the next 24 products",
       "another view, choice or search of a material",
       "the opener's other photographs",
-      "on sunbreaks: the filters' choices, a selection, the other view, the next 24 collections"
+      "on sunbreaks: the filters' choices, a selection, the other view, the next 24 collections",
+      "on accessories: the filters' choices with their counts, a group or a selection, the other view, the next 24"
     ],
     "tests": [
       "tests/php/catalogue-category.test.php",
@@ -62,7 +70,9 @@
       "tests/browser/one-template.mjs",
       "tests/browser/catalogue-category.mjs",
       "tests/wp/suites/sunbreaks.mjs",
-      "tests/browser/sunbreaks.mjs"
+      "tests/browser/sunbreaks.mjs",
+      "tests/wp/suites/accessories.mjs",
+      "tests/browser/accessories.mjs"
     ]
   },
   "listing": {
@@ -116,6 +126,7 @@
         "finishes[].status",
         "finishes[].separate",
         "finishes[].image",
+        "finishes[].note",
         "formats[].format",
         "formats[].codes",
         "keyFacts[].label",
@@ -125,11 +136,12 @@
     }
   },
   "pins": {
-    "docs/locks/catalogue-category.md": "7d6e3b341f4218ec191bb273f4b2b9a0102cdb36539a43e2236e111bf9313235",
-    "docs/design/pages/CATALOGUE_CATEGORY.md": "53a70957b7d1bc4c020d028f1a5f7617921d9960a5f90928993dd34f3a2c58db",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "bbaac53e150ca69a36fc7048aca74efc483fe3e2d1b0214df650c2aaab45e4d5",
-    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "e9ea15d4971260bf8d11ea2addca1e19196dbe5efdbaef38fe8339645124e006",
+    "docs/locks/catalogue-category.md": "63c5b6b01ee8d364c7de8f3da88e9b72f23b40a820ff776a3c1993a3c191f2d5",
+    "docs/design/pages/CATALOGUE_CATEGORY.md": "905ea5c1c0142c188bdb569d014675ead8cc76641f79f7d957ebd13e88c381ec",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "bb17c1029c3dba9899ecb5f46ff261c2c02f9f5183b4cee2128208f911d9ef0d",
+    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "e7d9acad7e089abaaf537be5499e8628203476597d5bf7ed9cda6b8051a884a4",
     "web/wp-content/themes/afoideli/inc/catalogue-models.php": "dee66a67588e3198714b8107667740cb96cf2a18dbd39619cdb160bf673e90fc",
+    "web/wp-content/themes/afoideli/inc/catalogue-lines.php": "134bf75a72d8b241bf7dccec9a77e855429f3615cbe60e0852a337e8f64c95ee",
     "web/wp-content/themes/afoideli/inc/catalogue-views.php": "0a7513ee8bef69c211a3bd700b7e0666c1d23148a95858b99ab1587aa98f6fe5",
     "web/wp-content/themes/afoideli/inc/catalogue-mixes.php": "9c1ba6fb21992751d97a190518c7134234b5d5f4b66ee7750826f08304a81e3d",
     "web/wp-content/themes/afoideli/inc/browse.php": "f649915ae941f7f6272c11b3d9cfa64ed56004dc2dcde345c20920f0d1a4027e",
@@ -137,11 +149,12 @@
     "web/wp-content/themes/afoideli/views/catalogue-surface.php": "e7fdbac516d51b668380b520ac0196d0d3037e5436c9b799ff9157818a4c1874",
     "web/wp-content/themes/afoideli/views/catalogue-mixes.php": "8f97056e71d9531b6cfd8556b3c1196e0f7e5b9c4596e54ef4612c27a6153a9c",
     "web/wp-content/themes/afoideli/views/catalogue-models.php": "2bccc130c85cc1f0ec840a8e4816c0403e54f360b273d97f83fe112612e64314",
+    "web/wp-content/themes/afoideli/views/catalogue-lines.php": "7857adaccc7d2f92ce13667f8f4d8e5970a0387f607f98163b4a175fe9f20500",
     "web/wp-content/themes/afoideli/views/catalogue-uses.php": "a02ae84b21281e7cec97636e92f52801bac5bf9eee3a5018ad40d3b443e67522",
     "web/wp-content/themes/afoideli/views/use-cards.php": "602516741e91f68105e384b023989f45315b4b7f56eee67a49e3617924ee3b69",
     "web/wp-content/themes/afoideli/views/category-enquiry.php": "8a30ccb81671b0bd59566c3da8e2d54f1f521f448a38170bb38f57e9b0f782ed",
     "web/wp-content/themes/afoideli/views/catalogue-card.php": "8b72b9fc78873adf6f1a5cd8a3c85fee09fd13bb27d5954a97191babfd2b940a",
-    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "0e4bba4bfd509be9f02e0dcb2c63b4d36c64487a9be0e4c21df80b86700990fb",
+    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "d0f0a4067d8a8d72446961bc71a26ccbd13aae7523f08592c9eeb286d39f253f",
     "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "5042e9c3d0ba7e9a7afd9b87699272abe24337079ff620ca7a6b3dbeac3674c0"
   },
   "history": [
@@ -213,6 +226,18 @@
     },
     {
       "version": 12,
+      "date": "2026-12-26",
+      "decision": "D-229",
+      "note": "Accessories on the tiles' page, by one list of groups, types and finishes (D-229)"
+    },
+    {
+      "version": 13,
+      "date": "2026-12-26",
+      "decision": "D-229",
+      "note": "Each accessory collection's card keeps its own crop; no empty paging line (D-229)"
+    },
+    {
+      "version": 14,
       "date": "2026-12-26",
       "decision": "D-230",
       "note": "a kitchen's card carries its layout and finishes, never the maker's number"

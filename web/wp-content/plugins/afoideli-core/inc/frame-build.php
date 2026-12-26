@@ -108,6 +108,8 @@ final class Afoideli_Frame_Builder {
 			implode( ',', $this->source->langs() ),
 			'site ' . ( is_array( $site ) ? (string) ( $site['sha256'] ?? '' ) : '' ),
 			wp_json_encode( self::categories() ),
+			// The groups the menu shows under a category browsed by use (D-229) are the listing mapping's.
+			wp_json_encode( self::lines() ),
 		);
 		return hash( 'sha256', implode( "\n", $parts ) . "\n" . $this->source->fingerprint( array( 'brand', 'collection', 'product', 'showroom' ) ) );
 	}
@@ -153,6 +155,12 @@ final class Afoideli_Frame_Builder {
 				return isset( $entry['labels'] );
 			}
 		);
+	}
+
+	/** The groups of the categories browsed by use, from the one mapping that has them (AFOIDELI_LCAT_LINES, D-229). */
+	private static function lines(): array {
+		afoideli_listing_family( 'catalogue-category' );
+		return defined( 'AFOIDELI_LCAT_LINES' ) ? AFOIDELI_LCAT_LINES : array();
 	}
 
 	/** A Greek site path in a language: Greek at the root, English under /en (lib/content/routes.ts, localizeHref). */
@@ -260,6 +268,8 @@ final class Afoideli_Frame_Builder {
 		// nothing goes under the menu's «More categories» and leads to its enquiry.
 		$holds   = array();
 		$where   = array();
+		$lines   = self::lines();
+		$grouped = array();
 		foreach ( $this->source->records( 'collection' ) as $uid => $record ) {
 			$category      = (string) ( $record['category'] ?? '' );
 			$where[ $uid ] = $category;
@@ -277,6 +287,9 @@ final class Afoideli_Frame_Builder {
 			if ( '' !== $category ) {
 				$holds[ $category ] = true;
 			}
+			if ( isset( $lines[ $category ] ) ) {
+				$grouped[ $category ][ afoideli_lcat_piece( $record, $category )['line'] ?? '' ] = true;
+			}
 		}
 
 		$categories = array();
@@ -293,6 +306,19 @@ final class Afoideli_Frame_Builder {
 							'holds' => isset( $held[ $id ][ $sub ] ),
 						);
 					}
+				}
+			}
+			// The groups that hold a published piece in the language, each a view of the category's one page (D-229).
+			foreach ( $lines[ $id ] ?? array() as $line => $group ) {
+				if ( isset( $grouped[ $id ][ $line ] ) ) {
+					$subs[] = array(
+						'id'    => (string) $line,
+						'label' => (string) $group[ 'en' === $lang ? 'en' : 'el' ],
+						'short' => (string) $group[ 'en' === $lang ? 'en' : 'el' ],
+						'href'  => self::path( '/categories/' . $id, $lang ) . '?line=' . $line . '&view=products#browse',
+						'holds' => true,
+						'line'  => true,
+					);
 				}
 			}
 			$categories[] = array(

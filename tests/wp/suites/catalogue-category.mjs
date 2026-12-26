@@ -11,6 +11,7 @@ const SURFACES = ["natural-materials", "parquet", "wall-panels"];
 const ids = (html, name) => [...html.matchAll(new RegExp(`<a class="${name}"[^>]*data-id="([^"]+)"`, "g"))].map((match) => match[1]);
 const NOISE = /<b>(?:Warning|Notice|Fatal error|Deprecated)<\/b>/;
 const PICKED = ["natural-materials", "parquet", "shading"]; // the collections on the tiles' picker (D-226, D-227, D-228)
+const USES = "accessories"; // browsed by the use of a piece, on the tiles' page: its suite is accessories.mjs (D-229)
 const MODELS = "shading"; // chosen by model and finish: its page has a suite of its own, sunbreaks.mjs (D-228)
 const CATEGORIES = ["natural-materials", "parquet", "shading", "accessories", "wall-panels", "radiators", "wellness", "mirrors", "kitchens"];
 
@@ -22,7 +23,7 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   const parent = Object.fromEntries(collections.map((record) => [record.id, record.category]));
 
   // ---------------------------------------------------------------------------------------- every category
-  for (const category of CATEGORIES.filter((id) => !SURFACES.includes(id) && id !== "wellness" && id !== MODELS)) {
+  for (const category of CATEGORIES.filter((id) => !SURFACES.includes(id) && id !== "wellness" && id !== MODELS && id !== USES)) {
     const sets = collections.filter((record) => record.category === category);
     const own = products.filter((record) => (record.category || parent[record.collection]) === category);
     for (const lang of ["el", "en"]) {
@@ -112,11 +113,12 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   check("a later page past the end is Not found", (await get("/categories/wall-panels/products/page/9/")).status === 404);
 
   // ---------------------------------------------------------------------------------------- a filter, without script
-  const hooks = await get(`/categories/accessories/?line=${encodeURIComponent("Άγκιστρα")}`);
+  const heaters = products.filter((record) => (record.category || parent[record.collection]) === "radiators");
+  const shelves = await get(`/categories/radiators/?line=${encodeURIComponent("Ράφια")}`);
   check("a filter leaves its products and every collection, is marked, and keeps the canonical",
-    cards(section(hooks.html, "products")).length === products.filter((record) => record.category === "accessories" && /hook/i.test(record.type?.en ?? "")).length &&
-    cards(section(hooks.html, "collections")).length === 3 && /aria-current="true">Άγκιστρα</.test(hooks.html) && /<link rel="canonical" href="[^"?]*\/categories\/accessories\/"/.test(hooks.html));
-  check("a word the page does not hold is ignored", cards(section((await get("/categories/accessories/?line=nothing")).html, "products")).length === 24);
+    cards(section(shelves.html, "products")).length === heaters.filter((record) => /shelf/i.test(record.type?.en ?? "") && !/radiator/i.test(record.type.en)).length &&
+    cards(section(shelves.html, "collections")).length === collections.filter((record) => record.category === "radiators").length && /aria-current="true">Ράφια</.test(shelves.html) && /<link rel="canonical" href="[^"?]*\/categories\/radiators\/"/.test(shelves.html));
+  check("a word the page does not hold is ignored", cards(section((await get("/categories/radiators/?line=nothing")).html, "products")).length === Math.min(24, heaters.length));
 
   // ---------------------------------------------------------------------------------------- every collection
   const drawn = ["natural-materials", "parquet", "shading", "accessories", "wall-panels", "furniture", "wellness", "mirrors", "radiators"];

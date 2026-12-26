@@ -75,7 +75,8 @@ tap collection pages, among them `fantini-nostromo` and `treemme-aurelia` (D-057
 products, for `/categories/sanitary/` and its sub-categories' pages and for the sanitary collection and product pages
 (D-108). It imports the five collections of the v2 collection templates, each the pilot of its family (D-207):
 `euval-matheria` (natural materials), `original-parquet-impregnati` (parquet), `mutina-emisferi` (shading),
-`scavolini-poetica` (kitchens, with its compositions) and `tubes-terre` (radiators). Any of
+`scavolini-poetica` (kitchens, with its compositions) and `tubes-terre` (radiators). For `/categories/accessories/` it imports Decor Walther's three
+collections and Zucchetti's 19 accessories of no collection (D-229). Any of
 them opens by typing its address in the bar at the bottom of the preview; add `/en` in front for English. Pages of
 collections that were not imported fall back to the theme's pack or to "Not found". Nothing is saved: closing the tab
 ends it. The pictures come from the picture store, so it needs the internet. The sixteen kitchen pictures of D-230, which the store

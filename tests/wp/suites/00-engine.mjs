@@ -23,6 +23,7 @@ const TEST_ADDRESSES = [
   ["/products/zz-test-search-zqxv9001", "/search"],
   ["/collections/zz-test-mb-new", "/moodboards"],
   ["/collections/zz-test-mb-twin", "/moodboards"],
+  ["/products/zz-test-mirror", "/categories/accessories"], // accessories.mjs
   ["/collections/zz-test-natural-sparse", "/categories/natural-materials"],
   ["/collections/zz-test-shading-bare", "/categories/shading"],
   ["/collections/zz-test-mix-long", "/categories/natural-materials"],

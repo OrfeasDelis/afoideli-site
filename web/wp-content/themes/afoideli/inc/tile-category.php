@@ -866,7 +866,8 @@ function afoideli_tiles_model( $hit, $lang ) {
  * room exists. Going back or forward restores the deck and the photograph the visitor left (`history.state`), and the
  * other language opens on the same rooms (`sessionStorage`, written as its link is followed). Only the first photograph is
  * put in the page; the page's script (assets/js/tile-category.js) makes the others with the same function. The page itself
- * is the same for every visitor, so a page cache may keep it.
+ * is the same for every visitor, so a page cache may keep it. An opener that says `data-order` shows its rooms as they
+ * stand, all of them, from the first (accessories, D-229).
  *
  * @return string JavaScript.
  */
@@ -885,6 +886,7 @@ else if (carried?.path === location.pathname && type === "navigate") {
   deck = carried.ids.map(id => pool.find(room => room.id === id)).filter(Boolean);
   at = Math.max(0, deck.findIndex(room => room.id === carried.ids[carried.at]));
 }
+if (!deck.length && "order" in box.dataset) deck = pool.slice();
 if (!deck.length) {
   const left = pool.slice(), last = store("localStorage", "afd.tiles.opener");
   while (left.length && deck.length < 4) {
