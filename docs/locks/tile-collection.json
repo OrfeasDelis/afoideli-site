@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Collection page",
   "state": "locked",
-  "version": 26,
+  "version": 27,
   "lockedOn": "2026-12-13",
-  "decision": "D-227",
+  "decision": "D-228",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -183,7 +183,11 @@
     "media.wide.pdfPage",
     "media.wide.credit",
     "media.gallery[].pdfPage",
-    "media.gallery[].credit"
+    "media.gallery[].credit",
+    "alsoIn[]",
+    "finishSettings[].product",
+    "finishSettings[].finish",
+    "finishSettings[].picture"
   ],
   "collect": [
     "collected:collection.name",
@@ -274,7 +278,8 @@
       "the board dialog, closed",
       "up to four other collections, from the listing tables",
       "the request band",
-      "for tiles: one photograph, every tile, decor and piece as a link to its choice, the sizes, the two files and the request, the address's selection chosen"
+      "for tiles: one photograph, every tile, decor and piece as a link to its choice, the sizes, the two files and the request, the address's selection chosen",
+      "for sunbreaks (D-228): one photograph, every model and finish as a link to its choice, each model's size and tests, the files to ask for"
     ],
     "onDemand": [
       "the Moodboards selection route, when the visitor opens Add to board",
@@ -292,23 +297,25 @@
       "tests/wp/suites/catalogue-category.mjs",
       "tests/browser/one-template.mjs",
       "tests/php/tile-picker.test.php",
-      "tests/content/integrity-articles.test.ts"
+      "tests/content/integrity-articles.test.ts",
+      "tests/wp/suites/sunbreaks.mjs",
+      "tests/browser/sunbreaks.mjs"
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "e0469e0f287512c26e4949aba85250c738aa545ba8663cd7a0733a9fa5bd9b4f",
-    "docs/design/pages/TILE_COLLECTION.md": "507ca560c70903579f9e0bcd9683a27bf1155f7905cf51df1f6053999964243f",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "2f10a14523af65820533603e00b9a78cb5c9f65c3284bec3b6daf488b605b0d4",
+    "docs/locks/tile-collection.md": "6aa4755cbdc3ea1c73e970cc73ae6088e2498dd06bb6ca678a2bdfc32e8f8f0e",
+    "docs/design/pages/TILE_COLLECTION.md": "ea35128f7821d60ea783c3ef0bee895e3a323da8cedd5c4b519f3d56fb3e0223",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "46f7e41dfd08c69b5d8a970b9ed0aa0980e6296886dc5df4d289768fb2648e26",
     "web/wp-content/themes/afoideli/views/tile-collection.php": "0bdbe1e05ef8d1beb7a266b55e79f3af991fab1f43b103d6432ba0a352563898",
     "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "120dd57c9b0c9eeb1afcb478930ce541b3c036bb46bf719b88bc4d9c75ea6931",
     "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "da1cfb98c2c783cfc9be4ec4bed9dfae0bdf305f72b7d9a15781f8677d5aed88",
     "web/wp-content/themes/afoideli/inc/family.php": "56d55199c6313a399c5d03d2f14cc0b111aa841295023f06e991bc6cb47a67d1",
     "web/wp-content/themes/afoideli/inc/pictures.php": "4eae4e219d28e3907058543117bfc932a22cdf54a7604bb1b274c8a317501354",
     "web/wp-content/themes/afoideli/inc/pictures.json": "2e3164f9a87e158c5fff88cfcc1e23c347d854494759802761d6519ab9f49203",
-    "web/wp-content/themes/afoideli/inc/tile-picker.php": "5652df9402cccfcd74eb08db9d593d813ddfd9b790e971444eb544806c01ed29",
-    "web/wp-content/themes/afoideli/views/tile-picker.php": "44ba0eaf4ce918db83ec034d616eb927f34cd1721763bdb18f6aa8ee9905f9e4",
-    "web/wp-content/themes/afoideli/assets/css/tile-picker.css": "5a1bca81edade685b5c082a257ddc518f587393ec3d3738e76640fa7fb346552",
-    "web/wp-content/themes/afoideli/assets/js/tile-picker.js": "6404d427a422a66269515252cded8da7d6b6d054d7990f64955a924099d07b81"
+    "web/wp-content/themes/afoideli/inc/tile-picker.php": "5f30999ae49dd30143f52339ece6cd70f16eaad3fd4235aa2e88f239534b7f03",
+    "web/wp-content/themes/afoideli/views/tile-picker.php": "ec304d1d77e8b346139f4e96406c4518515f73a365902b12a57c95c6f2459e71",
+    "web/wp-content/themes/afoideli/assets/css/tile-picker.css": "26ddd9b61eff6d2dab64110e1d7ba6bb22d9dd26f95e396f0bbf52260338d383",
+    "web/wp-content/themes/afoideli/assets/js/tile-picker.js": "cdb4615771b64f7989147127376ad65344acc1263209a0e1faea62d77b61724e"
   },
   "history": [
     {
@@ -466,6 +473,12 @@
       "date": "2026-12-25",
       "decision": "D-227",
       "note": "Parquet on the tiles' picker: grain and room of each colour, pattern and grade under one fold"
+    },
+    {
+      "version": 27,
+      "date": "2026-12-26",
+      "decision": "D-228",
+      "note": "Sunbreaks on the tiles' picker, by model"
     }
   ]
 }

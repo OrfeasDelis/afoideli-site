@@ -76,5 +76,7 @@ The detail behind "Known gaps in what exists" in [`docs/STATE.md`](../STATE.md),
   Looking cannot see a branch that is still only on a session's machine. The session's advice, not a rule yet: a
   session pushes its branch before it builds, so that the next one sees it; and the owner gives one step to one chat.
   A change to `CLAUDE.md` is his.
+- A finish without a printed code is saved from its collection as `<product>-<finish>`, and from its product's own page as `<product>`: the sheet is another
+  family, locked. Emisferi in brown can so stand twice in a visitor's list, each entry right (D-228).
 - `npx tsc --noEmit` reports 11 errors, ten in `tests/fixtures/` and one in `scripts/media-pull.ts`, all in code
   that came over from the earlier build. It is not part of `npm run check`.

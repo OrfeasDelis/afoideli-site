@@ -3,9 +3,18 @@
 Part 1 of the former lock `shading-collection`, unchanged, moved here when the category took the one collection template
 (D-216). `docs/locks/tile-collection.md` is the page's lock. Where a line below names a part of the former page, the
 record field and the collecting rule still hold; the page shows what `docs/design/pages/TILE_COLLECTION.md`, "One template
-for every material (D-216)", says.
+for every material (D-216)", says, sunbreaks by its line D-228.
 
 For every later collection of this family. A collector reads this before opening a maker's site.
+
+### Since D-228
+
+- **One product for each model** (each profile, depth or size sold on its own), each finish once, with its own photograph in that product's `gallery[]` (`finishes[].image`): a swatch may be
+  shared by two models, a photograph never. The code printed for the model and the finish together, in `formats[].codes`; none printed, none written.
+- **The size as three measures in centimetres** («6x20x10 cm»), in `formats[].format` or, without codes, in the product's «Size» or «Nominal size»: the category filters by it.
+- **`finishSettings[]` ties each room to what it shows**: an entry for each model and finish in it; a room that no source identifies has none.
+- **A technical column is headed by the model's name**, or by the model and the finish: the page finds it by those words.
+- **`alsoIn: ["shading"]`** in the sidecar for a lattice filed under tiles. Its category, address and codes stay.
 
 ### Facts
 

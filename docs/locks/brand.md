@@ -2,7 +2,7 @@
 
 Locked on D-177, after the owner merged the build (#89). This family draws each maker's page, `/brands/<slug>/` and `/en/brands/<slug>/`,
 from the brand's record and its collections through the shared listing system. Pilot: Florim (main), Ceramica Cielo
-(several categories), as the design (#77).
+(several categories), as the design (#77). A collection a second category lists (`alsoIn`, D-228) is found under both.
 
 | Item | Entry |
 | --- | --- |

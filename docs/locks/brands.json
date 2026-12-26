@@ -2,9 +2,9 @@
   "id": "brands",
   "title": "Brand directory",
   "state": "locked",
-  "version": 1,
+  "version": 2,
   "lockedOn": "2026-12-20",
-  "decision": "D-170",
+  "decision": "D-228",
   "specification": "docs/design/pages/BRANDS.md",
   "records": null,
   "layout": {
@@ -58,7 +58,8 @@
         "order",
         "name",
         "media.hero",
-        "media.card"
+        "media.card",
+        "alsoIn"
       ],
       "product": [
         "brand",
@@ -68,9 +69,9 @@
     }
   },
   "pins": {
-    "docs/locks/brands.md": "6a72be0f8a1bddff28d50c78d6fbb61ad30aa446ba90dfe31d53ea453425b76b",
+    "docs/locks/brands.md": "5b38a0d822e69f7f937426f06f14398118c146495517a86547e48f278b109ef7",
     "docs/design/pages/BRANDS.md": "44c90cba6287dc898633d7a8f09ade7cb3630496e0e5d747c2a1128584b22f75",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/brands.php": "3815335af9f2267f763a23b7caacab305549726799268dfbd6ade1ae338968b0",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/brands.php": "595c51314b2773f1e8dc89f9cd24a3f1c22d039d25fe3c0a259538e323b33263",
     "web/wp-content/themes/afoideli/inc/brands.php": "d25ca7e5f51a4f0c35d0e9b587d4c6f94c363440c9dc796345819109056c88d9",
     "web/wp-content/themes/afoideli/views/brands.php": "8bef0fc44f348f4ff12611658bb02bfeffc867bb0021785486fd26df00ac2efa",
     "web/wp-content/themes/afoideli/views/brands-card.php": "d79d4c426e94bbfd2e785681fe29d7df907c617a3f8ffd04236dced9b4728909",
@@ -83,6 +84,12 @@
       "date": "2026-12-20",
       "decision": "D-170",
       "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-26",
+      "decision": "D-228",
+      "note": "A maker found under its collections' second category too"
     }
   ]
 }

@@ -4,6 +4,30 @@ One page for every category without a listing of its own (D-216). The owner's wo
 sunbreaks and accessories need to share the same layout as tiles … i want to emphasize in the collections and product
 browsability … user experience editorial yet straightforward. All should share a similar template if not the entirely same."
 
+## D-228: sunbreaks, every collection at once, by model
+
+**This section holds over every section below for sunbreaks** (`AFOIDELI_LCAT_BY_MODEL`), from the design of #154. `inc/catalogue-models.php`, `views/catalogue-models.php`.
+
+| Part | Shows | When the record is silent |
+| --- | --- | --- |
+| H1 and tools, one line | The category; «Φίλτρα», «Χώροι», «Μοντέλα» | A filter is offered from two choices |
+| H2 «Συλλογές» (hidden), H3 each | Every collection filed here or listed too (`alsoIn`), 24 at a time, `/page/<n>/`; two across, three from 1051 px, 4:5 | – |
+| A card, «Χώροι» | `media.card`; maker, to its profile; name; a small picture of each colour | The dotted frame, «Εικόνα σε αναμονή»; the maker as text without a record |
+| A card, «Μοντέλα» | The module of the matching variant, whole, from its own product's gallery | The dotted frame |
+| Filters | `?choose=filters` prints the form; `colour`, `size`, `view` | Zero results: a line and «Καθαρισμός» |
+
+The whole picture and the name are one link to the collection: `from=shading` where it is filed elsewhere, and the variant (`cod`, or `dec` and `fin`) where a filter or
+«Μοντέλα» names one. The script fetches the same addresses, takes `#tools` and `#results`, and Back asks for the address it returns to.
+
+| Field | | Read from |
+| --- | --- | --- |
+| Second category | New, editorial | `alsoIn` |
+| Variants | Derived at import (at most 96 a card) | products' `finishes[]`, `formats[]` with `codes`, else the size of `keyFacts`; `gallery[finish.image]` |
+| Size, as a choice | Derived | The three printed centimetres (`afoideli_listing_module()`) |
+
+**Search engines.** Title «Σκίαστρα · Αφοί Δελή», the count and the makers; `CollectionPage` with the collections as its `ItemList`, by their own addresses. A selection, «Μοντέλα» and
+the open form are `noindex`; the canonical is the path.
+
 ## D-224, D-226: natural materials, by family, collection and colour
 
 **This section holds over every section below for natural materials** (`AFOIDELI_LCAT_BY_MIX`), from the design of #146.

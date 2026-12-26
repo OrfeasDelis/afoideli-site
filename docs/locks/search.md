@@ -27,7 +27,7 @@ collects for it.
 | A collection's card | `media.card`, brand `name`, `summary`, «N προϊόντα» (its published products; no second count, D-118) | As above | As above | — | No | «Εικόνα σε αναμονή»; an empty description; no count |
 | A product's card | `media.card`, `imageMode`, brand and collection `name`, `type`; `cardFacts`, else «N φινιρίσματα» of its documented own `finishes` | As above | As above | — | No | «Εικόνα σε αναμονή»; the part is left out |
 | A brand's cell | `name`; the categories of its published collections; the theme's logo `assets/img/brands/<slug>.*` | As above | As above | — | No | No logo |
-| Found by, not shown | a collection's `summary` and its category's names; a product's collection `name`, `summary`, its category's and sub-categories' names, its documented own `finishes` | As above | As above | — | No | Not found by that word |
+| Found by, not shown | a collection's `summary` and the names of its category and of those that list it too (`alsoIn`, D-228); a product's collection `name`, `summary`, its category's and sub-categories' names, its documented own `finishes` | As above | As above | — | No | Not found by that word |
 
 **A colour of a natural material (D-224).** Its name and its printed code find its collection, and lead to that colour (`?col=<id>#range`, never `cod`,
 which is an article's). A name several colours share lists each: under the card of the results, as picks of their own in the fields. Two collections that both have

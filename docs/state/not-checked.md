@@ -143,6 +143,11 @@ the site (no record has one), Polylang Pro. A visitor who attached a special pie
 Safari, Firefox, a real phone, a screen reader, Polylang Pro, the production stage with approved records, the pictures
 on a real page from the live store, an automated accessibility scan, a child page with more than 96 colours.
 
+## Sunbreaks (D-228)
+
+Safari, Firefox, a real phone, a finger's swipe (touch was simulated), a screen reader, Polylang Pro, a second page of collections with real pictures.
+`npm run digest -- --records` for Icon and Reef stops, as before this work, at pictures the list lacks; their records were changed by hand together with their sidecars.
+
 ## Parquet (D-227)
 
 Safari, Firefox, a real phone, a finger's swipe, a screen reader, Polylang Pro, a second maker or a second collection of floors on a real page. All nine rooms
