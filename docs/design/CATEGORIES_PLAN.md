@@ -74,9 +74,9 @@ proposal merged); **built** (its build merged); **locked** (its lock merged).
 | 15 | `shading-category` | None of its own; 1 collection, 1 product | The category, with Mutina Emisferi | Pack: `/categories/shading/` | None of its own | – |
 | 16 | `shading-collection` | 1 collection | `mutina-emisferi`, the only one: colours, formats, a technical table | The template | The lock's part 1 | on the one collection template (D-216) |
 | 17 | `shading-product` | 1 product | `mutina-emisferi-element`, the only one: 7 key facts, 3 finishes each with its photograph | Pack | Not yet | – |
-| 18 | `kitchen-category` | None of its own; 1 collection, 9 products | The category, with Scavolini Poetica | Pack: `/categories/kitchens/` | None of its own | – |
+| 18 | `kitchen-category` | None of its own; 1 collection, 9 products | The category, with Scavolini Poetica | The template, in the `catalogue-category` lock | The kitchen collection's lock | built (design #159, D-231) |
 | 19 | `kitchen-collection` | 1 collection | `scavolini-poetica`, the only one: 155 finishes of 15 door types and the structure, compositions | The template | The lock's part 1 | locked (design #108, build #120, lock D-205) |
-| 20 | `kitchen-product` | 9 compositions | `scavolini-poetica-1`: the most key facts (5) and finishes (4) of the nine | Pack | Not yet | – |
+| 20 | `kitchen-product` | 9 compositions | `scavolini-poetica-3-1` and `scavolini-poetica-1` | The template | The kitchen collection's lock, and its own part 1 | built (design #159, D-232); its lock follows the merge |
 | 21 | `wellness-category` | None of its own; 1 collection, 4 products | The category, with Effe Yoku | Pack: `/categories/wellness/` | None of its own | – |
 | 22 | `wellness-collection` | 1 collection | `effe-yoku`, the only one | Pack | Not yet | – |
 | 23 | `wellness-product` | 4 products | `effe-yoku-sh` (sauna, hammam and shower): 4 key facts, 8 finishes, 5 pictures | Pack | Not yet | – |

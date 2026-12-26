@@ -9,6 +9,39 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-232 · 2026-12-26 · A page for each kitchen variation
+
+**Decided by the owner**, by merging the design of #159 at 1076dcb and in his build brief of 26 December 2026: "Whatever we design here is final." "Escape with focus restoration." "Show role and material only." Merging the pull request approves the build; its lock follows in a pull request of its own.
+
+1. **A new family, `kitchen-product`**, for every product of a kitchen collection: one template, on the kitchens' shared parts (D-230).
+2. **Its address is its own again.** The frozen pack sends `/products/scavolini-poetica-…` to the model's page; the family says it answers first (`native`) and the router obeys. It holds for kitchens alone: a kitchen with no published record, and every other
+   redirect of the pack, is as before, and so are `/kitchens/…` and the places on the model's page they lead to. The pack's files are not touched.
+3. **A point belongs to one file.** It is shown only on the photograph it was placed on (`kitchen.points.image`), and says a part and a material the kitchen's own legend prints.
+4. **«Δείτε επίσης»** is the first other variation of the same layout in the model's order, else the first other; the design's nine pairs come out of that rule.
+
+**Decided by the build, for the owner:**
+
+- Two variations of one model share an H1, «Poetica», as designed; their titles, descriptions and structured data differ by layout and finishes.
+- A photograph that fails takes its points and the full view with it.
+- A finish asked for by an older board (`?fin=`) opens the same page: the page has no choice of finishes.
+
+## D-231 · 2026-12-26 · The Kitchens page opens on a room
+
+**Decided by the owner**, by merging the design of #159 at 1076dcb and in his build brief of 26 December 2026: "Whatever we design here is final." "Open on the full-height, edge-to-edge room photograph with the overlay header, four manually controlled views,
+mobile portrait, swipe, keyboard and arrows. No autoplay." Merging the pull request approves the build.
+
+It replaces D-216 for `/categories/kitchens/` alone: no list of collections and products, no filters. Every other category keeps its page.
+
+1. **The page is a family's own files inside the `catalogue-category` lock** (`inc/kitchen-category.php`): one lock for the categories, and only one draft at a time.
+2. **The picks and the words are Afoi Deli's, in `content/site/navigation.json` (`kitchens`)**: which kitchens open the page, how each photograph is placed, the kitchen and the advice of each layout, the invitation. They change by a pull request, as the
+   records do. A pick that is not published is passed over, so the page never points at nothing.
+3. **It reads the kitchens' listing tables and no record.** A second model stands under the first and joins the layouts without a change to the template.
+
+**Decided by the build, for the owner:**
+
+- With several models the main action goes to the models on this page, and each layout has a link for each model that offers it.
+- The heading over the photograph is the category's name, as on every category page.
+
 ## D-230 · 2026-12-26 · Kitchens: one model name, nine selections, and a model's page of its variations
 
 **Decided by the owner**, by merging the design of #159 at 1076dcb and in his build brief of 26 December 2026: "Whatever we design here is final." And: "Keep one model
