@@ -39,6 +39,42 @@ const AFOIDELI_TC_BY_MAKER = array( 'parquet' );
 /** The categories whose collections open on the picker, one photograph beside every choice (inc/tile-picker.php; D-221, D-226). */
 const AFOIDELI_TC_PICKED = array( 'tiles', 'natural-materials', 'parquet' );
 
+/** The categories whose collections are chosen by model and finish (D-228): the plugin's AFOIDELI_LCAT_BY_MODEL. A collection they only list too is one. */
+const AFOIDELI_TC_BY_MODEL = array( 'shading' );
+
+/**
+ * Whether a collection is chosen by model and finish: its own category, or one that lists it too, is such a category.
+ *
+ * @param array $record A collection record.
+ * @return bool
+ */
+function afoideli_tc_is_modelled( $record ) {
+	return array() !== array_intersect( afoideli_listing_categories( $record ), AFOIDELI_TC_BY_MODEL );
+}
+
+/**
+ * Whether a collection opens on the picker.
+ *
+ * @param array $record A collection record.
+ * @return bool
+ */
+function afoideli_tc_is_picked( $record ) {
+	return in_array( $record['category'] ?? null, AFOIDELI_TC_PICKED, true ) || afoideli_tc_is_modelled( $record );
+}
+
+/**
+ * The category the visitor came from, where it lists the collection beside its own (`?from=`, D-228): the way back is to
+ * it. "" for every other address: the collection's own category.
+ *
+ * @param array $record A collection record.
+ * @return string
+ */
+function afoideli_tc_from( $record ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- compared with the record's own categories.
+	$from = isset( $_GET['from'] ) && is_string( $_GET['from'] ) ? sanitize_key( wp_unslash( $_GET['from'] ) ) : '';
+	return in_array( $from, array_slice( afoideli_listing_categories( $record ), 1 ), true ) ? $from : '';
+}
+
 /**
  * The family's interface words, from the specification's "Labels" table. Content never comes from here.
  *
@@ -308,7 +344,7 @@ afoideli_family_register(
  */
 function afoideli_tc_page( $hit, $request ) {
 	// Tiles, natural materials and parquet have the picker, with a view, a sheet and a script of its own (D-221, D-226, D-227).
-	$picked = in_array( $hit['record']['category'], AFOIDELI_TC_PICKED, true );
+	$picked = afoideli_tc_is_picked( $hit['record'] );
 	return afoideli_family_page(
 		$picked ? AFOIDELI_PICKER_FAMILY : AFOIDELI_TC_FAMILY,
 		$request,
@@ -322,7 +358,7 @@ function afoideli_tc_page( $hit, $request ) {
 				'main'    => $picked ? afoideli_family_view( 'tile-picker', array( 'afoideli_picker' => $model ) ) : afoideli_family_view( 'tile-collection', array( 'afoideli_tc' => $model ) ),
 				'head'    => afoideli_tc_head( $model, $frame ),
 				'islands' => (object) $model['islands'],
-				'query'   => implode( '&', array_filter( array( $model['selection_query'], '' !== ( $model['uses']['chosen'] ?? '' ) ? 'use=' . $model['uses']['chosen'] : '' ), 'strlen' ) ),
+				'query'   => implode( '&', array_filter( array( '' !== afoideli_tc_from( $hit['record'] ) ? 'from=' . afoideli_tc_from( $hit['record'] ) : '', $model['selection_query'], '' !== ( $model['uses']['chosen'] ?? '' ) ? 'use=' . $model['uses']['chosen'] : '' ), 'strlen' ) ),
 			);
 		}
 	);
@@ -375,7 +411,7 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 		'crumbs'    => afoideli_tc_crumbs( $record, $lang, $prefix ),
 		'gallery'   => afoideli_tc_gallery( $record, $lang ),
 		'request'   => in_array( 'samples', (array) ( $record['enquiry']['types'] ?? array() ), true ) ? 'samples' : 'info',
-		'products'  => $tiles ? afoideli_tc_products( $record, $lang, $prefix ) : afoideli_tc_listed_products( $record, $lang, $prefix ),
+		'products'  => $tiles || afoideli_tc_is_modelled( $record ) ? afoideli_tc_products( $record, $lang, $prefix ) : afoideli_tc_listed_products( $record, $lang, $prefix ),
 		'technical' => is_array( $record['technical'] ?? null ) && array() !== ( $record['technical']['rows'] ?? array() ) ? $record['technical'] : null,
 		'downloads' => array_values( array_filter( (array) ( $record['downloads'] ?? array() ), 'is_array' ) ),
 	);
@@ -413,7 +449,7 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 	$model['related'] = afoideli_browse_collections( $record, $lang, $model['brand'] );
 
 	$selection               = null !== $model['range'] ? $model['range']['selection'] : null;
-	$model['uses']            = $tiles ? null : afoideli_tc_uses( $record, $model['products'], $lang );
+	$model['uses']            = $tiles || afoideli_tc_is_modelled( $record ) ? null : afoideli_tc_uses( $record, $model['products'], $lang );
 	$model['selection_query'] = null !== $selection && $selection['from_query'] ? $selection['query'] : ( null !== $model['range'] && '' !== $query['col'] && (string) $model['range']['chosen']['id'] === $query['col'] ? 'col=' . rawurlencode( $query['col'] ) : '' );
 
 	// The page links (v2, D-180): each when its section shows, and the question about the collection always, so the
@@ -458,6 +494,10 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
  * @return array<int, array{label: string, path: string|null}>
  */
 function afoideli_tc_crumbs( $record, $lang, $prefix ) {
+	$from = afoideli_tc_from( $record );
+	if ( '' !== $from ) {
+		return afoideli_family_trail( $lang, $prefix, array( afoideli_family_category_step( $from, $lang, $prefix ) ), $record['name'] );
+	}
 	$category = (string) $record['category'];
 	$sub      = is_string( $record['sub'] ?? null ) && '' !== $record['sub'] ? $category . '/' . $record['sub'] : '';
 	$step     = afoideli_family_category_step( $sub, $lang, $prefix );
@@ -1418,14 +1458,14 @@ function afoideli_tc_enquiry_resolve( $greek, $query, $english ) {
 				'label' => $name( array( $title, afoideli_family_text( $file['label'] ?? '', 'el' ) . $type ) ),
 			);
 		}
-		if ( ! in_array( $record['category'], AFOIDELI_TC_PICKED, true ) ) {
+		if ( ! afoideli_tc_is_picked( $record ) ) {
 			return false;
 		}
 	}
 
 	// A collection with the picker answers for it too (D-221): any article by its code alone, and paperwork by its name.
 	ksort( $asked, SORT_STRING );
-	$found = in_array( $record['category'], AFOIDELI_TC_PICKED, true ) ? afoideli_picker_resolve( $record, $asked, $range, $english ) : null;
+	$found = afoideli_tc_is_picked( $record ) ? afoideli_picker_resolve( $record, $asked, $range, $english ) : null;
 	return null === $found ? false : array(
 		'key'   => $canon( $found['query'] ),
 		'label' => $name( array_merge( array( $title ), $found['parts'] ) ),

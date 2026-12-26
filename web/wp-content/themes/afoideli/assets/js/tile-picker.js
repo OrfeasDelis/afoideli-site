@@ -41,6 +41,11 @@
   const { name, brand, collection } = root.dataset;
   // A floor (D-227): a colour is its strip of grain or its own room; pattern and grade are chosen under it.
   const wood = root.dataset.wood !== undefined;
+  // A collection chosen by model (D-228): each design is a model, each choice a finish of it with its own code and photograph.
+  const models = root.dataset.models !== undefined;
+  // The category the visitor came from stays in the address: the way back is to it.
+  const from = new URLSearchParams(location.search).get("from");
+  const kept = models && from ? "from=" + encodeURIComponent(from) : "";
   const path = root.dataset.path;
   const title = join(brand, name);
   const stage = one(".pk-stage");
@@ -49,7 +54,7 @@
   const note = one(".pk-note");
   const said = one(".pk-said");
   const invalid = one(".pk-invalid");
-  const sizes = one("#sizes");
+  const sizes = models ? null : one("#sizes");
   const files = one("#files");
   const save = one(".pk-save");
   const request = one(".pk-request");
@@ -79,7 +84,7 @@
     const design = { group, node, box, id: node.dataset.design, name: plain(one("span", node)), whole: !node.classList.contains("pk-piece--room"), cut: node.classList.contains("pk-piece--cut"), sample: node.hasAttribute("data-sample"), laid: parse(node.dataset.laid || "[]", []) };
     design.choices = all(".pk-chip", box).map((chip) => ({
       group, design, node: chip, code: chip.dataset.code, tone: chip.dataset.tone, finish: chip.dataset.finish, size: chip.dataset.size, surface: chip.dataset.surface,
-      picture: pictureOf(chip), limited: chip.dataset.limited || "", pdf: Number(chip.dataset.pdf) || 0, other: chip.hasAttribute("data-other"), own: chip.getAttribute("href").slice(1),
+      picture: pictureOf(chip), limited: chip.dataset.limited || "", pdf: Number(chip.dataset.pdf) || 0, other: chip.hasAttribute("data-other"), column: chip.dataset.column, own: chip.getAttribute("href").slice(1),
     }));
     return design;
   });
@@ -94,7 +99,8 @@
   });
   const find = (code) => (code ? tiles.find((t) => t.code === code) || parts.find((p) => p.code === code) : null) || null;
   const byQuery = (query) => {
-    const own = query.replace(/^\?/u, "");
+    const words_ = new URLSearchParams(query);
+    const own = models && words_.get("dec") ? "dec=" + encodeURIComponent(words_.get("dec")) + "&fin=" + encodeURIComponent(words_.get("fin") || "") : query.replace(/^\?/u, "");
     return parts.find((p) => !p.code && p.own === own) || tiles.find((t) => !t.code && t.own === own) || null;
   };
 
@@ -132,9 +138,13 @@
   const roomsNow = () => {
     const { item } = state;
     const every = rooms.map((_, index) => index);
+    if (models) return every;
     if (wood) return every.filter((index) => state.colour && rooms[index].colour === state.colour.id);
     return item && item.group !== "tile" ? every.filter((index) => item.code && rooms[index].codes.includes(item.code)) : every;
   };
+
+  /** The first room that shows a model in its finish, or null. */
+  const roomOf = (item) => rooms.find((room) => room.shown.some((node) => node.dataset.own === item.own)) || null;
 
   // ---- Groups of choices: links that answer as radio buttons, one tab stop, arrows between them.
 
@@ -261,6 +271,11 @@
       caption.replaceChildren(make("span", "", colours.indexOf(state.colour) + 1 + " / " + colours.length));
       return;
     }
+    if (models) {
+      // Every model a room shows is named; the choice itself stays as it was.
+      caption.replaceChildren(...(mode === "room" ? rooms[slide].shown.map((node) => copyShown(node, true)) : [make("span", "", join(item.design.name, item.tone))]));
+      return;
+    }
     if (mode === "room") {
       const room = rooms[slide];
       const own = item && item.group !== "tile" ? room.shown.find((node) => node.dataset.code === item.code) : null;
@@ -290,7 +305,7 @@
     const laid = laidNow();
     if (mode === "laid" && !laid) mode = "item";
     if (mode === "room" && !spaces.length) mode = "item";
-    if (mode === "item" && !own && spaces.length && (!state.item || state.item.group === "tile")) mode = "room";
+    if (mode === "item" && !own && spaces.length && (models || !state.item || state.item.group === "tile")) mode = "room";
     state.mode = mode;
     if (mode === "room") state.slide = spaces.includes(slide) ? slide : spaces[0];
     const kind = state.item ? state.item.group : "tile";
@@ -300,8 +315,15 @@
     modes.item.hidden = !own;
     for (const [key, button] of Object.entries(modes)) button.setAttribute("aria-pressed", String(key === mode));
     one(".pk-mode", stage).hidden = [modes.room, modes.item, modes.laid].filter((button) => !button.hidden).length < 2;
-    one(".pk-turn", stage).hidden = wood ? colours.length < 2 : mode !== "room" || spaces.length < 2;
+    one(".pk-turn", stage).hidden = models ? (mode === "room" ? spaces : parts).length < 2 : wood ? colours.length < 2 : mode !== "room" || spaces.length < 2;
     if (wood) for (const room of rooms) for (const node of room.shown) node.toggleAttribute("aria-current", room.colour === state.colour?.id);
+    if (models) {
+      // What is not photographed yet is said, never filled with another finish's picture.
+      const line = one(".pk-note", state.item.design.box);
+      const lacks = !own ? words.item_none : mode === "room" && !roomOf(state.item) ? words.room_none : "";
+      line.textContent = lacks.replace("%s", join(designs.length > 1 && state.item.design.name, state.item.tone));
+      line.hidden = !lacks;
+    }
     stage.dataset.shows = mode;
     stage.toggleAttribute("data-laid", Boolean(laid));
     drawCaption();
@@ -474,7 +496,11 @@
     const picture = pictureNow();
     if (item && item.group === "tile" && item.code) own = { id: collection + "-" + item.code, kind: "selection", brand, name: name + " " + item.code, sel: line, href: path + "?" + query };
     else if (item && item.group === "decor" && item.code) own = { id: item.design.id + "-" + item.code, kind: "selection", brand, name: item.design.name + " " + item.code, sel: join(name, line), href: path + "?" + query };
-    else if (item && item.group === "decor") own = { id: item.design.id, kind: "model", brand, name: item.design.name, href: path.replace(/\/collections\/.*$/u, "/products/") + item.design.node.dataset.slug };
+    else if (models && item && item.design.node.dataset.page) {
+      // No printed code: the product's own page in this finish names it, and each finish is an entry of its own (D-228).
+      const fin = new URLSearchParams(item.own).get("fin");
+      own = { id: item.design.id + "-" + fin, kind: "selection", brand, name: item.design.name + " " + item.tone, sel: join(name, line), href: new URL(item.design.node.dataset.page).pathname.replace(/\/$/u, "") + "?" + new URLSearchParams({ fin }) };
+    } else if (item && item.group === "decor") own = { id: item.design.id, kind: "model", brand, name: item.design.name, href: path.replace(/\/collections\/.*$/u, "/products/") + item.design.node.dataset.slug };
     save.hidden = !own || !site().saved;
     if (own && site().saved) {
       if (picture) own.image = picture.src;
@@ -483,12 +509,12 @@
     }
   }
   function drawAddress() {
-    const query = queryOf() + (wood && state.mode === "room" ? "&mode=settings" : "");
+    const query = [kept, queryOf(), (wood || models) && state.mode === "room" ? "mode=settings" : ""].filter(Boolean).join("&");
     history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
     current = location.search;
   }
   function drawLanguages(write) {
-    const query = write || location.search ? queryOf() : "";
+    const query = write || location.search ? [kept, queryOf(), models && state.mode === "room" ? "mode=settings" : ""].filter(Boolean).join("&") : "";
     for (const link of d.querySelectorAll(".fh-lang, .fb-footer-lang a[lang]")) {
       const url = new URL(link.href);
       url.search = query ? "?" + query : "";
@@ -570,7 +596,21 @@
     const image = one("img", design.node);
     const chip = item.picture;
     // The miniature follows the choice: the choice's own small picture.
-    if (image && chip && design.group === "decor") image.src = (chip.set.split(" ")[0]) || chip.src;
+    if (models) {
+      // Every model is seen in the finish chosen now, where it comes in it.
+      for (const other of designs) {
+        const same = other === design ? item : other.choices.find((choice) => choice.tone === item.tone);
+        const small = one("img", other.node);
+        if (small && same && same.picture) small.src = (same.picture.set.split(" ")[0]) || same.picture.src;
+        if (same) other.node.href = "?" + same.own;
+      }
+      one(".pk-article", design.box).textContent = item.code ? words.code_short + " " + item.code : "";
+      one("#sizes .pk-value").textContent = item.size;
+      for (const table of all(".pk-tests")) table.hidden = table.dataset.column !== item.column;
+      const product = one(".pk-product");
+      product.hidden = !design.node.dataset.page;
+      if (design.node.dataset.page) product.href = design.node.dataset.page + "?" + new URLSearchParams({ fin: new URLSearchParams(item.own).get("fin") || "" });
+    } else if (image && chip && design.group === "decor") image.src = (chip.set.split(" ")[0]) || chip.src;
     one(".pk-heading b", design.box).textContent = item.tone.includes(" / ") ? words.pairing : words.colour;
     one(".pk-tone", design.box).textContent = item.tone;
     // One sample for each set of colours; a second finish of the same colours is a word beside it.
@@ -622,7 +662,7 @@
   }
   /** The choice a design opens on: its last one, else the one in the colours chosen now, else its first. */
   function openingOf(design) {
-    if (last.design.has(design)) return last.design.get(design);
+    if (!models && last.design.has(design)) return last.design.get(design);
     const now = state.item && state.item.design ? state.item : null;
     const tile = state.colour ? swatches.find((node) => node.dataset.tone === state.colour.tone) : null;
     const wanted = [now && now.tone, tile && tile.dataset.label].filter(Boolean);
@@ -730,6 +770,8 @@
       const open = colours.filter((c) => !c.off);
       return pickColour(open[(open.indexOf(state.colour) + by + open.length) % open.length]);
     }
+    // The models one after another, each in its finishes; the rooms by themselves, the choice kept.
+    if (models && state.mode === "item") return pickPart(parts[(parts.indexOf(state.item) + by + parts.length) % parts.length]);
     const spaces = roomsNow();
     const { item, mode, slide } = state;
     if (item && item.group !== "tile" && !spaces.length) return laidNow() ? show(mode === "laid" ? "item" : "laid") : undefined;
@@ -755,8 +797,9 @@
   }
   for (const [mode, button] of Object.entries(modes)) button.addEventListener("click", () => {
     state.wish = mode;
-    show(mode);
-    if (wood) { drawAddress(); drawLanguages(true); }
+    const room = models && mode === "room" && state.mode !== "room" ? roomOf(state.item) : null;
+    show(mode, room ? rooms.indexOf(room) : state.slide);
+    if (wood || models) { drawAddress(); drawLanguages(true); }
   });
   for (const button of all("[data-step]", stage)) button.addEventListener("click", () => step(Number(button.dataset.step)));
   swipe(stage, step);
@@ -840,7 +883,7 @@
   }
   // A photograph's article is chosen in place, wherever its words stand: under the picture, in the gallery, in the view.
   page.addEventListener("click", (event) => {
-    const link = event.target instanceof Element ? event.target.closest(".pk-shown a[data-code], .pk-shown a[data-col], .pk-viewshown a[data-col], .pk-caption a[data-code], .pk-viewshown a[data-code]") : null;
+    const link = event.target instanceof Element ? event.target.closest(".pk a[data-own], .pk-shown a[data-code], .pk-shown a[data-col], .pk-viewshown a[data-col], .pk-caption a[data-code], .pk-viewshown a[data-code]") : null;
     if (!link || modified(event)) return;
     if (link.dataset.col) {
       event.preventDefault();
@@ -851,7 +894,7 @@
       one('.pk-swatches [aria-checked="true"]')?.focus({ preventScroll: true });
       return;
     }
-    const item = find(link.dataset.code);
+    const item = link.dataset.own ? parts.find((part) => part.own === link.dataset.own) : find(link.dataset.code);
     if (!item) return;
     event.preventDefault();
     const under = caption.contains(link);
@@ -962,7 +1005,8 @@
     drawTile();
     if (part) {
       last.mode = rooms.length ? "room" : "item";
-      pickPart(part, { write: false, animated: false });
+      const own = models ? roomOf(part) : null;
+      pickPart(part, { write: false, animated: false, ...(models ? { mode: root.dataset.open, slide: own ? rooms.indexOf(own) : 0 } : {}) });
     } else {
       const room = wood ? rooms.findIndex((r) => r.colour === state.colour?.id) : opening.tile ? rooms.findIndex((r) => r.codes.includes(opening.tile.code)) : 0;
       settle({ mode: root.dataset.open, slide: Math.max(0, wood || root.dataset.open === "item" ? room : 0), write: false, animated: false });
@@ -972,6 +1016,7 @@
   function land() {
     const to = location.hash.slice(1);
     if (to === "sizes" && sizes && !sizes.hidden) sizes.open = true;
+    if (to === "sizes" && models) one("#sizes").open = true;
     if (files && (to === "files" || to === "documents")) files.open = true;
     if (to === "products" && state.group === "tile" && designs.length) pickGroup(designs[0].group);
   }
@@ -980,12 +1025,18 @@
   start();
   land();
   if (panel === "sizes" && sizes && !sizes.hidden) sizes.open = true;
-  if (panel === "files") files.open = true;
+  if (panel === "sizes" && models) one("#sizes").open = true;
+  if (panel === "files" && files) files.open = true;
   w.addEventListener("hashchange", land);
   w.addEventListener("popstate", () => {
     if (location.search === current) return;
     current = location.search;
     const item = asked();
+    if (models) {
+      const room = new URLSearchParams(location.search).get("mode") === "settings";
+      pickPart(item || parts.find((part) => part.node === opening.chip), { write: false, mode: room ? "room" : "item" });
+      return;
+    }
     if (wood) state.wish = !item || new URLSearchParams(location.search).get("mode") === "settings" ? "room" : "item";
     if (item) pick(item, { write: false });
     else {

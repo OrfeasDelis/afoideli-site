@@ -49,6 +49,10 @@ $pk_steps = static function ( $class, $hidden = false ) use ( $pk_l, $pk_icon ) 
 $pk_shown = static function ( $photo ) use ( $pk_l ) {
 	$out = array();
 	foreach ( $photo['rows'] as $row ) {
+		if ( '' !== ( $row['own'] ?? '' ) ) {
+			$out[] = '<a href="?' . esc_attr( $row['own'] ) . '" data-own="' . esc_attr( $row['own'] ) . '" title="' . esc_attr( $pk_l['choose'] . ' · ' . $row['text'] ) . '">' . esc_html( $row['text'] ) . '</a>';
+			continue;
+		}
 		if ( '' !== ( $row['col'] ?? '' ) ) {
 			$out[] = '<a href="?col=' . esc_attr( rawurlencode( $row['col'] ) ) . '&amp;mode=settings" data-col="' . esc_attr( $row['col'] ) . '" title="' . esc_attr( $pk_l['choose'] . ' · ' . $row['text'] ) . '">' . esc_html( $row['text'] ) . '</a>';
 			continue;
@@ -63,7 +67,7 @@ $pk_shown = static function ( $photo ) use ( $pk_l ) {
 /** The designs of one kind (decors, special pieces) with every article of each. */
 $pk_designs = static function ( $designs, $type ) use ( $pk, $pk_l, $pk_pic, $pk_on ) {
 	$chosen = null !== $pk['design'] && $type === $pk['design']['type'] ? $pk['design']['id'] : $designs[0]['id'];
-	echo '<div class="pk-pieces" data-kind="' . esc_attr( $type ) . '" role="group" aria-label="' . esc_attr( $pk_l['design'] ) . '">';
+	echo '<div class="pk-pieces" data-kind="' . esc_attr( $type ) . '"' . ( $pk['modelled'] && count( $designs ) < 2 ? ' hidden' : '' ) . ' role="group" aria-label="' . esc_attr( $pk_l['design'] ) . '">';
 	foreach ( $designs as $design ) {
 		$own  = $design['id'] === $chosen && null !== $pk['choice'] && null !== $pk['design'] && $type === $pk['design']['type'] ? $pk['choice'] : $design['choices'][0];
 		$laid = array_map(
@@ -76,7 +80,7 @@ $pk_designs = static function ( $designs, $type ) use ( $pk, $pk_l, $pk_pic, $pk
 			),
 			$design['laid']
 		);
-		echo '<a class="pk-piece' . ( $design['cut'] ? ' pk-piece--cut' : ( $design['whole'] ? '' : ' pk-piece--room' ) ) . '" href="?' . esc_attr( $own['query'] ) . '" data-design="' . esc_attr( $design['id'] ) . '"' . ( '' !== $design['slug'] ? ' data-slug="' . esc_attr( $design['slug'] ) . '"' : '' ) . ( $design['sample'] ? ' data-sample' : '' ) . ( array() !== $laid ? ' data-laid="' . esc_attr( (string) wp_json_encode( $laid, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ) . '"' : '' ) . $pk_on( $design['id'] === $chosen ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		echo '<a class="pk-piece' . ( $design['cut'] ? ' pk-piece--cut' : ( $design['whole'] ? '' : ' pk-piece--room' ) ) . '" href="?' . esc_attr( $own['query'] ) . '" data-design="' . esc_attr( $design['id'] ) . '"' . ( '' !== $design['slug'] ? ' data-slug="' . esc_attr( $design['slug'] ) . '"' : '' ) . ( $design['sample'] ? ' data-sample' : '' ) . ( '' !== ( $design['page'] ?? '' ) ? ' data-page="' . esc_url( afoideli_url( $design['page'] ) ) . '"' : '' ) . ( array() !== $laid ? ' data-laid="' . esc_attr( (string) wp_json_encode( $laid, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ) . '"' : '' ) . $pk_on( $design['id'] === $chosen ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 		echo null !== $own['picture'] ? '<img src="' . esc_url( afoideli_picker_small( $own['picture']['url'] ) ) . '" alt="" width="160" height="160" loading="lazy" decoding="async">' : '<i class="pk-none"></i>';
 		echo '<span>' . esc_html( $design['name'] ) . '</span></a>';
 	}
@@ -84,7 +88,7 @@ $pk_designs = static function ( $designs, $type ) use ( $pk, $pk_l, $pk_pic, $pk
 	foreach ( $designs as $design ) {
 		$here   = $design['id'] === $chosen;
 		$single = $here && null !== $pk['choice'] && null !== $pk['design'] && $type === $pk['design']['type'] ? $pk['choice'] : $design['choices'][0];
-		echo '<div class="pk-variants" data-of="' . esc_attr( $design['id'] ) . '"' . ( $here ? '' : ' hidden' ) . '><p class="pk-heading"><b>' . esc_html( str_contains( $single['tone'], ' / ' ) ? $pk_l['pairing'] : $pk_l['colour'] ) . '</b> <span class="pk-tone">' . esc_html( $single['tone'] ) . '</span></p><div class="pk-chips" role="group" aria-label="' . esc_attr( $pk_l['colour'] ) . '">';
+		echo '<div class="pk-variants" data-of="' . esc_attr( $design['id'] ) . '"' . ( $here ? '' : ' hidden' ) . '><p class="pk-heading"><b>' . esc_html( str_contains( $single['tone'], ' / ' ) ? $pk_l['pairing'] : $pk_l['colour'] ) . '</b> <span class="pk-tone">' . esc_html( $single['tone'] ) . '</span>' . ( $pk['modelled'] ? '<span class="pk-article">' . esc_html( '' !== $single['code'] ? $pk_l['code_short'] . ' ' . $single['code'] : '' ) . '</span>' : '' ) . '</p><div class="pk-chips" role="group" aria-label="' . esc_attr( $pk_l['colour'] ) . '">';
 		foreach ( $design['choices'] as $choice ) {
 			$chips = '';
 			foreach ( $choice['chips'] as $chip ) {
@@ -93,20 +97,20 @@ $pk_designs = static function ( $designs, $type ) use ( $pk, $pk_l, $pk_pic, $pk
 			$words = array_filter( array( $choice['tone'], $choice['finish'] ), 'strlen' );
 			$facts = array_filter( array( $choice['size'], $choice['thickness'], $choice['surface'], $choice['code'] ), 'strlen' );
 			echo '<a class="pk-chip" href="?' . esc_attr( $choice['query'] ) . '" title="' . esc_attr( implode( ' · ', $words ) ) . '" data-code="' . esc_attr( $choice['code'] ) . '" data-tone="' . esc_attr( $choice['tone'] ) . '" data-finish="' . esc_attr( $choice['finish'] ) . '" data-size="' . esc_attr( implode( ' · ', array_filter( array( $choice['size'], $choice['thickness'] ), 'strlen' ) ) ) . '" data-surface="' . esc_attr( $choice['surface'] ) . '"'
-				. ( '' !== $choice['limited'] ? ' data-limited="' . esc_attr( $choice['limited'] ) . '" data-pdf="' . esc_attr( (string) $choice['pdf'] ) . '"' : '' ) . ( $choice['other'] ? ' data-other' : '' ) . $pk_pic( $choice['picture'] ) . $pk_on( $here && $choice['query'] === $single['query'] ) . '><span class="pk-round">' . $chips . '</span><span class="pk-words">' . esc_html( implode( ' · ', array_merge( $words, $facts ) ) ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+				. ( '' !== $choice['limited'] ? ' data-limited="' . esc_attr( $choice['limited'] ) . '" data-pdf="' . esc_attr( (string) $choice['pdf'] ) . '"' : '' ) . ( $choice['other'] ? ' data-other' : '' ) . ( isset( $choice['column'] ) ? ' data-column="' . esc_attr( (string) $choice['column'] ) . '"' : '' ) . $pk_pic( $choice['picture'] ) . $pk_on( $here && $choice['query'] === $single['query'] ) . '><span class="pk-round">' . $chips . '</span>' . ( $pk['modelled'] ? '<span class="pk-name" aria-hidden="true">' . esc_html( $choice['tone'] ) . '</span>' : '' ) . '<span class="pk-words">' . esc_html( implode( ' · ', array_merge( $words, $facts ) ) ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 		}
 		echo '</div><div class="pk-finishes" role="group" aria-label="' . esc_attr( $pk_l['surface'] ) . '" hidden></div><p class="pk-detail"><b>' . esc_html( implode( ' · ', array_filter( array( $single['size'], $single['thickness'] ), 'strlen' ) ) ) . '</b> <span>' . esc_html( implode( ' · ', array_filter( array( $single['surface'], $single['code'] ), 'strlen' ) ) ) . '</span></p><p class="pk-note"' . ( '' === $single['limited'] && ! $single['other'] ? ' hidden' : '' ) . '>' . esc_html( $single['other'] ? $pk_l['other'] : $single['limited'] ) . '</p></div>';
 	}
 };
 
 $pk_length = mb_strlen( $pk['name'], 'UTF-8' );
-$pk_words  = array_intersect_key( $pk_l, array_flip( array( 'pairing', 'colour', 'mode_tile', 'mode_decor', 'mode_piece', 'example', 'page', 'catalogue', 'photo', 'other', 'sample', 'ask_piece', 'ask', 'changed', 'size_group', 'size_kinds', 'hexagon', 'diamond', 'triangle', 'round', 'irregular', 'code', 'pending', 'on_request', 'adjusted', 'size', 'surface' ) ) );
+$pk_words  = array_intersect_key( $pk_l, array_flip( array( 'pairing', 'colour', 'mode_tile', 'mode_decor', 'mode_piece', 'example', 'page', 'catalogue', 'photo', 'other', 'sample', 'ask_piece', 'ask', 'changed', 'size_group', 'size_kinds', 'hexagon', 'diamond', 'triangle', 'round', 'irregular', 'code', 'pending', 'on_request', 'adjusted', 'size', 'surface', 'code_short', 'room_none', 'item_none' ) ) );
 $pk_first  = 'room' === $pk['mode'] ? $pk['opening'] : $pk['item'];
 $pk_small  = null !== $pk['choice'] && '' !== $pk['choice']['limited'];
 $pk_look   = 'room' === $pk['mode'] ? '' : ( $pk['wood'] ? 'strip' : ( null === $pk['choice'] ? ( array() === $pk['articles'] && ! $pk['mixes'] ? 'packshot' : '' ) : ( 'piece' === $pk['design']['type'] ? 'drawing' : ( $pk_small ? 'small' : ( $pk['design']['cut'] ? 'cutout' : ( $pk['design']['whole'] ? 'packshot' : '' ) ) ) ) ) );
 $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
-?><main id="main" class="site-main tp pk<?php echo $pk['wood'] ? ' pk--wood' : ''; ?>" data-id="<?php echo esc_attr( $pk['id'] ); ?>">
-<section class="pk-configure" id="range" data-collection="<?php echo esc_attr( $pk['id'] ); ?>" data-name="<?php echo esc_attr( $pk['name'] ); ?>" data-brand="<?php echo esc_attr( $pk['brand']['name'] ); ?>" data-path="<?php echo esc_attr( $pk['path'] ); ?>" data-group="<?php echo esc_attr( $pk['group'] ); ?>" data-open="<?php echo esc_attr( $pk['mode'] ); ?>" data-type="<?php echo esc_attr( $pk['request'] ); ?>"<?php echo $pk['mixes'] ? ' data-mixes' : ''; ?><?php echo $pk['wood'] ? ' data-wood' : ''; ?><?php echo '' !== $pk_doc ? ' data-doc="' . esc_url( $pk_doc ) . '"' : ''; ?> aria-labelledby="collection-title">
+?><main id="main" class="site-main tp pk<?php echo $pk['wood'] ? ' pk--wood' : ''; ?><?php echo $pk['modelled'] ? ' pk--models' : ''; ?>" data-id="<?php echo esc_attr( $pk['id'] ); ?>">
+<section class="pk-configure" id="range" data-collection="<?php echo esc_attr( $pk['id'] ); ?>" data-name="<?php echo esc_attr( $pk['name'] ); ?>" data-brand="<?php echo esc_attr( $pk['brand']['name'] ); ?>" data-path="<?php echo esc_attr( $pk['path'] ); ?>" data-group="<?php echo esc_attr( $pk['group'] ); ?>" data-open="<?php echo esc_attr( $pk['mode'] ); ?>" data-type="<?php echo esc_attr( $pk['request'] ); ?>"<?php echo $pk['mixes'] ? ' data-mixes' : ''; ?><?php echo $pk['wood'] ? ' data-wood' : ''; ?><?php echo $pk['modelled'] ? ' data-models' : ''; ?><?php echo '' !== $pk_doc ? ' data-doc="' . esc_url( $pk_doc ) . '"' : ''; ?> aria-labelledby="collection-title">
 	<nav class="pk-crumb" aria-label="<?php echo esc_attr( afoideli_word( $pk_lang, 'site.shell.breadcrumb', 'en' === $pk_lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ) ); ?>"><ol>
 <?php foreach ( $pk['crumbs'] as $pk_crumb ) : ?>
 		<li<?php echo null === $pk_crumb['path'] ? ' aria-current="page"' : ''; ?>><?php echo null === $pk_crumb['path'] ? '<span>' . esc_html( $pk_crumb['label'] ) . '</span>' : '<a href="' . esc_url( afoideli_url( $pk_crumb['path'] ) ) . '">' . esc_html( $pk_crumb['label'] ) . '</a>'; ?></li>
@@ -133,7 +137,12 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 			if ( $pk['wood'] ) {
 				echo '<span>' . esc_html( ( 1 + (int) array_search( $pk['colour']['id'], array_keys( $pk_r['colours'] ), true ) ) . ' / ' . count( $pk_r['colours'] ) ) . '</span>';
 			} elseif ( 'room' === $pk['mode'] && array() !== $pk['rooms'] ) {
-				echo array() !== $pk['rooms'][0]['rows'] ? $pk_shown( array( 'rows' => array_slice( $pk['rooms'][0]['rows'], 0, 1 ) ) ) : '<span>1 / ' . esc_html( (string) count( $pk['rooms'] ) ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+				$pk_now = $pk['rooms'][ $pk['modelled'] ? $pk['at'] : 0 ];
+				if ( $pk['modelled'] ) {
+					echo $pk_shown( $pk_now ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+				} else {
+					echo array() !== $pk['rooms'][0]['rows'] ? $pk_shown( array( 'rows' => array_slice( $pk['rooms'][0]['rows'], 0, 1 ) ) ) : '<span>1 / ' . esc_html( (string) count( $pk['rooms'] ) ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+				}
 			} elseif ( null !== $pk['choice'] ) {
 				echo '<span>' . esc_html( implode( ' · ', array_filter( array( $pk['design']['name'], $pk['choice']['code'], $pk['choice']['other'] ? $pk_l['other'] : '' ), 'strlen' ) ) ) . '</span>';
 			} elseif ( null !== $pk['colour'] ) {
@@ -249,7 +258,26 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 	?>
 			</details>
 <?php endif; ?>
-<?php if ( $pk['wood'] ) : ?>
+<?php if ( $pk['modelled'] ) : ?>
+			<details class="pk-fold" id="sizes"><summary><?php echo esc_html( $pk_l['dimension'] ); ?><span class="pk-value"><?php echo esc_html( $pk['choice']['size'] ); ?></span><?php echo $pk_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
+				<dl class="pk-specs"><?php foreach ( $pk['about']['rows'] as $pk_key => $pk_line ) : ?><div><dt><?php echo esc_html( (string) $pk_key ); ?></dt><dd><?php echo esc_html( $pk_line ); ?></dd></div><?php endforeach; ?></dl>
+	<?php foreach ( $pk['about']['notes'] as $pk_line ) : ?>
+				<p class="pk-legend"><?php echo esc_html( $pk_line ); ?></p>
+	<?php endforeach; ?>
+			</details>
+	<?php if ( array() !== $pk['tests'] || array() !== $pk['papers']['asks'] ) : ?>
+			<details class="pk-fold" id="files"><summary id="documents"><?php echo esc_html( $pk_l['files'] ); ?><?php echo $pk_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
+		<?php foreach ( array_intersect_key( $pk['tests'], array_flip( array_filter( array_merge( ...array_map( static fn( $one ) => array_column( $one['choices'], 'column' ), $pk['decors'] ) ), 'is_int' ) ) ) as $pk_key => $pk_tests ) : ?>
+				<dl class="pk-specs pk-tests" data-column="<?php echo esc_attr( (string) $pk_key ); ?>"<?php echo $pk_key === $pk['choice']['column'] ? '' : ' hidden'; ?>><?php foreach ( $pk_tests as $pk_test ) : ?><div><dt><?php echo esc_html( $pk_test['label'] ); ?><?php echo '' !== $pk_test['norm'] ? ' <small>' . esc_html( $pk_test['norm'] ) . '</small>' : ''; ?></dt><dd><?php echo esc_html( $pk_test['value'] ); ?></dd></div><?php endforeach; ?></dl>
+		<?php endforeach; ?>
+				<div class="pk-files">
+		<?php foreach ( $pk['papers']['asks'] as $pk_key => $pk_label ) : ?>
+					<a class="pk-askone" href="#enquiry" data-doc="<?php echo esc_attr( (string) $pk_key ); ?>"><span><?php echo esc_html( $pk_label ); ?></span><small><?php echo esc_html( $pk_l['request'] ); ?></small></a>
+		<?php endforeach; ?>
+				</div>
+			</details>
+	<?php endif; ?>
+<?php elseif ( $pk['wood'] ) : ?>
 			<details class="pk-fold" id="files"><summary id="documents"><?php echo esc_html( $pk_l['files'] ); ?><?php echo $pk_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
 	<?php if ( array() !== $pk['told'] ) : ?>
 				<ul class="pk-told"><?php foreach ( $pk['told'] as $pk_line ) : ?><li><?php echo esc_html( $pk_line ); ?></li><?php endforeach; ?></ul>
@@ -275,6 +303,9 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 		</div>
 		<div class="pk-actions"><a class="pk-solid pk-request" href="#enquiry"><?php echo esc_html( null !== $pk['design'] ? ( 'piece' === $pk['design']['type'] ? $pk_l['ask_piece'] : ( $pk['design']['sample'] ? $pk_l['sample'] : $pk_l['ask'] ) ) : ( 'samples' === $pk['request'] ? $pk_l['sample'] : $pk_l['ask'] ) ); ?></a><button type="button" class="tc-save pk-save" aria-pressed="false" aria-label="<?php echo esc_attr( $pk_l['save'] ); ?>" hidden><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v13M3.5 10h13"></path></svg></button></div>
 		<div class="pk-board" hidden></div>
+<?php if ( $pk['modelled'] ) : ?>
+		<a class="pk-product" href="<?php echo '' !== $pk['design']['page'] ? esc_url( afoideli_url( $pk['design']['page'] ) . '?fin=' . rawurlencode( $pk['choice']['fin'] ) ) : '#range'; ?>"<?php echo '' === $pk['design']['page'] ? ' hidden' : ''; ?>><?php echo esc_html( $pk_l['product'] ); ?><svg class="pk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<?php endif; ?>
 <?php if ( '' !== $pk['compare'] ) : ?>
 		<a class="pk-compare" href="<?php echo esc_url( afoideli_url( $pk['compare'] . $pk['colour']['id'] . '#browse' ) ); ?>"><?php echo esc_html( $pk_l['compare'] ); ?></a>
 <?php endif; ?>
@@ -312,7 +343,7 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 	<div class="pk-viewfoot"><div class="pk-viewshown"></div><div class="pk-source"></div></div>
 </dialog>
 <?php endif; ?>
-<?php if ( ! $pk['wood'] ) : ?>
+<?php if ( ! $pk['wood'] && ! $pk['modelled'] ) : ?>
 <dialog class="pk-papers" aria-modal="true" aria-labelledby="papers-title"><form method="dialog" novalidate>
 	<div class="pk-papershead"><h2 id="papers-title"><?php echo esc_html( $pk_l['papers'] ); ?></h2><button type="button" class="pk-close" aria-label="<?php echo esc_attr( $pk_l['close'] ); ?>"><?php echo $pk_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button></div>
 	<p class="pk-subject"></p>

@@ -388,3 +388,21 @@ html:has(.cm-panel[open]) { overflow: hidden; }
     .cm-ask:hover .ad-icon { transform: translateX(4px); }
   }
 }
+
+/* ==== Collections chosen by model (D-228; views/catalogue-models.php): the grid from the first screen, on the tiles' tools and cards ==== */
+.sb .tl-bar { align-items: end; padding: clamp(20px, 3vw, 54px) 0 clamp(16px, 2.4vw, 36px); }
+#main.sb .tl-bar h1 { margin: 0; font: 400 clamp(2.6rem, 5.3vw, 6.1rem)/1.08 var(--font-sans); letter-spacing: -.055em; }
+.sb .tl-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sb .tl-group > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sb .td-picture.ad-media--empty { background-color: var(--img-contain-bg); background-image: radial-gradient(circle, var(--color-placeholder-dot) 1.25px, transparent 1.5px); background-size: 16px 16px; }
+.sb .td-picture .ad-media__msg { font-size: 13px; }
+/* A whole module: never cropped, on the card's own ground. */
+.sb .sb-piece img { object-fit: contain; mix-blend-mode: multiply; padding: 9%; }
+.sb .tl-strip { gap: 3px; }
+.sb .tl-strip img { width: clamp(28px, 2.5vw, 45px); object-fit: contain; mix-blend-mode: multiply; }
+@media (max-width: 760px) {
+  .sb .tl-bar { gap: 9px; padding-bottom: 9px; }
+  .sb .tl-groups { grid-template-columns: 1fr; }
+  .sb .tl-group:last-child > div { grid-template-columns: repeat(auto-fit, minmax(184px, 1fr)); }
+  .sb .tl-tools { gap: 4px; }
+}
