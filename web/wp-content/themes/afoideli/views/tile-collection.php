@@ -501,6 +501,13 @@ if ( array() !== $afoideli_tc_m['products'] ) :
 </section>
 <?php endif; ?>
 <?php
+if ( null !== $afoideli_tc_m['references'] ) {
+	$afoideli_ref      = $afoideli_tc_m['references'];
+	$afoideli_ref_path = $afoideli_tc_m['path'];
+	include __DIR__ . '/collection-references.php';
+}
+?>
+<?php
 if ( null !== $afoideli_tc_m['technical'] || array() !== $afoideli_tc_m['downloads'] || null !== $afoideli_tc_m['packing'] || array() !== $afoideli_tc_m['names'] || array() !== $afoideli_tc_m['notes'] ) :
 	$afoideli_tc_tech = $afoideli_tc_m['technical'];
 	?>

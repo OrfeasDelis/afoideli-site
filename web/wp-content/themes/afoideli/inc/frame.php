@@ -41,6 +41,12 @@ function afoideli_frame_href( $site_path ) {
 		$hash      = substr( $site_path, $at );
 		$site_path = substr( $site_path, 0, $at );
 	}
+	// A query stays after the token (D-229: the menu's kinds of mirrors).
+	$at = strpos( $site_path, '?' );
+	if ( false !== $at ) {
+		$hash      = substr( $site_path, $at ) . $hash;
+		$site_path = substr( $site_path, 0, $at );
+	}
 	if ( '' === $site_path ) {
 		$site_path = '/';
 	}
