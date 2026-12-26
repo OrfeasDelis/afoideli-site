@@ -4,14 +4,14 @@ One page for every category without a listing of its own (D-216). The owner's wo
 sunbreaks and accessories need to share the same layout as tiles … i want to emphasize in the collections and product
 browsability … user experience editorial yet straightforward. All should share a similar template if not the entirely same."
 
-## D-230: mirrors, on the tiles' page, by kind
+## D-233: mirrors, on the tiles' page, by kind
 
 **This section holds over every section below for mirrors** (`AFOIDELI_LCAT_BY_KIND`), from the design of #158. `inc/catalogue-mirrors.php`, `views/catalogue-mirrors.php`,
 `views/catalogue-mirror-card.php`, on `tile-category.css` and `tile-category.js`.
 
 | Part | Shows | Left out when |
 | --- | --- | --- |
-| Opener, the H1 on it | Up to four photographs of collections, drawn as the tiles' from 12; name and maker, to the collection. Arrows, keys, swipe; never by itself | No cleared, described, lying `media.hero` of 1,200 px: the trail and the H1. One photograph: no arrows, no count |
+| Opener, the H1 on it | The photographs of the first four collections that have one, in the collections' order; name and maker, to the collection. Arrows, keys, swipe; never by itself | No cleared, described, lying `media.hero` of 1,200 px: the trail and the H1. One photograph: no arrows, no count |
 | One collection alone | Maker, to the profile; H2 the name; summary; «Δείτε τη συλλογή»; «21 κωδικοί», to `#references` | More than one collection, or one with a model: the parts below |
 | The line | «Όλοι», then each kind that holds a mirror | Fewer than two kinds |
 | Filters | Shape, mounting, lighting, frame, width, maker, collection; `?choose=filters` prints the form, which opens the models | A group that would not narrow the kind; a choice the kind has none of. A choice the rest leaves empty is off |
@@ -33,6 +33,46 @@ a mirror. Unknown words are ignored.
 
 **Search engines.** Title «Καθρέπτες · Αφοί Δελή»; the counts and the makers; `CollectionPage` with the collections as its `ItemList`. A selection, the models' first page and the open
 form are `noindex`; the canonical is the path, and the menu's selections are in no sitemap.
+
+## D-229: accessories, as the tiles, by the use of a piece
+
+**This section holds over every section below for accessories** (`AFOIDELI_LCAT_LINES`), from the design of #157. `inc/catalogue-lines.php`,
+`views/catalogue-lines.php`, on the tiles' opener, line, tools, filters, cards and script (`TILE_CATEGORY.md`, D-221).
+
+| Part | Shows | When the record is silent |
+| --- | --- | --- |
+| Opener, H1 over it | `media.hero` of each collection, lying, 1,200 px or more: CRYSTAL, STONE, BROWNIE, then any other, always from the first. Arrows, keys, swipe; never by itself | One photograph: no controls. None: the trail and the heading |
+| The line | «Όλα» and each group that holds a published piece; a choice of one, which clears the type and keeps what still leaves something | A piece no group knows stands in «Όλα»; the import names it |
+| Tools | «Φίλτρα», «Συλλογές», «Προϊόντα» | – |
+| «Συλλογές» (H2 hidden, H3 each) | `media.card`, `name`, `brand`; two across, three from 1051 px, 4:5; then «Δείτε τα προϊόντα». Never saved | The dotted frame |
+| «Προϊόντα» (H2 hidden, H3 each) | Type, maker, model; whole on a square, two across, four from 1051 px; 24, then the rest | The dotted frame; the maker as text without a record |
+| Filters | Type, colour and finish, collection, maker: any of a group, all groups on one product. Each choice counts the products it keeps under the other groups | A group with one choice in the line is left out; a choice that keeps none cannot be ticked; a chosen one stays |
+| Makers, invitation | As the tiles' | – |
+
+**Which view.** The page opens on the collections; `line` or a filter opens the products. «Συλλογές» then shows the ranges that hold a match; where every match
+stands alone it leads to the whole page, and the products stay.
+
+**A finish chosen.** The card is the first documented finish of the families chosen: its name, its own photograph (`gallery[finish.image]`, the first position too), and
+the link `?cod=<article>#sheet`, or `?fin=` without a code. A finish without a photograph shows the model's with «Φωτογραφία μοντέλου», here and on the product's page.
+
+**A piece keeps its size** in every finish: the box that holds it in all its photographs (`inc/piece-frames.php`) fills 69% of the square, at most 2.5 times enlarged.
+
+| Address | |
+| --- | --- |
+| `line` | One of `basin`, `towels`, `hooks`, `wc`, `storage`, `handles`, `wastes` |
+| `kind`, `finish`, `set`, `maker` | Repeated for several: a type's key, a family's key, a collection's id, a maker's id. The same in both languages |
+| `view` | `products` or `collections`; `choose=filters` prints the form |
+| Earlier ones | The words of either language, and those of D-216: `?line=Paper holders`, «Χαρτοθήκες» are the roll holders of WC |
+| Later pages | `/products/page/<n>/`; of collections, over 24, `/page/<n>/` |
+
+| Field | | Read from |
+| --- | --- | --- |
+| Group and type | Derived at import | `type.en`, by `AFOIDELI_LCAT_LINES`: one list for the menu, the line, the filter and what is marked |
+| Family of a finish | Derived at import | `finishes[].name` in English, part by part between slashes, a width left out (`AFOIDELI_LCAT_FINISHES`). Glossy Gesso, Pearl Cipria, Pearl Chili and Matt Mirto have none and stay choices of their product |
+| Code | Derived | `formats[].codes`, else `finishes[].note`, as the product's page reads it |
+
+**Search engines.** Title «Αξεσουάρ μπάνιου · Αφοί Δελή», the counts and the makers; `CollectionPage` with what the view lists as its `ItemList`, by clean addresses. The
+canonical is the path. A selection, a view named in the address and the open form are `noindex`; a later page of products is its own page.
 
 ## D-228: sunbreaks, every collection at once, by model
 

@@ -239,7 +239,7 @@ function afoideli_search_entry( string $kind, array $record, string $lang, array
 			$extra = $summary;
 			$pieces = array_map( static fn( $codes ) => is_array( $codes ) ? $codes : array(), (array) ( $context['pieces'][ $uid ][ $lang ] ?? array() ) );
 			$codes  = 'tiles' === ( $record['category'] ?? '' ) ? afoideli_search_codes( array_merge( ...array_values( array_filter( (array) ( $record['formats'] ?? array() ), 'is_array' ) ) ) ) : array();
-			// The codes a maker prints only as references of the collection (D-230): each finds the collection, on that code.
+			// The codes a maker prints only as references of the collection (D-233): each finds the collection, on that code.
 			foreach ( is_array( $record['codes']['codes'] ?? null ) ? $record['codes']['codes'] : array() as $reference ) {
 				if ( is_string( $reference['code'] ?? null ) && '' !== $reference['code'] ) {
 					$codes[] = $reference['code'];

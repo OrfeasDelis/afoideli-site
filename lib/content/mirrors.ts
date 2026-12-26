@@ -8,7 +8,7 @@ interface Evidence {
 }
 
 /**
- * Whether a mirror's evidence names one kind to list it under (D-230): a cabinet, a shelf, a decorative piece, else one way
+ * Whether a mirror's evidence names one kind to list it under (D-233): a cabinet, a shelf, a decorative piece, else one way
  * of mounting, the same in every version that says. The kind itself, its order and its words are the plugin's
  * (inc/listing/groups.php, afoideli_listing_mirror_kind()).
  */

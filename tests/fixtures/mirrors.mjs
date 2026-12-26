@@ -1,4 +1,4 @@
-// Invented mirrors for the tests of a populated catalogue (D-230): makers, collections and models that exist nowhere. They
+// Invented mirrors for the tests of a populated catalogue (D-233): makers, collections and models that exist nowhere. They
 // are written into a test's own copy of content/ and never into the repository's, the store or a public site.
 // Every id begins with zz-mirror-, so that a test can say none is anywhere else.
 const both = (el, en) => ({ el, en });

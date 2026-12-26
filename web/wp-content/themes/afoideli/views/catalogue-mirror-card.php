@@ -1,6 +1,6 @@
 <?php
 /**
- * One card of the mirrors (docs/design/pages/CATALOGUE_CATEGORY.md, D-230): a collection, or a model with its kind and its
+ * One card of the mirrors (docs/design/pages/CATALOGUE_CATEGORY.md, D-233): a collection, or a model with its kind and its
  * width. The picture, the maker to its profile and the name to its own page, as the tiles' cards. Nothing is saved from here.
  *
  * Expects $afoideli_mi_card (afoideli_mirrors_dress()), $afoideli_mi_l (the labels), $afoideli_mi_sizes (its picture's

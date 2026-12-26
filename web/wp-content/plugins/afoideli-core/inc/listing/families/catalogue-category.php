@@ -23,21 +23,123 @@ const AFOIDELI_LCAT_CATEGORIES = array( 'natural-materials', 'parquet', 'shading
 const AFOIDELI_LCAT_COLOURS = 24;
 
 /**
- * General kinds for the two categories whose makers print a type of their own for nearly every piece: a word of the
+ * The categories browsed as the tiles are, by the use of a piece (D-229): its groups, in their order, each with its key,
+ * its words, and the product types it holds. This one list makes the menu's fold, the page's line, the filter of types
+ * and what is marked as current; the keys are the address's and the same in both languages.
+ *
+ * A type is known by `words`, read in the maker's type line in English; the first that matches holds, in the order below, so
+ * that a toothbrush cup is no brush and a handle for a shower box no box. A type that none knows stays under «Όλα» and the
+ * import names it for editorial review (afoideli_lcat_review()). The maker's own words stay on the card.
+ */
+const AFOIDELI_LCAT_LINES = array(
+	'accessories' => array(
+		'basin'   => array(
+			'el'    => 'Νιπτήρας',
+			'en'    => 'Basin',
+			'kinds' => array(
+				'dispensers' => array( 'el' => 'Δοχεία κρεμοσάπουνου', 'en' => 'Soap dispensers', 'words' => 'soap.*dispenser|dispenser.*soap' ),
+				'dishes'     => array( 'el' => 'Σαπουνοθήκες', 'en' => 'Soap dishes', 'words' => 'soap' ),
+				'cups'       => array( 'el' => 'Ποτήρια και θήκες', 'en' => 'Cups and holders', 'words' => 'tumbler|tooth.?brush|\bcups?\b' ),
+			),
+		),
+		'towels'  => array(
+			'el'    => 'Πετσετοθήκες',
+			'en'    => 'Towel holders',
+			'kinds' => array(
+				'rails' => array( 'el' => 'Πετσετοθήκες', 'en' => 'Towel holders', 'words' => '(?<!paper )towel(?! hook)' ),
+			),
+		),
+		'hooks'   => array(
+			'el'    => 'Άγκιστρα',
+			'en'    => 'Hooks',
+			'kinds' => array(
+				'hooks' => array( 'el' => 'Άγκιστρα', 'en' => 'Hooks', 'words' => '\bhooks?\b' ),
+			),
+		),
+		'wc'      => array(
+			'el'    => 'WC',
+			'en'    => 'WC',
+			'kinds' => array(
+				'paper'   => array( 'el' => 'Χαρτοθήκες', 'en' => 'Toilet roll holders', 'words' => 'toilet.?(?:paper|roll)|paper holder' ),
+				'brushes' => array( 'el' => 'Πιγκάλ', 'en' => 'Toilet brushes', 'words' => 'brush' ),
+				'plates'  => array( 'el' => 'Πλακέτες καζανακίου', 'en' => 'Flush plates', 'words' => 'flush.?plate' ),
+			),
+		),
+		'storage' => array(
+			'el'    => 'Οργάνωση',
+			'en'    => 'Storage',
+			'kinds' => array(
+				'trays'      => array( 'el' => 'Δίσκοι', 'en' => 'Trays', 'words' => '\btrays?\b' ),
+				'containers' => array( 'el' => 'Δοχεία και θήκες', 'en' => 'Boxes and containers', 'words' => 'container|kleenex|tissue|(?<!shower )\bbox' ),
+				'bins'       => array( 'el' => 'Κάδοι', 'en' => 'Bins', 'words' => '\bbins?\b|trash|waste.?basket' ),
+			),
+		),
+		'handles' => array(
+			'el'    => 'Χειρολαβές ντους',
+			'en'    => 'Shower handles',
+			'kinds' => array(
+				'handles' => array( 'el' => 'Χειρολαβές ντους', 'en' => 'Shower handles', 'words' => 'handle' ),
+			),
+		),
+		'wastes'  => array(
+			'el'    => 'Βαλβίδες και σιφώνια',
+			'en'    => 'Wastes and traps',
+			'kinds' => array(
+				'wastes' => array( 'el' => 'Βαλβίδες', 'en' => 'Wastes', 'words' => '\bwastes?\b' ),
+				'traps'  => array( 'el' => 'Σιφώνια', 'en' => 'Traps', 'words' => '\btraps?\b' ),
+			),
+		),
+	),
+);
+
+/**
+ * What an earlier address of such a page called a group (`?line=`, D-216), in either language, and the group and type it
+ * means now. The groups' and the types' own words are understood without being here.
+ */
+const AFOIDELI_LCAT_LINE_ALIASES = array(
+	'accessories' => array(
+		'paper'         => array( 'wc', 'paper' ),
+		'Χαρτοθήκες'    => array( 'wc', 'paper' ),
+		'Paper holders' => array( 'wc', 'paper' ),
+		'Πετσέτες'      => array( 'towels', '' ),
+		'Towels'        => array( 'towels', '' ),
+		'Basin area'    => array( 'basin', '' ),
+		'Λεκάνη'        => array( 'wc', '' ),
+	),
+);
+
+/**
+ * The colours and finishes such a page is filtered by, in the filter's order (D-229): the taps' metals and the shared
+ * colours where their meaning fits (inc/listing/groups.php), under this category's own words, and the four its makers add.
+ * `metal` and `colour` name the shared family; `words` a maker's own.
+ */
+const AFOIDELI_LCAT_FINISHES = array(
+	'chrome' => array( 'el' => 'Χρώμιο', 'en' => 'Chrome', 'metal' => 'chrome' ),
+	'steel'  => array( 'el' => 'Ανοξείδωτο', 'en' => 'Stainless steel', 'metal' => 'steel' ),
+	'nickel' => array( 'el' => 'Νίκελ, πλατίνα', 'en' => 'Nickel, platinum', 'metal' => 'nickel' ),
+	'gold'   => array( 'el' => 'Χρυσό', 'en' => 'Gold', 'metal' => 'gold' ),
+	'copper' => array( 'el' => 'Χαλκός', 'en' => 'Copper', 'metal' => 'copper' ),
+	'brown'  => array( 'el' => 'Καφέ', 'en' => 'Brown', 'metal' => 'bronze', 'colour' => 'brown' ),
+	'black'  => array( 'el' => 'Μαύρο', 'en' => 'Black', 'metal' => 'black' ),
+	'white'  => array( 'el' => 'Λευκό', 'en' => 'White', 'metal' => 'white' ),
+	'beige'  => array( 'el' => 'Μπεζ', 'en' => 'Beige', 'colour' => 'beige' ),
+	'grey'   => array( 'el' => 'Ανθρακί', 'en' => 'Anthracite', 'words' => '\banthracite\b', 'dot' => '#56585c' ),
+	'clear'  => array( 'el' => 'Διάφανο', 'en' => 'Clear', 'words' => '\bclear\b|transparent', 'dot' => 'transparent' ),
+	'blue'   => array( 'el' => 'Μπλε', 'en' => 'Blue', 'colour' => 'blue' ),
+	'green'  => array( 'el' => 'Πράσινο', 'en' => 'Green', 'colour' => 'green' ),
+	'pink'   => array( 'el' => 'Ροζ', 'en' => 'Pink', 'colour' => 'pink' ),
+	'purple' => array( 'el' => 'Μωβ', 'en' => 'Purple', 'colour' => 'purple' ),
+	'red'    => array( 'el' => 'Μπορντό', 'en' => 'Burgundy', 'words' => '\bburgundy\b|\bbordeaux\b', 'dot' => '#802d3b' ),
+	'amber'  => array( 'el' => 'Κεχριμπαρί', 'en' => 'Amber', 'words' => '\bamber\b', 'dot' => '#c18836' ),
+);
+
+/**
+ * General kinds for the radiators, whose makers print a type of their own for nearly every piece: a word of the
  * type line in English, and the kind it is shown under. The first that matches holds. Within a collection the products
- * stand in the order of these kinds. Other categories print few
+ * stand in the order of these kinds, an accessory's in that of its groups. Other categories print few
  * types, and their own words are the choices.
  */
 const AFOIDELI_LCAT_KINDS = array(
-	'accessories' => array(
-		array( '/toilet.?paper/u', 'paper', 'Χαρτοθήκες', 'Paper holders' ),
-		array( '/towel/u', 'towels', 'Πετσέτες', 'Towels' ),
-		array( '/\bhook/u', 'hooks', 'Άγκιστρα', 'Hooks' ),
-		array( '/soap|tumbler|toothbrush|kleenex|tray|utensil|trash/u', 'basin', 'Νιπτήρας', 'Basin area' ),
-		array( '/brush|flush plate/u', 'wc', 'Λεκάνη', 'WC' ),
-		array( '/handle/u', 'handles', 'Χειρολαβές ντους', 'Shower handles' ),
-		array( '/waste|trap/u', 'wastes', 'Βαλβίδες και σιφώνια', 'Wastes and traps' ),
-	),
 	'radiators'   => array(
 		array( '/radiator/u', 'radiators', 'Σώματα', 'Radiators' ),
 		array( '/shelf/u', 'shelves', 'Ράφια', 'Shelves' ),
@@ -65,7 +167,7 @@ const AFOIDELI_LCAT_BY_MAKER = array( 'parquet' );
 const AFOIDELI_LCAT_BY_MODEL = array( 'shading' );
 
 /**
- * The categories listed by collection and by model under kinds of their own (D-230): the kinds and the filters are
+ * The categories listed by collection and by model under kinds of their own (D-233): the kinds and the filters are
  * AFOIDELI_LISTING_PIECES and AFOIDELI_LISTING_MIRRORS, a model's rows its documented versions, a collection's rows those of its models.
  */
 const AFOIDELI_LCAT_BY_KIND = array( 'mirrors' );
@@ -160,7 +262,7 @@ function afoideli_lcat_open_widths( array $record ): array {
 }
 
 /**
- * The rows a mirror is filtered by (D-230): one for each documented version, with its kind, maker and collection, so that
+ * The rows a mirror is filtered by (D-233): one for each documented version, with its kind, maker and collection, so that
  * every choice is met by one version of one model. A trait its maker does not state is in no row.
  *
  * @param array  $record  A record with its `mirror`, or without.
@@ -613,17 +715,160 @@ function afoideli_lcat_setting( array $colour, string $lang ): ?array {
 }
 
 /**
+ * Where a piece stands in a category of groups (D-229): its group and its product type, by the maker's type line. Null in
+ * every other category, and for a type no group knows.
+ *
+ * @param array  $record   A product.
+ * @param string $category Its category.
+ * @return array{line: string, kind: string}|null
+ */
+function afoideli_lcat_piece( array $record, string $category ): ?array {
+	$type = mb_strtolower( trim( afoideli_listing_text( $record['type'] ?? '', 'en' ) ), 'UTF-8' );
+	foreach ( '' === $type ? array() : AFOIDELI_LCAT_LINES[ $category ] ?? array() as $line => $group ) {
+		foreach ( $group['kinds'] as $kind => $own ) {
+			if ( preg_match( '/' . $own['words'] . '/u', $type ) ) {
+				return array(
+					'line' => $line,
+					'kind' => $kind,
+				);
+			}
+		}
+	}
+	return null;
+}
+
+/**
+ * The product types of a category of groups, in their order: key → its words and its group.
+ *
+ * @param string $category A category.
+ * @return array<string, array{el: string, en: string, line: string}>
+ */
+function afoideli_lcat_types( string $category ): array {
+	$types = array();
+	foreach ( AFOIDELI_LCAT_LINES[ $category ] ?? array() as $line => $group ) {
+		foreach ( $group['kinds'] as $kind => $own ) {
+			$types[ $kind ] = array(
+				'el'   => $own['el'],
+				'en'   => $own['en'],
+				'line' => $line,
+			);
+		}
+	}
+	return $types;
+}
+
+/**
+ * What the import says of a record an editor has to look at: a piece of a category of groups that none of them knows. "" for
+ * every other.
+ *
+ * @param string $kind    "collection" or "product".
+ * @param array  $record  The record.
+ * @param array  $context afoideli_lcat_prepare().
+ */
+function afoideli_lcat_review( string $kind, array $record, array $context ): string {
+	$category = (string) ( $record['category'] ?? $context['collections'][ $record['collection'] ?? '' ]['category'] ?? '' );
+	if ( 'product' !== $kind || ! isset( AFOIDELI_LCAT_LINES[ $category ] ) || null !== afoideli_lcat_piece( $record, $category ) ) {
+		return '';
+	}
+	return $record['id'] . ' (' . ( afoideli_listing_text( $record['type'] ?? '', 'en' ) ?: 'no type' ) . ')';
+}
+
+/**
+ * The families of a finish (AFOIDELI_LCAT_FINISHES), by its printed name in English: each part between slashes is of one, a
+ * width («30 cm») of none. A name that says nothing certain gives none: it stays a choice on the product's own page.
+ *
+ * @param string $name A finish's name.
+ * @return string[] In the filter's order.
+ */
+function afoideli_lcat_finish_families( string $name ): array {
+	$found = array();
+	foreach ( explode( '/', mb_strtolower( $name, 'UTF-8' ) ) as $part ) {
+		$part = trim( str_replace( "\u{00A0}", ' ', $part ) );
+		if ( '' === $part || preg_match( '/^[0-9]+(?:[.,][0-9]+)? ?(?:mm|cm|m)$/', $part ) ) {
+			continue;
+		}
+		$metal  = afoideli_listing_worded_family( AFOIDELI_LISTING_METALS, $part );
+		$colour = '' === $metal ? afoideli_listing_colour_family( null, $part ) : '';
+		foreach ( AFOIDELI_LCAT_FINISHES as $key => $family ) {
+			if ( '' !== $metal ? ( $family['metal'] ?? '' ) === $metal : ( isset( $family['words'] ) ? preg_match( '/' . $family['words'] . '/u', $part ) : '' !== $colour && ( $family['colour'] ?? '' ) === $colour ) ) {
+				$found[ $key ] = true;
+				break;
+			}
+		}
+	}
+	return array_keys( array_intersect_key( AFOIDELI_LCAT_FINISHES, $found ) );
+}
+
+/** The dot printed beside a family of finishes. */
+function afoideli_lcat_finish_dot( string $key ): string {
+	$family = AFOIDELI_LCAT_FINISHES[ $key ] ?? array();
+	return $family['dot'] ?? AFOIDELI_LISTING_METALS[ $family['metal'] ?? '' ]['dot'] ?? AFOIDELI_LISTING_COLOURS[ $family['colour'] ?? '' ]['dot'] ?? '';
+}
+
+/**
+ * What a piece's card keeps of its finishes (D-229): for each family the first documented finish that is of it, with its exact
+ * name, its place in the record, the query that opens the product's page on it, and its own photograph, the one its `image`
+ * names in the gallery and no other; and every such photograph's path, by which the card keeps one scale in all of them.
+ * A finish the maker does not offer, or sells apart, is not there. The code is the one the product's page reads.
+ *
+ * @param array  $record A product.
+ * @param string $lang   "el" or "en".
+ * @return array{finishes: array<string, array>, shots: string[]}
+ */
+function afoideli_lcat_finishes( array $record, string $lang ): array {
+	$rows  = array_values( array_filter( is_array( $record['formats'] ?? null ) ? $record['formats'] : array(), 'is_array' ) );
+	$first = array();
+	$shots = array();
+	foreach ( array_values( is_array( $record['finishes'] ?? null ) ? $record['finishes'] : array() ) as $at => $finish ) {
+		if ( ! is_array( $finish ) || ! is_string( $finish['id'] ?? null ) || '' === $finish['id'] || 'unavailable' === ( $finish['status'] ?? '' ) || true === ( $finish['separate'] ?? null ) ) {
+			continue;
+		}
+		$photo   = is_int( $finish['image'] ?? null ) ? ( $record['gallery'][ $finish['image'] ] ?? null ) : null;
+		$picture = is_array( $photo ) && 'cleared' === ( $photo['rights'] ?? '' ) ? afoideli_listing_picture( array( 'media' => array( 'card' => $photo ) ), $lang ) : null;
+		$picture = null !== $picture && '' !== $picture['src'] ? $picture : null;
+		if ( null !== $picture ) {
+			$shots[ $picture['src'] ] = true;
+		}
+		$code = '';
+		foreach ( $rows as $row ) {
+			$code = '' !== $code ? $code : (string) ( is_array( $row['codes'] ?? null ) ? $row['codes'][ $finish['id'] ] ?? '' : '' );
+		}
+		$note = afoideli_listing_text( $finish['note'] ?? '', 'en' );
+		if ( '' === $code && array() === $rows && preg_match( '/^(?=.*\d)[A-Za-z0-9][A-Za-z0-9._-]{2,39}$/', $note ) ) {
+			$code = $note;
+		}
+		foreach ( afoideli_lcat_finish_families( afoideli_listing_text( $finish['name'] ?? '', 'en' ) ) as $family ) {
+			$first[ $family ] ??= array(
+				'at'      => $at,
+				'name'    => afoideli_listing_text( $finish['name'] ?? '', $lang ),
+				'code'    => $code,
+				'query'   => '' !== $code ? 'cod=' . rawurlencode( $code ) : 'fin=' . rawurlencode( $finish['id'] ),
+				'picture' => $picture,
+			);
+		}
+	}
+	return array(
+		'finishes' => $first,
+		'shots'    => array_slice( array_map( 'strval', array_keys( $shots ) ), 0, AFOIDELI_LCAT_VARIANTS ),
+	);
+}
+
+/**
  * The kind a product is filtered by: its category's general kind, else its own type line. Null where neither says one.
  *
  * @param array  $record   A product.
  * @param string $category Its category.
  * @param string $lang     "el" or "en".
- * @return array{0: string, 1: string}|null The key and the words.
+ * @return array{0: string, 1: string, 2?: string}|null The key, the words, and where the address says the key, the key again.
  */
 function afoideli_lcat_kind( array $record, string $category, string $lang ): ?array {
 	$type = trim( afoideli_listing_text( $record['type'] ?? '', 'en' ) );
 	if ( '' === $type ) {
 		return null;
+	}
+	if ( isset( AFOIDELI_LCAT_LINES[ $category ] ) ) {
+		$line = afoideli_lcat_piece( $record, $category )['line'] ?? null;
+		return null === $line ? null : array( $line, AFOIDELI_LCAT_LINES[ $category ][ $line ][ 'en' === $lang ? 'en' : 'el' ], $line );
 	}
 	if ( isset( AFOIDELI_LCAT_KINDS[ $category ] ) ) {
 		foreach ( AFOIDELI_LCAT_KINDS[ $category ] as list( $words, $key, $el, $en ) ) {
@@ -653,8 +898,8 @@ function afoideli_lcat_translate( string $facet, string $category, string $lang,
 		return in_array( $here[ $id ] ?? '', $there, true ) ? (string) $here[ $id ] : '';
 	}
 	$other = 'en' === $lang ? 'el' : 'en';
-	$keys  = isset( AFOIDELI_LCAT_KINDS[ $category ] ) ? array_column( AFOIDELI_LCAT_KINDS[ $category ], 1 )
-		: array_map( 'afoideli_listing_value_key', 'en' === $lang ? $here : $there );
+	$keys  = isset( AFOIDELI_LCAT_LINES[ $category ] ) ? array_keys( AFOIDELI_LCAT_LINES[ $category ] ) : ( isset( AFOIDELI_LCAT_KINDS[ $category ] ) ? array_column( AFOIDELI_LCAT_KINDS[ $category ], 1 )
+		: array_map( 'afoideli_listing_value_key', 'en' === $lang ? $here : $there ) );
 	foreach ( $keys as $key ) {
 		if ( afoideli_listing_choice_id( 'catalogue-category', $lang, 'line', (string) $key ) === $id ) {
 			return (string) ( $there[ afoideli_listing_choice_id( 'catalogue-category', $other, 'line', (string) $key ) ] ?? '' );
@@ -683,7 +928,7 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 	);
 	$order    = is_int( $record['order'] ?? null ) || is_float( $record['order'] ?? null ) ? $record['order'] : null;
 
-	// A collection of mirrors without a model of its own stands among the models too, as a collection (D-230).
+	// A collection of mirrors without a model of its own stands among the models too, as a collection (D-233).
 	if ( 'reference' === $kind ) {
 		if ( array() === array_intersect( afoideli_listing_categories( $record ), AFOIDELI_LCAT_BY_KIND ) || array() !== ( $context['collections'][ $record['id'] ]['mirrors'][ $lang ] ?? array() ) ) {
 			return null;
@@ -725,7 +970,8 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 		}
 		$uses  = array_keys( ( $context['collections'][ $record['id'] ]['uses'][ $lang ] ?? array() ) + ( is_string( $record['sub'] ?? null ) && '' !== $record['sub'] ? array( $record['sub'] => true ) : array() ) );
 		$close = afoideli_listing_picture( $record, $lang );
-		$more  = array( 'close' => $close['src'] !== $picture['src'] ? $close : null, 'room' => null !== afoideli_lcat_room( $record, $lang ) );
+		// Where the card and the room are one photograph, a category browsed by use still cuts each as the record says (D-229).
+		$more  = array( 'close' => $close['src'] !== $picture['src'] || '' !== $close['src'] && isset( AFOIDELI_LCAT_LINES[ $category ] ) ? $close : null, 'room' => null !== afoideli_lcat_room( $record, $lang ) );
 		if ( in_array( $category, AFOIDELI_LCAT_BY_COLOUR, true ) ) {
 			$species          = afoideli_listing_facts( $record )['wood species'] ?? '';
 			$more['compare']  = afoideli_lcat_compare( $record, $colours, $lang );
@@ -806,7 +1052,7 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 	if ( $by_kind ) {
 		$picture = afoideli_lcat_cleared( $record, $lang );
 	}
-	// Of a category under kinds of its own a choice's sample is its key, the same in both languages, as its address says it (D-230).
+	// Of a category under kinds of its own a choice's sample is its key, the same in both languages, as its address says it (D-233).
 	$row     = array( 'maker' => array( $by_kind ? array( $brand_id, $brand['name'], $brand_id ) : array( $brand_id, $brand['name'] ) ) );
 	if ( '' !== $set ) {
 		$row['set'] = array( $by_kind ? array( $set, $parent['name'], $set ) : array( $set, $parent['name'] ) );
@@ -815,10 +1061,29 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 	if ( null !== $own ) {
 		$row['line'] = array( $own );
 	}
+	$places = array_column( AFOIDELI_LCAT_KINDS[ $category ] ?? array(), 1 );
+	$more   = array();
+	if ( isset( AFOIDELI_LCAT_LINES[ $category ] ) ) {
+		// The address of these pages says keys (D-229): a choice's sample is its key, the same in both languages.
+		$word   = 'en' === $lang ? 'en' : 'el';
+		$types  = afoideli_lcat_types( $category );
+		$piece  = afoideli_lcat_piece( $record, $category );
+		$more   = afoideli_lcat_finishes( $record, $lang ) + array( 'profile' => isset( $context['brands'][ $brand_id ] ) );
+		$places = array_keys( AFOIDELI_LCAT_LINES[ $category ] );
+		foreach ( $row as $facet => $values ) {
+			$row[ $facet ][0][2] = $values[0][0];
+		}
+		if ( null !== $piece ) {
+			$row['kind'] = array( array( $piece['kind'], $types[ $piece['kind'] ][ $word ], $piece['kind'] ) );
+		}
+		foreach ( array_keys( $more['finishes'] ) as $family ) {
+			$row['finish'][] = array( $family, AFOIDELI_LCAT_FINISHES[ $family ][ $word ], $family );
+		}
+	}
 	$uses  = afoideli_lcat_uses( $record, $parent['sub'] ?? null );
 	$coded = '' !== $type && in_array( $category, AFOIDELI_LCAT_CODED, true ) && 1 !== preg_match( '/\p{Ll}/u', $name );
 	return array(
-		'card'   => array(
+		'card'   => $more + array(
 			'id'      => $record['id'],
 			'slug'    => $record['slug'],
 			'name'    => $coded ? $type : $name,
@@ -844,7 +1109,7 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 			'name'     => $name,
 			'pictured' => '' !== $picture['src'],
 			'set'      => $set,
-			'kind'     => null === $own ? 99 : array_search( $own[0], array_column( AFOIDELI_LCAT_KINDS[ $category ] ?? array(), 1 ), true ),
+			'kind'     => null === $own ? 99 : array_search( $own[0], $places, true ),
 		),
 	);
 }
@@ -915,7 +1180,7 @@ return array(
 	'kinds'     => array(
 		'collection' => 'collection',
 		'product'    => 'product',
-		// A collection of mirrors with no model of its own, among the models (D-230). No other category has one.
+		// A collection of mirrors with no model of its own, among the models (D-233). No other category has one.
 		'reference'  => 'collection',
 	),
 	'facets'    => array(
@@ -963,7 +1228,28 @@ return array(
 				'en' => 'Dimensions',
 			),
 		),
-		// What a mirror is filtered by (D-230): each row is one documented version. The page orders the choices as
+		// What a category of groups is filtered by besides (D-229): a piece's type, and every family its finishes are of.
+		'kind'   => array(
+			'id'         => 6,
+			'order'      => 'given',
+			'values'     => array_merge( array(), ...array_map( static fn( $id ) => array_keys( afoideli_lcat_types( $id ) ), array_keys( AFOIDELI_LCAT_LINES ) ) ),
+			'count_kind' => 'product',
+			'label'      => array(
+				'el' => 'Είδος',
+				'en' => 'Product type',
+			),
+		),
+		'finish' => array(
+			'id'         => 7,
+			'order'      => 'given',
+			'values'     => array_keys( AFOIDELI_LCAT_FINISHES ),
+			'count_kind' => 'product',
+			'label'      => array(
+				'el' => 'Χρώμα και φινίρισμα',
+				'en' => 'Colour and finish',
+			),
+		),
+		// What a mirror is filtered by (D-233): each row is one documented version. The page orders the choices as
 		// AFOIDELI_LISTING_MIRRORS does.
 		'shape'  => array(
 			'id'         => 11,
@@ -1014,9 +1300,10 @@ return array(
 	'reads'     => array(
 		'brand'      => array( 'name' ),
 		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'alsoIn', 'order', 'summary', 'media.card', 'media.hero', 'colours[].id', 'colours[].name', 'colours[].note', 'colours[].swatch', 'colours[].status', 'colours[].desc', 'coverColours', 'lead', 'technical', 'formats', 'formatLegend', 'grades', 'keyFacts', 'codes', 'mirror' ),
-		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'order', 'imageMode', 'media.card', 'subs', 'gallery', 'finishes[].id', 'finishes[].name', 'finishes[].status', 'finishes[].separate', 'finishes[].image', 'formats[].format', 'formats[].codes', 'keyFacts[].label', 'keyFacts[].value', 'mirror' ),
+		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'order', 'imageMode', 'media.card', 'subs', 'gallery', 'finishes[].id', 'finishes[].name', 'finishes[].status', 'finishes[].separate', 'finishes[].image', 'finishes[].note', 'formats[].format', 'formats[].codes', 'keyFacts[].label', 'keyFacts[].value', 'mirror' ),
 	),
 	'prepare'   => 'afoideli_lcat_prepare',
 	'project'   => 'afoideli_lcat_project',
 	'rank'      => 'afoideli_lcat_rank',
+	'review'    => 'afoideli_lcat_review',
 );

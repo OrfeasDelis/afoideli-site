@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 34,
+  "version": 35,
   "lockedOn": "2026-12-18",
-  "decision": "D-230",
+  "decision": "D-233",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -79,15 +79,15 @@
     ]
   },
   "pins": {
-    "docs/locks/frame.md": "f38a393d3dde7670e5627dbd242e22005ac408d493cabeb9643a76281f610d1b",
+    "docs/locks/frame.md": "a1cbfce3559490a7476b74998c726f6df01062790cbd0a5f1d91997c4fbd54ec",
     "docs/design/pages/FRAME.md": "964717b32db7ea2d5c4f36608cefd0ac096385ea7eab1038a52ff74733f3494b",
     "web/wp-content/themes/afoideli/views/frame-header.php": "db6234965b2fa947f71b8a5f809ae0d0e0b8d5fbabd40ba7d883be1e72a8f736",
     "web/wp-content/themes/afoideli/views/frame-footer.php": "34c5dd34d31b73102d4370750882f768704184f2695fddaa0fa485a1400c6889",
-    "web/wp-content/themes/afoideli/inc/frame.php": "64120e4bb9b19e4c5393a3ccb0d280af38bff82251278ea7c708d2b1661c92bc",
-    "web/wp-content/themes/afoideli/assets/css/menu.css": "3b7581420dad02d2d99b559fd40c5f2cec092250f9bb64f3113fbc29d5ddadc5",
+    "web/wp-content/themes/afoideli/inc/frame.php": "c5fdeae38f6f1a9e5fcdc152a3f5f5603022a44be87abc190667c15ef90d2492",
+    "web/wp-content/themes/afoideli/assets/css/menu.css": "66e2bf34334e3682c7af38082051e8e9c89d75dbfc746d6600fa87c214f669de",
     "web/wp-content/themes/afoideli/assets/js/core.js": "c8d4c5ecb301200aec20025f4f7b509b9c558a81634552e9a3f7c7ade5a39ce0",
     "web/wp-content/plugins/afoideli-core/inc/frame.php": "1627d386ae3ea396ee3cb59e7bb6e2a536fbd03ef10c94a62310db93eb653984",
-    "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "e4376b7cf35a4d47c9a73437d040f1760b200c49be5ba0b4628c8884a3f6d38f",
+    "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "154d5dba49fb26cf7c942a608ff6060eefb3900290b64e2cdf97b0e8da6759cb",
     "web/wp-content/themes/afoideli/views/home.php": "73c7865bae01ab5d4ca88c320d15e4090147f2388813ed0a34c49e3411c82c85",
     "web/wp-content/themes/afoideli/inc/home.php": "93c331be8966c61cbf53c8e134685efdbd94a94375045ddf29ac9a0245c338c9",
     "web/wp-content/themes/afoideli/assets/css/home.css": "dc545d4efd45de88d5c22565310187bce2d62ae3a67567bdf5658e5d4ed0dc3f",
@@ -100,16 +100,16 @@
     "web/wp-content/themes/afoideli/assets/js/finish.js": "640228d489f2f80f78bf6731222db24b6541e3c3d3013c0d7cf4e64d3eeb788c",
     "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js": "e5dc77d0b79e519f688340d6d3db28dcd0e98267c7a63353a13c9bae4ee0207b",
     "web/wp-content/plugins/afoideli-core/inc/listing/values.php": "93c07daf19d6356b14f10f59f9c7caefecccbefba14df4ab1c3356705e58356c",
-    "web/wp-content/plugins/afoideli-core/inc/listing/groups.php": "1ad149e90094a618746909cb4a30c5dab670bfde51f61ee102be0d39a6ccfb58",
-    "web/wp-content/plugins/afoideli-core/inc/listing-build.php": "79458b6ff117271a44914c2f227ce4c66dc972c51e132dff96ee6bafeff699d2",
-    "web/wp-content/plugins/afoideli-core/inc/listing.php": "863bd3d96540fba3a6c6df0509ac55af86788bdaa15a3dd813048826ebea78b3",
+    "web/wp-content/plugins/afoideli-core/inc/listing/groups.php": "d7106dfeddc677d4a1d49fe4ff949d9e99fc115651ed486f92aad62dde8d1fe0",
+    "web/wp-content/plugins/afoideli-core/inc/listing-build.php": "c2049f4615a444d24cde427c579aedff94839be4af07efe53086471f80b334a5",
+    "web/wp-content/plugins/afoideli-core/inc/listing.php": "af9682c6cb9a97bc4e883648dfec7b780aec158880dcc9c834a7688800097f53",
     "web/wp-content/themes/afoideli/assets/css/enquiries.css": "819c03d2e06e75bef03b49ef38713faad4a1a996e152ad85bb2372ece249aeb3",
     "web/wp-content/themes/afoideli/assets/css/legacy-catalogue.css": "8e08fd3975e167bd744004f42c8dca289634b6294d4edcf53f1b10666fe71727",
     "web/wp-content/themes/afoideli/assets/js/enquiry-form.js": "9c6bfb7a48ff862b9429b0f89698124d6457c79a18fb0531a49056bdc1c75563",
     "web/wp-content/themes/afoideli/assets/js/listing.js": "de74f8620e632ed2ac63db09cd96adb1af09ce315b3c8ab058747d7eeb167dac",
     "web/wp-content/themes/afoideli/inc/enquiry/mail.php": "d12adadba63213effb80f8a5920bc5ab59af9ab3a3b7f891defe1fc08fb3e7bf",
     "web/wp-content/themes/afoideli/inc/enquiry/rules.php": "3b65bb04eea66695fc47c6566e92911a42e1ed5b3f9e60ed929369ccff5ee33e",
-    "web/wp-content/themes/afoideli/inc/enquiry/site.php": "ce81af4bed0cde7322f5c61b4e7550530fd5f750777f8322443935cbab6daa5f",
+    "web/wp-content/themes/afoideli/inc/enquiry/site.php": "844c9fa5dbb381cba4c49b0572e115bddc48c38e0171247888bb9a89a0a2b2e4",
     "web/wp-content/themes/afoideli/views/enquiry-band.php": "87ee62b62fe4405afd52ee1f779a10fc5a82590645f6d194467b87d1ae405cc6",
     "web/wp-content/themes/afoideli/assets/css/contact.css": "324c6adb9ea5138177f01c15712aaa814963aa2db1cc466e3fa3a62300cd9096",
     "web/wp-content/themes/afoideli/inc/router.php": "bd360df390d7ba6f22d4b786f19c10b7deb42c8ed06222d973e0b3645704b394"
@@ -316,7 +316,13 @@
     {
       "version": 34,
       "date": "2026-12-26",
-      "decision": "D-230",
+      "decision": "D-229",
+      "note": "The menu's fold of accessories, from the listing mapping; the import names a type no group knows (D-229)"
+    },
+    {
+      "version": 35,
+      "date": "2026-12-26",
+      "decision": "D-233",
       "note": "The mirrors' kinds in the menu; the shared vocabulary of the mirrors"
     }
   ]

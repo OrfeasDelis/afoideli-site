@@ -1,6 +1,6 @@
 <?php
 /**
- * The main element of the mirrors (docs/design/pages/CATALOGUE_CATEGORY.md, D-230), printed from afoideli_mirrors_model()
+ * The main element of the mirrors (docs/design/pages/CATALOGUE_CATEGORY.md, D-233), printed from afoideli_mirrors_model()
  * (inc/catalogue-mirrors.php) on the tiles category's markup, which its sheet and its script work on: the opener, the line
  * of kinds with the filters and the two views, the filters when asked, the cards, the makers and the band. Each part is
  * printed only where it offers something. Without script the page is complete: links and a GET form the server answers.
@@ -29,7 +29,7 @@ $mi_room  = static function ( $scene ) {
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- the closures above escape what they print; the icons are fixed markup.
 ?><main id="main" class="site-main td tl mi" data-afd="EnquirySiteProvider" data-afd-i="0">
 <?php if ( array() !== $mi_deck ) : ?>
-<section class="tl-opener" aria-label="<?php echo esc_attr( $mi_l['rooms'] ); ?>" data-sizes="<?php echo esc_attr( afoideli_tiles_room_sizes() ); ?>" data-failed="<?php echo esc_attr( $mi_l['room_failed'] ); ?>" data-of="<?php echo esc_attr( $mi_l['of'] ); ?>">
+<section class="tl-opener" data-order aria-label="<?php echo esc_attr( $mi_l['rooms'] ); ?>" data-sizes="<?php echo esc_attr( afoideli_tiles_room_sizes() ); ?>" data-failed="<?php echo esc_attr( $mi_l['room_failed'] ); ?>" data-of="<?php echo esc_attr( $mi_l['of'] ); ?>">
 	<h1 class="tl-title"><?php echo esc_html( $mi['name'] ); ?></h1>
 	<?php if ( 1 === count( $mi_deck ) ) : ?>
 	<?php echo $mi_room( $mi_deck[0] ); ?>
@@ -69,7 +69,7 @@ $mi_room  = static function ( $scene ) {
 		<div class="tl-bar">
 			<div class="tl-line"<?php echo array() === $mi['line'] ? ' hidden' : ''; ?>><nav class="tl-looks" id="looks" aria-label="<?php echo esc_attr( $mi_l['looks'] ); ?>">
 				<?php foreach ( $mi['line'] as $mi_kind ) : ?>
-				<a href="<?php echo $mi_url( $mi_kind['path'] ); ?>" data-look="<?php echo esc_attr( $mi_kind['id'] ); ?>"<?php echo $mi_kind['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $mi_kind['text'] ); ?></a>
+				<a data-swap href="<?php echo $mi_url( $mi_kind['path'] ); ?>" data-look="<?php echo esc_attr( $mi_kind['id'] ); ?>"<?php echo $mi_kind['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $mi_kind['text'] ); ?></a>
 				<?php endforeach; ?>
 			</nav>
 			<button hidden class="tl-expand" type="button" aria-controls="looks" aria-expanded="false" aria-label="<?php echo esc_attr( $mi_l['all_looks'] ); ?>"><?php echo $mi_icon( 'm5 9 7 7 7-7' ); ?></button></div>
@@ -83,7 +83,7 @@ $mi_room  = static function ( $scene ) {
 		<p role="status" class="ad-sr" id="announce"></p>
 		<p class="td-error" role="alert" hidden><?php echo esc_html( $mi_l['failed'] ); ?> <a href="<?php echo $mi_url( $mi['here_now'] . '#browse' ); ?>"><?php echo esc_html( $mi_l['retry'] ); ?></a></p>
 		<div id="filters"><?php if ( $mi_open ) : ?><form class="tl-panel" action="<?php echo $mi_url( $mi['path'] . '#browse' ); ?>" method="get" aria-label="<?php echo esc_attr( $mi_l['filters'] ); ?>">
-			<?php if ( '' !== $mi_s['line'] ) : ?><input name="line" value="<?php echo esc_attr( $mi_s['line'] ); ?>" readonly hidden><?php // Not of type "hidden": the script's «Καθαρισμός» takes those out, and the kind is no filter. ?><?php endif; ?>
+			<?php if ( '' !== $mi_s['line'] ) : ?><input type="hidden" name="line" value="<?php echo esc_attr( $mi_s['line'] ); ?>"><?php endif; ?>
 
 			<input type="hidden" name="view" value="products">
 			<div class="tl-groups"><?php foreach ( array( array( 'shape', 'mount' ), array( 'light', 'frame' ), array( 'width', 'maker' ), array( 'set' ) ) as $mi_column ) : ?><?php if ( array() !== array_intersect( $mi_column, array_keys( $mi['groups'] ) ) ) : ?>
@@ -99,7 +99,7 @@ $mi_room  = static function ( $scene ) {
 		</form><?php endif; ?></div>
 		<?php endif; ?>
 		<div id="results">
-			<div class="tl-applied"<?php echo $mi['filtered'] ? '' : ' hidden'; ?>><span id="totals"><?php echo esc_html( $mi['status'] ); ?></span><?php foreach ( $mi['applied'] as $mi_a ) : ?><a data-swap data-chip href="<?php echo $mi_url( $mi_a['path'] ); ?>" aria-label="<?php echo esc_attr( $mi_l['remove'] . ' · ' . $mi_a['text'] ); ?>"><?php echo esc_html( $mi_a['text'] ); ?> <?php echo $mi_icon( 'm5 5 14 14m0-14L5 19' ); ?></a><?php endforeach; ?><a class="tl-clear"<?php echo '' === $mi_s['line'] ? ' data-swap' : ''; // Another kind is another page: its line is drawn again. ?> href="<?php echo $mi_url( $mi['clean'] ); ?>"><?php echo esc_html( $mi_l['clear'] ); ?></a></div>
+			<div class="tl-applied"<?php echo $mi['filtered'] ? '' : ' hidden'; ?>><span id="totals"><?php echo esc_html( $mi['status'] ); ?></span><?php foreach ( $mi['applied'] as $mi_a ) : ?><a data-swap data-chip href="<?php echo $mi_url( $mi_a['path'] ); ?>" aria-label="<?php echo esc_attr( $mi_l['remove'] . ' · ' . $mi_a['text'] ); ?>"><?php echo esc_html( $mi_a['text'] ); ?> <?php echo $mi_icon( 'm5 5 14 14m0-14L5 19' ); ?></a><?php endforeach; ?><a class="tl-clear" data-swap href="<?php echo $mi_url( $mi['clean'] ); ?>"><?php echo esc_html( $mi_l['clear'] ); ?></a></div>
 			<?php if ( $mi['models'] ) : ?><h2 id="models-title" class="ad-sr"><?php echo esc_html( $mi_l['models'] ); ?></h2><?php endif; ?>
 
 			<section id="collections" class="td-set<?php echo $mi['models'] ? ' mi-models' : ''; ?>" aria-labelledby="<?php echo $mi['models'] ? 'models-title' : 'collections-title'; ?>">
@@ -115,7 +115,7 @@ $mi_room  = static function ( $scene ) {
 				?>
 				</div>
 				<?php else : ?>
-				<p class="td-empty"><?php echo esc_html( $mi_l['empty'] ); ?> <a href="<?php echo $mi_url( $mi['clean'] ); ?>"><?php echo esc_html( $mi_l['clear'] ); ?></a></p>
+				<p class="td-empty"><?php echo esc_html( $mi_l['empty'] ); ?> <a data-swap href="<?php echo $mi_url( $mi['clean'] ); ?>"><?php echo esc_html( $mi_l['clear'] ); ?></a></p>
 				<?php endif; ?>
 				<div class="td-page"><?php if ( '' !== $mi['next'] ) : ?><a href="<?php echo $mi_url( $mi['next'] ); ?>"><?php echo esc_html( $mi_l[ $mi['models'] ? 'more_m' : 'more_c' ] ); ?> <?php echo $mi_icon( 'M12 3v18m-7-7 7 7 7-7' ); ?></a><?php endif; ?><?php if ( $mi_s['total'] > $mi['batch'] ) : ?><span class="type-body-sm"><?php echo esc_html( ( $mi['offset'] + count( $mi['cards'] ) ) . ' ' . $mi_l['of'] . ' ' . $mi_s['total'] ); ?></span><?php endif; ?></div>
 				<?php if ( array() !== $mi['views'] && array() !== $mi['cards'] ) : ?><p class="mi-links mi-across"><a data-swap href="<?php echo $mi_url( $mi['views'][ $mi['models'] ? 'collections' : 'products' ]['path'] ); ?>"><?php echo esc_html( $mi_l[ $mi['models'] ? 'to_sets' : 'to_models' ] ); ?> <?php echo $mi_next; ?></a></p><?php endif; ?>

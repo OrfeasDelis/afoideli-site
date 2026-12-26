@@ -1,6 +1,6 @@
 <?php
 /**
- * The mirrors (docs/design/pages/CATALOGUE_CATEGORY.md, "D-230"): /categories/mirrors/ on the tiles category's opener, line,
+ * The mirrors (docs/design/pages/CATALOGUE_CATEGORY.md, "D-233"): /categories/mirrors/ on the tiles category's opener, line,
  * tools, cards and script. Two views, the collections and the models; a collection with no model of its own stands among
  * the models as a collection. The kinds and the filters are the listing's (inc/listing/groups.php of the plugin), and what
  * the page offers follows what is published: a line of kinds from two, a filter where it narrows, a second view where it
@@ -24,8 +24,8 @@ const AFOIDELI_MIRRORS_FACETS = array( 'shape', 'mount', 'light', 'frame', 'widt
 /** The kinds of card that are a model of the page: a product, or a collection without one. */
 const AFOIDELI_MIRRORS_MODELS = array( 'product', 'reference' );
 
-/** How many photographs of collections the opener draws from. */
-const AFOIDELI_MIRRORS_SCENES = 12;
+/** How many photographs of collections the opener steps through, in the collections' order. */
+const AFOIDELI_MIRRORS_SCENES = 4;
 
 /**
  * The page's words: the tiles category's, and its own.
@@ -518,9 +518,8 @@ function afoideli_mirrors_model( $hit, $lang ) {
 		'script'       => $works ? 'assets/js/tile-category.js' : '',
 		'keep'         => ltrim( afoideli_mirrors_at( '', $state['line'], $state['keys'], $filtered || ( $models && 1 === $number ) ? $state['view'] : '', '' ), '?' ),
 		'hidden'       => $filtered || $state['open'] || ( $models && 1 === $number ),
-		// One photograph is the page's first picture; of several the page's own script draws one.
 		'opener'       => array_map( static fn( $scene ) => array( 'picture' => array( 'url' => $scene['src'] ) + $scene ), $deck ),
-		'opens'        => count( $deck ) < 2,
+		'opens'        => true,
 		'opener_sizes' => array() !== $deck ? afoideli_tiles_room_sizes() : ( $models ? afoideli_mirrors_sizes() : afoideli_tiles_card_sizes() ),
 		'assist'       => afoideli_family_assist( $lang ),
 	);

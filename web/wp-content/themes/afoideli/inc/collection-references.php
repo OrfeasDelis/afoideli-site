@@ -1,6 +1,6 @@
 <?php
 /**
- * The codes a maker prints only as references of a whole collection (D-230): `codes` of a collection's record, today Antonio
+ * The codes a maker prints only as references of a whole collection (D-233): `codes` of a collection's record, today Antonio
  * Lupi's Collage. They are no articles: none has a photograph, a size, a construction or a light of its own on file, so the
  * page lists them as printed, says so once, and keeps the maker's constructions beside them at the level of the collection.
  * `?cod=` marks one, found whole, whatever its capitals: «collage353» is never «COLLAGE353W».

@@ -215,6 +215,7 @@ final class Afoideli_Listing_Builder {
 		$grouped = array();
 		$items   = array();
 		$count   = 0;
+		$review  = array();
 		$flush   = function () use ( &$items, $t, $build, $family ) {
 			$this->write_items( $t, $build, $family, $items );
 			$items = array();
@@ -223,6 +224,10 @@ final class Afoideli_Listing_Builder {
 		foreach ( $definition['kinds'] as $kind => $type ) {
 			foreach ( $this->source->records( $type ) as $uid => $record ) {
 				$translations = array();
+				$note         = isset( $definition['review'] ) ? (string) call_user_func( $definition['review'], $kind, $record, $context ) : '';
+				if ( '' !== $note ) {
+					$review[] = $note;
+				}
 				foreach ( $langs as $lang ) {
 					if ( ! $this->source->published( $type, $uid, $lang ) ) {
 						continue;
@@ -494,6 +499,9 @@ final class Afoideli_Listing_Builder {
 		wp_cache_delete( 'afd_listing_state', 'options' );
 		$this->clear( $family, $build, PHP_INT_MAX, true );
 		$this->published[] = $family;
+		if ( array() !== $review ) {
+			$this->log[] = sprintf( '%s: for editorial review, %d in no group: %s.', $family, count( $review ), implode( ', ', array_slice( $review, 0, 40 ) ) );
+		}
 		$this->log[]       = sprintf( '%s: build %d published, %d cards in %s, in %.1f s.', $family, $build, $count, implode( ' and ', $langs ), microtime( true ) - $started );
 	}
 

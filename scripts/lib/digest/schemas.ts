@@ -404,7 +404,7 @@ const ProductItem = z.strictObject({
       proof: NonEmpty,
     })
     .optional(),
-  /** Mirrors alone (D-230): the evidence for its kind and its filters, as the record keeps it, with its source. */
+  /** Mirrors alone (D-233): the evidence for its kind and its filters, as the record keeps it, with its source. */
   mirror: MirrorFacts.optional(),
   /**
    * Its «Try finishes» preview (D-111): Afoi Deli's tracing of its parts on one front view it shows, named by file, the
@@ -462,7 +462,7 @@ export const SiteSidecarSchema = z.strictObject({
   sub: z.string().nullable().default(null),
   /** The other categories that list it too, by Afoi Deli's decision (D-228): ids of taxonomy/categories.json. */
   alsoIn: z.array(NonEmpty).min(1).optional(),
-  /** Mirrors alone (D-230): what holds of every mirror of the collection, as the record keeps it. */
+  /** Mirrors alone (D-233): what holds of every mirror of the collection, as the record keeps it. */
   mirror: MirrorFacts.optional(),
   /** Its place among the collections of its category and its maker, by Afoi Deli's decision (D-224); left out, its name decides. */
   order: z.number().int().positive().optional(),

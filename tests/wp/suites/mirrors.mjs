@@ -1,4 +1,4 @@
-// The mirrors (D-230) on a real WordPress: the published catalogue, one collection and its printed codes, with nothing to
+// The mirrors (D-233) on a real WordPress: the published catalogue, one collection and its printed codes, with nothing to
 // choose; then the invented mirrors of tests/fixtures/mirrors.mjs, imported, filtered, paged and withdrawn; and nothing of
 // the design's samples anywhere. tests/wp/run.mjs runs it.
 import { spawnSync } from "node:child_process";

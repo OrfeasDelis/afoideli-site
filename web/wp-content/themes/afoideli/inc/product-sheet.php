@@ -74,6 +74,7 @@ function afoideli_ps_labels( $lang ) {
 		'next'        => 'Επόμενο χρώμα',
 		'close'       => 'Κλείσιμο',
 		'pending'     => 'Εικόνα σε αναμονή',
+		'model_photo' => 'Φωτογραφία μοντέλου',
 		'not_found'   => 'Ο κωδικός δεν βρέθηκε. Εμφανίζεται το %s.',
 		'colours'     => 'Χρώματα',
 		'business'    => 'Αφοί Δελή',
@@ -105,6 +106,7 @@ function afoideli_ps_labels( $lang ) {
 		'next'        => 'Next colour',
 		'close'       => 'Close',
 		'pending'     => 'Image pending',
+		'model_photo' => 'Model photo',
 		'not_found'   => 'Code not found. Showing %s.',
 		'colours'     => 'Colours',
 		'business'    => 'Afoi Deli',
@@ -537,6 +539,11 @@ function afoideli_ps_model( $record, $lang, $langs, $asked ) {
 
 	$finishes  = afoideli_ps_finishes( $record, $collection, $lang );
 	$general   = afoideli_ps_general_picture( $record, $finishes, $lang );
+	// A piece browsed by use shows its model where the finish has no photograph, and says so (D-229); where every photograph
+	// is some finish's own, the model's is the one of its card.
+	$modelled = afoideli_catlines_is( afoideli_family_product_category( $record ) );
+	$borrowed = $modelled && null === $general && is_array( $record['media']['card'] ?? null ) && is_string( $record['media']['card']['src'] ?? null ) && '' !== $record['media']['card']['src'];
+	$general  = $borrowed ? afoideli_ps_picture( $record['media']['card'], $lang ) : $general;
 	$lead      = null !== $coll && array() !== $coll['gallery'] ? $coll['gallery'][0]['shown'] : array();
 	$selection = afoideli_ps_selection( $finishes, $lead, $id, $asked );
 	$chosen    = null !== $selection ? $finishes[ $selection['index'] ] : null;
@@ -561,6 +568,8 @@ function afoideli_ps_model( $record, $lang, $langs, $asked ) {
 		'selection' => $selection,
 		'chosen'    => $chosen,
 		'picture'   => null !== $chosen && null !== $chosen['photo'] ? $chosen['photo'] : $general,
+		'modelled'  => $modelled && null !== $general && array() !== $finishes,
+		'borrowed'  => $borrowed,
 		'facts'     => afoideli_ps_facts( $record, $finishes, $lang ),
 		'request'   => in_array( 'samples', (array) ( $record['enquiry']['types'] ?? array() ), true ) ? 'samples' : 'info',
 		'code_of'   => sprintf( $labels['code_of'], $brand['name'] ),

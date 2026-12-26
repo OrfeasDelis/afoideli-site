@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-26, afternoon Athens time, on the branch `mirrors-v2-build`: **mirrors are on the tiles' page, by kind and by what the maker documents (D-230)**, the design of #158, from the owner's brief. With Collage alone the page is one photograph with its links; its 21 codes are listed on its own page and found by the search. The line, the menu's kinds, the seven filters and the two views appear by themselves as records with `mirror` arrive (`docs/design/collect/mirrors.md`), and are tested on invented records only. **Waiting on the owner:** the merge; deploying is his. **Next for mirrors:** the code photographs of Collage from Antonio Lupi, which build each code has, and records of mirrors sold on their own. Still open from before: for sunbreaks, the rooms of Emisferi in Light Blue (`ambient-04`) and Brown (`ambient-03`), and of Icon and Reef in Sand and Narrow; records, product identities and pictures for Medes, Bloc and Volta, and Ferrés's brand record; the eight other rooms of Impregnati (the maker's originals, `roomPhoto` in `collected.json`, their widths, his upload, then the sidecar's `settings[]`); his reading of the 42 drafted colour descriptions and of Matheria's nine; photographs and records for outdoor spa and hydromassage bathtubs; Octo X of #143, designed and not built; Itaca's wall-hung WC tracing; the originals of 15 rooms; better pictures of 781821 and 787178; clearance of the two SensiTerre PDFs.
+Updated 2026-12-26, night Athens time, on the branch `mirrors-v2-build`: **mirrors are on the tiles' page, by kind and by what the maker documents (D-233)**, the design of #158, from the owner's brief. With Collage alone the page is one photograph with its links; its 21 codes are listed on its own page and found by the search. The line, the menu's kinds, the seven filters and the two views appear by themselves as records with `mirror` arrive (`docs/design/collect/mirrors.md`), and are tested on invented records only. Built on the accessories' page of #160 and sharing its script. Tested on SQLite and MariaDB sites and in Chromium at 320 to 1440 px; not on a real phone, Safari, Firefox, with a screen reader, nor with Polylang Pro. **Waiting on the owner:** the merge; deploying is his, and the server needs one `wp afd import`. **Next for mirrors:** the code photographs of Collage from Antonio Lupi, which build each code has, and records of mirrors sold on their own. Still open from before: photographs of the 96 accessory finishes that have none; for sunbreaks, the rooms of Emisferi in Light Blue (`ambient-04`) and Brown (`ambient-03`), and of Icon and Reef in Sand and Narrow; records, product identities and pictures for Medes, Bloc and Volta, and Ferrés's brand record; the eight other rooms of Impregnati (the maker's originals, `roomPhoto` in `collected.json`, their widths, his upload, then the sidecar's `settings[]`); his reading of the 42 drafted colour descriptions and of Matheria's nine; photographs and records for outdoor spa and hydromassage bathtubs; Octo X of #143, designed and not built; Itaca's wall-hung WC tracing; the originals of 15 rooms; better pictures of 781821 and 787178; clearance of the two SensiTerre PDFs.
 
 ## Phase
 
@@ -39,12 +39,12 @@ No lock is a draft. What is being built is in the open pull requests on GitHub, 
 
 - **v2 is on `main`** (#97). Work starts from `main`; `release/v2` is finished. Its rollback is in `docs/v1-archive.md`.
 - **Redesigned in v2 and locked:** the frame, home, brand pages, Moodboards, tap collection (D-184), tiles category (D-186),
-  kitchen collection (D-205), and the collection page (D-181), which draws every other category's collections since D-216; natural materials (D-226), parquet (D-227) and sunbreaks (D-228) are on the tiles' picker; the mirrors' category (D-230) is on the tiles category's page.
+  kitchen collection (D-205), and the collection page (D-181), which draws every other category's collections since D-216; natural materials (D-226), parquet (D-227) and sunbreaks (D-228) are on the tiles' picker; the categories of accessories (D-229) and mirrors (D-233) are on the tiles' page.
 - **Locked, still with a v1 body in the v2 frame:** the tile product sheet, the tap product and category, and the
   sanitary pages until #141 is merged.
 - **Built from the records and locked:** the bathroom furniture category (D-211, D-213), in its own files since D-222.
 - **Not built:** a product page of their own for furniture, wall panels, accessories, radiators, wellness and shading: they are
-  on the tile product's sheet (D-215). A mirror would open on that sheet too (D-230). Mirrors, parquet and natural materials have no product; shower enclosures have no record.
+  on the tile product's sheet (D-215). A mirror would open there too (D-233). Mirrors, parquet and natural materials have no product; shower enclosures have no record.
 
 ### What the next session needs to know
 
@@ -70,6 +70,10 @@ No lock is a draft. What is being built is in the open pull requests on GitHub, 
 - **The finish layer is over every page** (D-214): a family built or redesigned later adds its opener to the list in `finish.css` (`afd-photo`,
   once on a page) and its picture frames to `FRAMES`, `SLIDES` or `PHOTOS` in `finish.js`. To see a page without the
   layer, empty `AFOIDELI_FINISH`. `tests/browser/finish.mjs` holds it.
+- **The mirrors' kinds and filters are one list too** (D-233): `AFOIDELI_LISTING_PIECES['mirrors']` and `AFOIDELI_LISTING_MIRRORS` in the plugin's `listing/groups.php`; what a mirror is comes from its
+  record's `mirror`, never from its type line. `tests/fixtures/mirrors.mjs` fills a test site; retire them after.
+- **Accessories' groups, types and finishes are one list** (D-229): `AFOIDELI_LCAT_LINES` and `AFOIDELI_LCAT_FINISHES` in the plugin's `families/catalogue-category.php`.
+  Change it, raise the mapping's `version`, import: the menu, the line and the filters follow. The page runs `tile-category.js`: a change there is accessories' too.
 - **A family is written on the base** (D-115): `docs/architecture.md`, "How a family is built". The base is pinned by
   the tile collection's lock, so a change to `inc/family.php` needs that lock pinned again. Ten one-line aliases of
   earlier names (`afoideli_tc_*`) at its end are called by nothing and can go with the next change to the base.
@@ -213,7 +217,7 @@ One line each. The full text is in [`docs/state/open-questions.md`](state/open-q
 | 38 | The tap product's build | Built, his to change |
 | 39 | Aurelia's English names, Fima's capitals | **Open** |
 | 40 | The coverage report's choices | Built, his to change |
-| 41 | Order of accessories, radiators and mirrors | **Open** for accessories and radiators; mirrors are built (D-230), the radiator collection too |
+| 41 | Order of accessories, radiators and mirrors | Accessories (D-229), mirrors (D-233) and the radiator collection are built; the rest **open** |
 | 42 | Pages that are not categories | Home, brands and search are locked; showrooms, the collections index and the spaces are **open** |
 | 43, 44 | Where "what to collect" waits; its proposals | **Open**, decided with each family |
 | 45 | Data questions of the survey | **Open** |

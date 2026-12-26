@@ -66,7 +66,7 @@ export const ProductPreview = z.strictObject({
     .refine((parts) => new Set(parts.map((entry) => entry.part)).size === parts.length, { error: "outlines each part once" }),
 });
 
-/** What is true of a mirror in every version, or of one documented version (D-230). A trait no source states is left out. */
+/** What is true of a mirror in every version, or of one documented version (D-233). A trait no source states is left out. */
 const mirrorTraits = {
   shape: z.enum(MIRROR_SHAPES).optional(),
   mounting: z.enum(MIRROR_MOUNTINGS).optional(),
@@ -83,7 +83,7 @@ const mirrorTraits = {
 };
 
 /**
- * What a mirror's maker documents of it (D-230): the evidence its kind and its filters are derived from at import, never
+ * What a mirror's maker documents of it (D-233): the evidence its kind and its filters are derived from at import, never
  * read off a code, a photograph or another piece. `versions` are the articles as the maker offers them, one entry for each
  * documented combination; what an entry says holds over the traits above it. `source` is the document that says it all.
  */
@@ -296,7 +296,7 @@ export const CollectionSchema = z.strictObject({
   technical: TechTable.optional(),
   configurations: ConfigurationTable.optional(),
   codes: CodeList.optional(),
-  /** Mirrors alone (D-230): what holds of every mirror of the collection. Integrity rule 2. */
+  /** Mirrors alone (D-233): what holds of every mirror of the collection. Integrity rule 2. */
   mirror: MirrorFacts.optional(),
   charts: z.array(ColourChart).min(1, { error: "holds at least one chart, or is left out" }).optional(),
   /** A kitchen collection's doors shown close up (D-197); left out where the maker singles out none. */
@@ -352,7 +352,7 @@ export const ProductSchema = z.strictObject({
     .min(1, { error: "lists at least one sub-category, or is left out" })
     .refine((list) => new Set(list).size === list.length, { error: "lists each sub-category once" })
     .optional(),
-  /** Mirrors alone (D-230): the evidence for its kind and its filters. Integrity rule 2. */
+  /** Mirrors alone (D-233): the evidence for its kind and its filters. Integrity rule 2. */
   mirror: MirrorFacts.optional(),
   features: z.array(Localized).optional(),
   /**

@@ -23,6 +23,12 @@ $alone   = array( 'id' => 'fx-5', 'slug' => 'fx-5', 'name' => 'Alone', 'brand' =
 $definition = afoideli_listing_family( 'catalogue-category' );
 $context    = call_user_func( $definition['prepare'], new Afd_Test_Source( array( 'brand' => array( array( 'id' => 'fx', 'name' => 'Fx' ) ), 'collection' => array( $wood, $bath, $stone, $tile ), 'product' => array( $trap, $rail, $plain, $decor, $alone ) ) ), 'catalogue-category' );
 $project    = static fn( string $kind, array $record, string $lang = 'el' ) => call_user_func( $definition['project'], $kind, $record, $lang, $context );
+/** The real accessories by id, and the context of the real makers and collections. */
+$accessories = static function () use ( $definition ): array {
+	$read = static fn( string $folder ) => array_map( static fn( $file ) => json_decode( file_get_contents( $file ), true ), glob( dirname( __DIR__, 2 ) . '/content/' . $folder . '/*.json' ) );
+	$own  = array_filter( $read( 'products' ), static fn( $record ) => 'accessories' === ( $record['category'] ?? '' ) );
+	return array( array_column( $own, null, 'id' ), call_user_func( $definition['prepare'], new Afd_Test_Source( array( 'brand' => $read( 'brands' ), 'collection' => $read( 'collections' ), 'product' => $own ) ), 'catalogue-category' ) );
+};
 
 return array(
 	'the mapping is valid' => static function () use ( $definition ) {
@@ -218,7 +224,84 @@ return array(
 		afd_same( array( 'wellness', 'wellness-hammams', 'wellness-saunas' ), call_user_func( $definition['project'], 'collection', $set, 'el', $context )['subs'] );
 	},
 	'its type is filtered by a general kind' => static function () use ( $project, $rail ) {
-		afd_same( array( array( 'towels', 'Πετσέτες' ) ), $project( 'product', $rail )['rows'][0]['line'] );
+		afd_same( array( array( 'towels', 'Πετσετοθήκες', 'towels' ) ), $project( 'product', $rail )['rows'][0]['line'] );
+		afd_same( array( array( 'rails', 'Towel holders', 'rails' ) ), $project( 'product', $rail, 'en' )['rows'][0]['kind'] );
+	},
+	'the real accessories: 29 products in seven groups and fourteen types, each once, with a collection or without (D-229)' => static function () use ( $definition, $accessories ) {
+		list( $records, $context ) = $accessories();
+		$counts = array( 'line' => array(), 'kind' => array(), 'set' => array(), 'maker' => array() );
+		foreach ( $records as $record ) {
+			$found = call_user_func( $definition['project'], 'product', $record, 'en', $context );
+			afd_same( 1, count( $found['rows'] ), $record['id'] );
+			afd_same( '', afoideli_lcat_review( 'product', $record, $context ) );
+			foreach ( $counts as $facet => $held ) {
+				$key                      = $found['rows'][0][ $facet ][0][0] ?? 'none';
+				$counts[ $facet ][ $key ] = ( $held[ $key ] ?? 0 ) + 1;
+			}
+		}
+		array_walk( $counts, static function ( &$held ) { ksort( $held ); } );
+		afd_same( 29, count( $records ) );
+		afd_same( array( 'basin' => 5, 'handles' => 2, 'hooks' => 2, 'storage' => 4, 'towels' => 5, 'wastes' => 2, 'wc' => 9 ), $counts['line'] );
+		afd_same( array( 'bins' => 1, 'brushes' => 3, 'containers' => 2, 'cups' => 2, 'dishes' => 1, 'dispensers' => 2, 'handles' => 2, 'hooks' => 2, 'paper' => 4, 'plates' => 2, 'rails' => 5, 'traps' => 1, 'trays' => 1, 'wastes' => 1 ), $counts['kind'] );
+		afd_same( array( 'decor-walther-brownie' => 4, 'decor-walther-crystal' => 3, 'decor-walther-stone' => 3, 'none' => 19 ), $counts['set'] );
+		afd_same( array( 'decor-walther' => 10, 'zucchetti' => 19 ), $counts['maker'] );
+	},
+	'a type is known by its words: a toothbrush cup is no brush, a handle for a shower box no box; one that none knows is named for review' => static function () use ( $text, $context, $project ) {
+		$at = static fn( string $type ) => afoideli_lcat_piece( array( 'type' => array( 'el' => 'α', 'en' => $type ) ), 'accessories' )['kind'] ?? null;
+		foreach ( array( 'Toothbrush cup' => 'cups', 'Tooth brush holder' => 'cups', 'Toilet Brush Set' => 'brushes', 'WC brush set, wall mounted' => 'brushes', 'Double toilet-paper holder' => 'paper', 'Toilet paper holder' => 'paper', 'Toilet roll holder' => 'paper', 'Handle for shower box with internal knob' => 'handles', 'Kleenex box' => 'containers', 'Trash can' => 'bins', 'Waste bin' => 'bins', 'Pop-up waste' => 'wastes', 'Towel hook' => 'hooks', 'Magnifying mirror' => null, '' => null ) as $type => $kind ) {
+			afd_same( $kind, $at( $type ), $type );
+		}
+		$odd   = array( 'id' => 'fx-9', 'slug' => 'fx-9', 'name' => 'ZX900', 'brand' => 'fx', 'category' => 'accessories', 'type' => $text( 'Καθρέπτης', 'Magnifying mirror' ) );
+		$found = $project( 'product', $odd );
+		afd_same( array( array( 'accessories' ), false, false ), array( $found['subs'], isset( $found['rows'][0]['line'] ), isset( $found['rows'][0]['kind'] ) ) );
+		afd_same( 'fx-9 (Magnifying mirror)', afoideli_lcat_review( 'product', $odd, $context ) );
+	},
+	'every real finish has the families the approved design gave it, and the four it left without one have none' => static function () use ( $accessories ) {
+		$html = file_get_contents( dirname( __DIR__, 2 ) . '/docs/design/proposals/catalogue-category/accessories/en.html' );
+		preg_match_all( '/<option\b([^>]*)>([^<]*)</', $html, $options, PREG_SET_ORDER );
+		$told = array();
+		foreach ( $options as $option ) {
+			preg_match( '/data-finishes="([^"]*)"/', $option[1], $keys );
+			$told[ html_entity_decode( trim( $option[2] ) ) ] = array_values( array_filter( explode( ' ', $keys[1] ) ) );
+		}
+		$rows  = 0;
+		$bare  = array();
+		$linked = 0;
+		foreach ( $accessories()[0] as $record ) {
+			foreach ( $record['finishes'] as $finish ) {
+				++$rows;
+				$linked += is_int( $finish['image'] ?? null ) ? 1 : 0;
+				$name    = afoideli_listing_text( $finish['name'], 'en' );
+				$found   = afoideli_lcat_finish_families( $name );
+				$expect  = $told[ $name ];
+				sort( $found );
+				sort( $expect );
+				afd_same( $expect, $found, $name );
+				if ( array() === $found ) {
+					$bare[ $name ] = true;
+				}
+			}
+		}
+		afd_same( array( 317, 221, 101 ), array( $rows, $linked, count( $told ) ) );
+		afd_same( array( 'Glossy Gesso', 'Pearl Cipria', 'Pearl Chili', 'Matt Mirto' ), array_keys( $bare ) );
+	},
+	'a card opens on the first finish of a family, with its own code and photograph; without a photograph it has none' => static function () use ( $definition, $accessories ) {
+		list( $records, $context ) = $accessories();
+		$card = static fn( string $id ) => call_user_func( $definition['project'], 'product', $records[ $id ], 'en', $context )['card'];
+		$hook = $card( 'zucchetti-zaf150' )['finishes'];
+		afd_same( array( 'PVD Brushed British Gold', 'ZAF150.XP31', 'cod=ZAF150.XP31', '/media/zucchetti/zucchetti-zaf150/zaf150-xp31.webp' ), array( $hook['gold']['name'], $hook['gold']['code'], $hook['gold']['query'], $hook['gold']['picture']['src'] ) );
+		// The first picture of a gallery is a picture too.
+		afd_same( array( 'ZAF150.X', '/media/zucchetti/zucchetti-zaf150/zaf150-x.webp' ), array( $hook['steel']['code'], $hook['steel']['picture']['src'] ) );
+		$bare = $records['zucchetti-zaf126'];
+		$bare['finishes'] = array_values( array_filter( $bare['finishes'], static fn( $finish ) => 'xsp21' !== $finish['id'] ) );
+		$bare = afoideli_lcat_finishes( $bare, 'en' )['finishes']['brown'];
+		afd_same( array( 'PVD Brushed Chocolate', 'ZAF126.XP21', null ), array( $bare['name'], $bare['code'], $bare['picture'] ) );
+		// A leading zero stays; a width is no finish; many combinations are one model.
+		afd_same( array( '0975054', array( 'chrome', 'white', 'steel', 'black' ) ), array( $card( 'decor-walther-accessories-stone-hte' )['finishes']['chrome']['code'], array_keys( $card( 'decor-walther-accessories-stone-hte' )['finishes'] ) ) );
+		afd_same( array( 36, 1 ), array( count( $records['decor-walther-accessories-kr-tab']['finishes'] ), count( call_user_func( $definition['project'], 'product', $records['decor-walther-accessories-kr-tab'], 'el', $context )['rows'] ) ) );
+		$gone = $records['zucchetti-zaf150'];
+		$gone['finishes'][2]['status'] = 'unavailable';
+		afd_same( 'ZAF150.XP41', afoideli_lcat_finishes( $gone, 'en' )['finishes']['gold']['code'] );
 	},
 	'the order: the kinds in turn, and a product without a photograph last' => static function () use ( $definition, $project, $trap, $rail, $plain ) {
 		$sorts = array();
@@ -249,7 +332,7 @@ return array(
 		afd_same( '11.2x11.2x4.5', afoideli_listing_module( '11,2x11,2x4,5 cm / 4.3”x4.3”x1.8”', 'en' )[0] );
 		afd_same( null, afoideli_listing_module( '60x120 cm', 'el' ) );
 	},
-	'a mirror has one kind, by its evidence: a cabinet, a shelf, a decorative piece, else its one way of mounting (D-230)' => static function () {
+	'a mirror has one kind, by its evidence: a cabinet, a shelf, a decorative piece, else its one way of mounting (D-233)' => static function () {
 		$kind = static fn( ?array $mirror ) => afoideli_listing_mirror_kind( null === $mirror ? array() : array( 'mirror' => $mirror ) );
 		afd_same( 'cabinet', $kind( array( 'storage' => 'cabinet', 'decorative' => true, 'mounting' => 'wall' ) ) );
 		afd_same( 'shelf', $kind( array( 'storage' => 'shelf', 'decorative' => true, 'mounting' => 'ceiling' ) ) );
@@ -261,7 +344,7 @@ return array(
 		afd_same( array( 'Τοίχου', 'Οροφής', 'Με ερμάριο', 'Με ράφι', 'Διακοσμητικοί' ), array_column( array_values( AFOIDELI_LISTING_PIECES['mirrors'] ), 'el' ) );
 		afd_same( array( 'Wall mirrors', 'Ceiling mirrors', 'Mirror cabinets', 'With shelf', 'Decorative' ), array_column( array_values( AFOIDELI_LISTING_PIECES['mirrors'] ), 'en' ) );
 	},
-	'a mirror\'s width is compared in millimetres, each bound its own group\'s, and printed as documented (D-230)' => static function () {
+	'a mirror\'s width is compared in millimetres, each bound its own group\'s, and printed as documented (D-233)' => static function () {
 		$band = static fn( $value, string $unit ) => afoideli_listing_mirror_band( afoideli_listing_mirror_mm( array( 'value' => $value, 'unit' => $unit ) ) );
 		afd_same( array( 'small', 'medium', 'medium', 'large', 'large', 'wide' ), array( $band( 50, 'cm' ), $band( 500.5, 'mm' ), $band( 700, 'mm' ), $band( 70.1, 'cm' ), $band( 90, 'cm' ), $band( 901, 'mm' ) ) );
 		afd_same( null, afoideli_listing_mirror_mm( null ) );
@@ -272,7 +355,7 @@ return array(
 		afd_same( '40, 60, 80 cm', $of( array( $cm( 80 ), $cm( 40 ), $cm( 60 ) ), 'en' ) );
 		afd_same( '40–100 cm', $of( array( $cm( 80 ), $cm( 40 ), $cm( 60 ), $cm( 100 ) ), 'en' ) );
 	},
-	'a mirror has a row for each documented version; what its maker leaves out is in none; a collection without a model is one of the models (D-230)' => static function () use ( $picture, $definition, $text ) {
+	'a mirror has a row for each documented version; what its maker leaves out is in none; a collection without a model is one of the models (D-233)' => static function () use ( $picture, $definition, $text ) {
 		$cleared = $picture( '/m/mirror.webp' );
 		$cleared['card']['rights'] = 'cleared';
 		$range   = array( 'id' => 'fx-lit', 'slug' => 'fx-lit', 'name' => 'Lit', 'brand' => 'fx', 'category' => 'mirrors', 'media' => $picture( '/m/uncleared.webp' ) );

@@ -88,7 +88,7 @@ function checkAlsoIn(content: ContentSet, categories: Categories | null): Proble
   );
 }
 
-/** What a mirror's maker documents (D-230) is stated of mirrors alone: a vanity that includes one is not a mirror. */
+/** What a mirror's maker documents (D-233) is stated of mirrors alone: a vanity that includes one is not a mirror. */
 function checkMirrors(content: ContentSet, index: ContentIndex): Problem[] {
   const wrong = (file: string) => problem(file, ["mirror"], "rule-2", 'only a record of the category "mirrors" states a mirror\'s facts');
   return [

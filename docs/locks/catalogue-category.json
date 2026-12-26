@@ -2,9 +2,9 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 12,
+  "version": 14,
   "lockedOn": "2026-12-22",
-  "decision": "D-230",
+  "decision": "D-233",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -13,6 +13,7 @@
       "web/wp-content/themes/afoideli/inc/catalogue-category.php",
       "web/wp-content/themes/afoideli/inc/catalogue-models.php",
       "web/wp-content/themes/afoideli/inc/catalogue-mirrors.php",
+      "web/wp-content/themes/afoideli/inc/catalogue-lines.php",
       "web/wp-content/themes/afoideli/inc/catalogue-views.php",
       "web/wp-content/themes/afoideli/inc/catalogue-mixes.php",
       "web/wp-content/themes/afoideli/inc/browse.php",
@@ -22,6 +23,7 @@
       "web/wp-content/themes/afoideli/views/catalogue-models.php",
       "web/wp-content/themes/afoideli/views/catalogue-mirrors.php",
       "web/wp-content/themes/afoideli/views/catalogue-mirror-card.php",
+      "web/wp-content/themes/afoideli/views/catalogue-lines.php",
       "web/wp-content/themes/afoideli/views/catalogue-uses.php",
       "web/wp-content/themes/afoideli/views/use-cards.php",
       "web/wp-content/themes/afoideli/views/category-enquiry.php",
@@ -29,7 +31,11 @@
       "web/wp-content/themes/afoideli/assets/css/catalogue-category.css",
       "web/wp-content/themes/afoideli/assets/js/catalogue-category.js"
     ],
-    "slots": []
+    "slots": [
+      "decor-walther-crystal",
+      "decor-walther-stone",
+      "decor-walther-brownie"
+    ]
   },
   "fields": [],
   "collect": [],
@@ -51,7 +57,8 @@
       "on parquet (D-227): the opening photograph and a card for each maker; on a maker every collection, or every colour up to 96 in all",
       "on wellness: its four uses, then its models; on a use: its collections, then its models",
       "on sunbreaks (D-228): the tools and the first 24 collections, each with its photograph or a module, and a plain link to the next; no choice of a filter",
-      "on mirrors (D-230): the opening photograph, then the one collection alone; or the line, the tools and the first 24 collections or models, and a plain link to the next; no choice of a filter"
+      "on accessories (D-229): the opening photograph and the addresses of the others, the groups, the view shown, collections or the first 24 products, with a plain link to the other and to the next; no choice of a filter",
+      "on mirrors (D-233): the opening photograph, then the one collection alone; or the line, the tools and the first 24 collections or models, and a plain link to the next; no choice of a filter"
     ],
     "onDemand": [
       "the products of a filter",
@@ -59,6 +66,7 @@
       "another view, choice or search of a material",
       "the opener's other photographs",
       "on sunbreaks: the filters' choices, a selection, the other view, the next 24 collections",
+      "on accessories: the filters' choices with their counts, a group or a selection, the other view, the next 24",
       "on mirrors: the opener's other photographs, the filters' choices, a selection, the other view, the next 24"
     ],
     "tests": [
@@ -68,6 +76,8 @@
       "tests/browser/catalogue-category.mjs",
       "tests/wp/suites/sunbreaks.mjs",
       "tests/browser/sunbreaks.mjs",
+      "tests/wp/suites/accessories.mjs",
+      "tests/browser/accessories.mjs",
       "tests/wp/suites/mirrors.mjs",
       "tests/browser/mirrors.mjs"
     ]
@@ -125,6 +135,7 @@
         "finishes[].status",
         "finishes[].separate",
         "finishes[].image",
+        "finishes[].note",
         "formats[].format",
         "formats[].codes",
         "keyFacts[].label",
@@ -134,12 +145,13 @@
     }
   },
   "pins": {
-    "docs/locks/catalogue-category.md": "caa11e4ec7bea5b2ee65204c98e00524c6a001aa743117ccc723812bb1b3346b",
-    "docs/design/pages/CATALOGUE_CATEGORY.md": "f5b197b6c9c07e17d91690d86d00076dc4b3a8c3d84b17c4a6ad03d349d3efbe",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "77536b54ea107f8b29a60a49ec582afc3d2e50e4d2c3b2a498d140fe6a95a67b",
-    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "4337cfc117d174cfede4b07fbe30c0d950e60aef759fd8fbc2c3245baddca785",
+    "docs/locks/catalogue-category.md": "845bde59f35447ba5e06587b3d8028983ce376b5a40ef3f5cdc3017d08b0d1c2",
+    "docs/design/pages/CATALOGUE_CATEGORY.md": "b3c756a6aff5785e8df4e3208ad924c7b14f75fa0ed268e05e764885ce43c453",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "de1e7c7e67f8b4e6fd1ea923310f660da48ae09e653ced7bcaec7990e77607ef",
+    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "4634ff41fc415ce3b070dea28d753e884b3257d24af235e5529e78621024518a",
     "web/wp-content/themes/afoideli/inc/catalogue-models.php": "dee66a67588e3198714b8107667740cb96cf2a18dbd39619cdb160bf673e90fc",
-    "web/wp-content/themes/afoideli/inc/catalogue-mirrors.php": "f62c42706f3d3e67a806fb395ac0db157dad85517659ba4fbe0db8503cb13b57",
+    "web/wp-content/themes/afoideli/inc/catalogue-mirrors.php": "9133c08de4309f3f2beed1e67977e9b9b63d1b2a8f2504480f8b15faedd515bc",
+    "web/wp-content/themes/afoideli/inc/catalogue-lines.php": "134bf75a72d8b241bf7dccec9a77e855429f3615cbe60e0852a337e8f64c95ee",
     "web/wp-content/themes/afoideli/inc/catalogue-views.php": "0a7513ee8bef69c211a3bd700b7e0666c1d23148a95858b99ab1587aa98f6fe5",
     "web/wp-content/themes/afoideli/inc/catalogue-mixes.php": "9c1ba6fb21992751d97a190518c7134234b5d5f4b66ee7750826f08304a81e3d",
     "web/wp-content/themes/afoideli/inc/browse.php": "f649915ae941f7f6272c11b3d9cfa64ed56004dc2dcde345c20920f0d1a4027e",
@@ -147,13 +159,14 @@
     "web/wp-content/themes/afoideli/views/catalogue-surface.php": "e7fdbac516d51b668380b520ac0196d0d3037e5436c9b799ff9157818a4c1874",
     "web/wp-content/themes/afoideli/views/catalogue-mixes.php": "8f97056e71d9531b6cfd8556b3c1196e0f7e5b9c4596e54ef4612c27a6153a9c",
     "web/wp-content/themes/afoideli/views/catalogue-models.php": "2bccc130c85cc1f0ec840a8e4816c0403e54f360b273d97f83fe112612e64314",
-    "web/wp-content/themes/afoideli/views/catalogue-mirrors.php": "57e22f6bbeb1a7daee93b46cb152018dfa50f4049244a83cedba15f83a6114e7",
-    "web/wp-content/themes/afoideli/views/catalogue-mirror-card.php": "3f6b7c70bca97ed9932ee8e09af4da60aad1c406d9aa829c33cfd448ebd3ab20",
+    "web/wp-content/themes/afoideli/views/catalogue-mirrors.php": "8997c5fc490ef7a9749a8ad72a32ba7326421b43311c886d5ef30be18dad5e75",
+    "web/wp-content/themes/afoideli/views/catalogue-mirror-card.php": "669231093e4429d89707710a08c2b98f405a5106595fc41bc75695658708a7c0",
+    "web/wp-content/themes/afoideli/views/catalogue-lines.php": "7857adaccc7d2f92ce13667f8f4d8e5970a0387f607f98163b4a175fe9f20500",
     "web/wp-content/themes/afoideli/views/catalogue-uses.php": "a02ae84b21281e7cec97636e92f52801bac5bf9eee3a5018ad40d3b443e67522",
     "web/wp-content/themes/afoideli/views/use-cards.php": "602516741e91f68105e384b023989f45315b4b7f56eee67a49e3617924ee3b69",
     "web/wp-content/themes/afoideli/views/category-enquiry.php": "8a30ccb81671b0bd59566c3da8e2d54f1f521f448a38170bb38f57e9b0f782ed",
     "web/wp-content/themes/afoideli/views/catalogue-card.php": "8b72b9fc78873adf6f1a5cd8a3c85fee09fd13bb27d5954a97191babfd2b940a",
-    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "3da3ecb08784c46e2952409671421d28d18bc2ec757d82dc65d6fbdba211aff3",
+    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "39c65be7523ba94e7f114806cea64a0994a8660e063cafd76a2e21eb81253ac5",
     "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "5042e9c3d0ba7e9a7afd9b87699272abe24337079ff620ca7a6b3dbeac3674c0"
   },
   "history": [
@@ -226,7 +239,19 @@
     {
       "version": 12,
       "date": "2026-12-26",
-      "decision": "D-230",
+      "decision": "D-229",
+      "note": "Accessories on the tiles' page, by one list of groups, types and finishes (D-229)"
+    },
+    {
+      "version": 13,
+      "date": "2026-12-26",
+      "decision": "D-229",
+      "note": "Each accessory collection's card keeps its own crop; no empty paging line (D-229)"
+    },
+    {
+      "version": 14,
+      "date": "2026-12-26",
+      "decision": "D-233",
       "note": "Mirrors on the tiles' page: kinds, filters and two views from what the maker documents; one collection alone"
     }
   ]

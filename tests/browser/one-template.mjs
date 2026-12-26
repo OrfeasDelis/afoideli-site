@@ -21,19 +21,37 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
 // A category: a filter changes the products in place, says so in the address, and Back undoes it.
 {
   const page = await open("/categories/accessories/");
-  const all = await page.locator("#products article").count();
-  assert.equal(all, 24);
-  await page.locator('.cc-group[aria-label="Είδος"] a', { hasText: "Άγκιστρα" }).click();
+  assert.equal(await page.locator("#collections article").count(), 3);
+  await page.locator('.tl-looks a[data-look="hooks"]').click();
   await page.waitForFunction(() => document.querySelectorAll("#products article").length === 2);
-  assert.match(decodeURIComponent(page.url()), /\?line=Άγκιστρα$/);
-  assert.equal(await page.locator('.cc-chips a[aria-current="true"]', { hasText: "Άγκιστρα" }).count(), 1);
-  assert.equal(await page.evaluate(() => document.activeElement.textContent), "Άγκιστρα");
-  assert.equal(await page.locator("#collections article").count(), 3, "the collections stay");
+  assert.match(page.url(), /\?line=hooks&view=products#browse$/);
+  assert.equal(await page.locator('.tl-looks a[aria-current="page"][data-look="hooks"]').count(), 1);
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.look), "hooks");
   await page.goBack();
+  await page.waitForFunction(() => document.querySelectorAll("#collections article").length === 3);
+  // An earlier address, by the words its chips had.
+  await page.goto(`${base}/categories/accessories/?line=${encodeURIComponent("Άγκιστρα")}#products`);
+  assert.equal(await page.locator("#products article").count(), 2);
+  await page.locator('.tl-views [data-view="products"]').click();
+  await page.locator('.tl-looks a[data-look="all"]').click();
   await page.waitForFunction(() => document.querySelectorAll("#products article").length === 24);
   await page.locator("#products .td-page a").click();
   await page.waitForFunction(() => document.querySelectorAll("#products article").length === 29);
   assert.equal(new Set(await page.locator("#products article").evaluateAll((cards) => cards.map((card) => card.dataset.id))).size, 29, "each product once");
+  await page.close();
+}
+
+// The one-choice lines of the categories that keep them (D-216): in place, in the address, with Back and the focus.
+{
+  const page = await open("/categories/radiators/");
+  const all = await page.locator("#products article").count();
+  const chip = page.locator('.cc-group[aria-label="Είδος"] a', { hasText: "Ράφια" });
+  await chip.click();
+  await page.waitForFunction((all) => document.querySelectorAll("#products article").length < all, all);
+  assert.match(decodeURIComponent(page.url()), /\?line=Ράφια$/);
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), "Ράφια");
+  await page.goBack();
+  await page.waitForFunction((all) => document.querySelectorAll("#products article").length === all, all);
   await page.close();
 }
 
@@ -85,7 +103,7 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
   await page.close();
 }
 
-// The codes a maker prints of a whole collection alone (D-230): listed as printed, one marked, none an article.
+// The codes a maker prints of a whole collection alone (D-233): listed as printed, one marked, none an article.
 {
   const page = await open("/collections/antonio-lupi-collage/?cod=collage353w#references");
   assert.equal(await page.locator(".tc-code-list a").count(), 21);

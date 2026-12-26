@@ -1,4 +1,4 @@
-// The mirrors (D-230) in a real browser: the published catalogue, then the invented mirrors of tests/fixtures/mirrors.mjs on
+// The mirrors (D-233) in a real browser: the published catalogue, then the invented mirrors of tests/fixtures/mirrors.mjs on
 // the same disposable site, imported from a temporary copy of content/. None is ever in content/ or on a public site.
 // Usage: node tests/browser/mirrors.mjs <site folder> [base] [folder for screenshots]; needs playwright and wp.
 import assert from "node:assert/strict";

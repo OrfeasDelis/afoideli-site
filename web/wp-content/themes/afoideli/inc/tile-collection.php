@@ -452,7 +452,7 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 	$model['uses']            = $tiles || afoideli_tc_is_modelled( $record ) ? null : afoideli_tc_uses( $record, $model['products'], $lang );
 	$model['selection_query'] = null !== $selection && $selection['from_query'] ? $selection['query'] : ( null !== $model['range'] && '' !== $query['col'] && (string) $model['range']['chosen']['id'] === $query['col'] ? 'col=' . rawurlencode( $query['col'] ) : '' );
 
-	// The codes its maker prints of the whole collection alone (D-230).
+	// The codes its maker prints of the whole collection alone (D-233).
 	$model['references'] = afoideli_references( $record, $lang, $query['cod'] );
 	if ( null !== $model['references'] && '' !== $model['references']['chosen'] && '' === $model['selection_query'] ) {
 		$model['selection_query'] = 'cod=' . rawurlencode( $model['references']['chosen'] );

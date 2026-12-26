@@ -1,7 +1,7 @@
 # What to collect: mirrors
 
-For every later collection of this category (D-230). A collector reads this before opening a maker's site. The pages are `docs/locks/catalogue-category.md`,
-`docs/locks/tile-collection.md` and `docs/locks/product-sheet.md`; how the category works is `docs/design/pages/CATALOGUE_CATEGORY.md`, "D-230".
+For every later collection of this category (D-233). A collector reads this before opening a maker's site. The pages are `docs/locks/catalogue-category.md`,
+`docs/locks/tile-collection.md` and `docs/locks/product-sheet.md`; how the category works is `docs/design/pages/CATALOGUE_CATEGORY.md`, "D-233".
 
 - **A product is a mirror sold on its own.** A vanity, a set or a furniture unit that includes one stays in its own category. A collection filed elsewhere that also has a
   mirror on its own gets `alsoIn: ["mirrors"]`.
