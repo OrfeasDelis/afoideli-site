@@ -176,6 +176,10 @@
 		},
 		{
 			"step": "wp-cli",
+			"command": "wp afd import --collection=antonio-lupi-collage"
+		},
+		{
+			"step": "wp-cli",
 			"command": "wp afd import --collection=decor-walther-crystal"
 		},
 		{
