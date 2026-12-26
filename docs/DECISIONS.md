@@ -9,6 +9,36 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-228 · 2026-12-26 · Sunbreaks go straight to the collections, each by model and finish
+
+**Decided by the owner**, by merging the design of #154 at fe6dc21 and in his build brief of 26 December 2026: "Entering Sunbreaks must immediately show a
+mixed grid of collections. Skip the supplier page entirely." And: "Icon and Reef already belong to Tiles. Add explicit, reusable secondary Sunbreaks
+membership while retaining their Tiles visibility, IDs, canonical URLs and existing saved selections." Merging the pull request approves the build.
+
+It replaces D-216 for the sunbreaks' category and collection pages, and the line of D-226 that kept tests off the picker, for sunbreaks alone.
+
+1. **`/categories/shading/` is the grid of the collections**, every maker's, on the tiles' cards (`AFOIDELI_LCAT_BY_MODEL`). No opener, makers, products or plus.
+   «Χώροι» shows each collection's `media.card`; «Μοντέλα» (`?view=models`) a whole module on the same card, in the same order.
+2. **A filter asks for one variant.** `?colour=<key>&size=<key>`, any of a group, keys the same in both languages. A card stays where one documented variant (a
+   product, a finish, a size) has every choice, and opens on that variant. A selection or the second view is kept from search engines; the canonical is the path.
+3. **A collection may be listed in a second category** (`alsoIn`, ids of the taxonomy; integrity rule 2; the sidecar writes it). It has one record, page, address and
+   search result; `category` alone files it. The listing, the menu's «holds», the home, a maker's page, the directory and the search read both
+   (`afoideli_listing_categories()`). D-113's pattern, a rule in the mapping for one kind of product, could not say it of one collection. Optional, so `schema/VERSION` stays 6.
+4. **The way back is where the visitor came from.** A card of the second category adds `?from=<category>`: the trail leads there. Without it the trail is the collection's own.
+5. **A collection is on the tiles' picker, by model.** Models as buttons where there are several; the finish stays when the model changes, where it exists. One choice
+   writes the picture, code, size, tests, address, request, list, board and product link. Several models open on the module, one on its room.
+6. **A room never changes the choice.** It is captioned with every model and finish it shows (`finishSettings`: a module may stand in several rooms, a room show several
+   modules). A finish without a room, or without a photograph, says «Εικόνα … σε αναμονή»; another's picture is never put in its place.
+7. **A tile's product leads back to its collection,** so the link «Το προϊόν» is offered only where the product has a page of its own (Emisferi).
+
+**Decided by the build, for the owner:**
+
+- Tests are joined to a model by the words of the column's heading, never by its place. Only rows with a printed standard show; the rest is asked for.
+- A finish with no printed code is saved as its product's page in that finish (`/products/…?fin=`), one entry for each finish.
+- A photograph the records tie to no model is captioned with the collection's name.
+- WOW Design's page now offers Tiles and Sunbreaks, and so no longer the tile looks: its lock shows looks only for a maker of one category.
+- Medes, Bloc and Volta are samples of a test (`tests/browser/sunbreaks-review.mjs`), never records.
+
 ## D-227 · 2026-12-25 · Parquet goes maker, collection, colour, and its collections have the tiles' page
 
 **Decided by the owner**, by merging the design of #153, 25 December 2026, evening: "I merged parquet as well, build it and deploy it as well".

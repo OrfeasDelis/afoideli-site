@@ -40,6 +40,9 @@
   "brand": "wow-design",
   "category": "tiles",
   "sub": null,
+  "alsoIn": [
+    "shading"
+  ],
   "summary": {
     "el": "Διάτρητα στοιχεία από γρες, εμπνευσμένα από ένα δομικό προφίλ σκυροδέματος, για προσόψεις και εσωτερικούς χώρους.",
     "en": "Stoneware lattices inspired by a structural concrete profile, for facades and interiors."
@@ -220,6 +223,28 @@
       }
     ]
   },
+  "finishSettings": [
+    {
+      "product": "wow-design-icon-ipn-inout",
+      "finish": "cotto",
+      "picture": "card"
+    },
+    {
+      "product": "wow-design-icon-upn-inout",
+      "finish": "cotto",
+      "picture": "card"
+    },
+    {
+      "product": "wow-design-icon-ipn-inout",
+      "finish": "cotto",
+      "picture": "hero"
+    },
+    {
+      "product": "wow-design-icon-upn-inout",
+      "finish": "cotto",
+      "picture": "hero"
+    }
+  ],
   "downloads": [
     {
       "label": {

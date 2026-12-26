@@ -172,7 +172,8 @@ export const MediaSlot = z.union([z.enum(["card", "hero", "wide"]), z.number().i
 /**
  * The setting a module's colour is shown in beside the module itself, on a shading collection's page (D-194): Afoi
  * Deli's choice of a photograph of the collection that shows that product in that finish. Integrity rule 3 holds that
- * the product is one of the collection's, the finish one of its documented finishes, and each pair is named once.
+ * the product is one of the collection's, the finish one of its documented finishes, and each is named once with
+ * one photograph: a room that shows two modules has an entry for each, and a module may stand in several rooms (D-228).
  */
 export const FinishSetting = z.strictObject({ product: NonEmpty, finish: LocalId, picture: MediaSlot });
 
@@ -193,6 +194,15 @@ export const CollectionSchema = z.strictObject({
   brand: z.string(),
   category: z.string().nullable().optional(),
   sub: z.string().nullable().optional(),
+  /**
+   * The other categories that list the collection too (D-228), by Afoi Deli's decision: ids of taxonomy/categories.json.
+   * Its page, address, products and codes stay one; `category` alone files it. Integrity rule 2. Absent: its category alone.
+   */
+  alsoIn: z
+    .array(z.string())
+    .min(1, { error: "names at least one category, or is left out" })
+    .refine((list) => new Set(list).size === list.length, { error: "names each category once" })
+    .optional(),
   summary: Localized,
   intro: Localized,
   /** One short line on what sets the collection apart, under its heading over its colours (D-224); it counts nothing. */

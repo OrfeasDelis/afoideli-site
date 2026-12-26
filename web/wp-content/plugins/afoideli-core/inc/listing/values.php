@@ -182,3 +182,34 @@ function afoideli_listing_round_robin( array $groups ): array {
 	}
 	return $list;
 }
+
+/**
+ * The categories a collection is listed in: its own, then those it is listed in too (`alsoIn`, D-228). Its page, its
+ * address and its products are the same in each.
+ *
+ * @param array $record A collection record.
+ * @return string[]
+ */
+function afoideli_listing_categories( array $record ): array {
+	$list = array_merge( array( $record['category'] ?? '' ), is_array( $record['alsoIn'] ?? null ) ? $record['alsoIn'] : array() );
+	return array_values( array_unique( array_filter( $list, static fn( $id ) => is_string( $id ) && '' !== $id ) ) );
+}
+
+/**
+ * The size of a module as a choice (D-228): its three printed centimetres, whatever sign stands between them and however
+ * the maker repeats them in inches. «6x20x10 cm / 2”x8”x4”» is 6 × 20 × 10 cm. Null where the text prints no three.
+ *
+ * @param string $text A printed size.
+ * @param string $lang "el" or "en".
+ * @return array{0: string, 1: string}|null The key, the same in both languages, and the words.
+ */
+function afoideli_listing_module( string $text, string $lang ): ?array {
+	$one  = '([0-9]+(?:[.,][0-9]+)?)';
+	$join = '[\s\x{00A0}]*[xXχ×·][\s\x{00A0}]*';
+	if ( ! preg_match( '/^[\s\x{00A0}]*' . $one . $join . $one . $join . $one . '[\s\x{00A0}]*(?:cm|εκ)(?![\p{L}])/u', $text, $match ) ) {
+		return null;
+	}
+	$sides = array_map( static fn( $side ) => (string) (float) str_replace( ',', '.', $side ), array_slice( $match, 1, 3 ) );
+	$words = implode( ' × ', $sides ) . ' cm';
+	return array( implode( 'x', $sides ), str_replace( ' ', "\u{00A0}", 'el' === $lang ? str_replace( '.', ',', $words ) : $words ) );
+}

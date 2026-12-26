@@ -227,4 +227,26 @@ return array(
 		}
 		afd_same( array( 'fx-2', 'fx-1', 'fx-3' ), call_user_func( $definition['rank'], array( 'product' => $sorts ), 'el' )['product'] );
 	},
+	'a collection listed in a second category stands there too, once, on that page alone, with a row for each documented variant (D-228)' => static function () use ( $picture, $definition ) {
+		$photo   = static fn( string $src ) => array( 'src' => $src, 'width' => 9, 'height' => 9, 'alt' => array( 'el' => 'α', 'en' => 'a' ), 'rights' => 'cleared' );
+		$finish  = static fn( string $name, int $image, string $status = 'documented' ) => array( 'id' => strtolower( $name ), 'name' => $name, 'status' => $status, 'image' => $image );
+		$screen  = array( 'id' => 'fx-screen', 'slug' => 'fx-screen', 'name' => 'Screen', 'brand' => 'fx', 'category' => 'tiles', 'sub' => 'stone', 'alsoIn' => array( 'shading' ), 'media' => $picture( '/m/room.webp' ) );
+		$base    = array( 'brand' => 'fx', 'collection' => 'fx-screen', 'category' => 'tiles', 'gallery' => array( $photo( '/m/a.webp' ), $photo( '/m/b.webp' ) ) );
+		$deep    = array( 'id' => 'fx-deep', 'slug' => 'fx-deep', 'name' => 'Deep', 'formats' => array( array( 'format' => '10x20x10 cm / 4”x8”x4”', 'codes' => array( 'sand' => '1', 'cotto' => '2' ) ) ), 'finishes' => array( $finish( 'Sand', 0 ), $finish( 'Cotto', 1 ), $finish( 'Grey', 1 ) ) ) + $base;
+		$thin    = array( 'id' => 'fx-thin', 'slug' => 'fx-thin', 'name' => 'Thin', 'formats' => array( array( 'format' => '6x20x10,5 cm', 'codes' => array( 'sand' => '3' ) ) ), 'finishes' => array( $finish( 'Sand', 0 ) ) ) + $base;
+		$source  = new Afd_Test_Source( array( 'brand' => array( array( 'id' => 'fx', 'name' => 'Fx' ) ), 'collection' => array( $screen ), 'product' => array( $thin, $deep ) ) );
+		$context = call_user_func( $definition['prepare'], $source, 'catalogue-category' );
+		$found   = call_user_func( $definition['project'], 'collection', $screen, 'el', $context );
+		afd_same( array( 'shading' ), $found['subs'] );
+		afd_same( array( 'shading', 'tiles', '/m/room.webp' ), array( $found['card']['category'], $found['card']['filed'], $found['card']['picture']['src'] ) );
+		afd_same( array( 'cod=1', 'cod=2', 'cod=3' ), array_column( $found['card']['variants'], 'query' ) );
+		afd_same( array( "6\u{00A0}×\u{00A0}20\u{00A0}×\u{00A0}10,5\u{00A0}cm", '6x20x10.5' ), array( $found['rows'][2]['size'][0][1], $found['rows'][2]['size'][0][0] ) );
+		afd_same( 'cod=3', afoideli_lcat_match( $found['card']['variants'], array( 'sand' ), array( '6x20x10.5' ) )['query'] );
+		afd_same( null, afoideli_lcat_match( $found['card']['variants'], array( 'cotto' ), array( '6x20x10.5' ) ) );
+	},
+	'a module\'s size is its three centimetres, whatever stands between them; a tile\'s two are none' => static function () {
+		afd_same( '33x33x10', afoideli_listing_module( '33·33·10 cm (13’’·13’’·4’’)', 'el' )[0] );
+		afd_same( '11.2x11.2x4.5', afoideli_listing_module( '11,2x11,2x4,5 cm / 4.3”x4.3”x1.8”', 'en' )[0] );
+		afd_same( null, afoideli_listing_module( '60x120 cm', 'el' ) );
+	},
 );

@@ -41,6 +41,9 @@
   "brand": "wow-design",
   "category": "tiles",
   "sub": null,
+  "alsoIn": [
+    "shading"
+  ],
   "summary": {
     "el": "Διάτρητα στοιχεία από γρες για προσόψεις και εσωτερικούς χώρους.",
     "en": "Stoneware lattices for facades and interiors."
@@ -228,6 +231,18 @@
       }
     ]
   },
+  "finishSettings": [
+    {
+      "product": "wow-design-reef-reef",
+      "finish": "sand",
+      "picture": "card"
+    },
+    {
+      "product": "wow-design-reef-reef",
+      "finish": "sand",
+      "picture": "hero"
+    }
+  ],
   "downloads": [
     {
       "label": {

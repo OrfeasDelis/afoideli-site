@@ -177,6 +177,216 @@ function afoideli_picker_labels( $lang, $mixes = false, $wood = false ) {
 	return 'en' === $lang ? $en : $el;
 }
 
+/**
+ * The words of a collection chosen by model (D-228), over the page's own.
+ *
+ * @param string $lang "el" or "en".
+ * @param bool   $many Whether it has several models: its pictures are models, else colours.
+ * @return array<string, string>
+ */
+function afoideli_picker_model_labels( $lang, $many ) {
+	return 'en' === $lang ? array(
+		'mode_decor' => $many ? 'Models' : 'Colours',
+		'mode_room'  => 'Settings',
+		'rooms'      => 'Settings',
+		'all_images' => 'All settings (%d)',
+		'design'     => 'Model',
+		'files'      => 'Technical details and documents',
+		'request'    => 'Request',
+		'code_short' => 'Code',
+		'product'    => 'View product',
+		'whole'      => 'The %s collection',
+		'room_none'  => 'Setting image pending for %s',
+		'item_none'  => 'Finish image pending for %s',
+		'choose'     => 'Select',
+		'dimension'  => 'Dimensions',
+	) : array(
+		'mode_decor' => $many ? 'Μοντέλα' : 'Χρώματα',
+		'mode_room'  => 'Χώροι',
+		'rooms'      => 'Χώροι',
+		'all_images' => 'Όλοι οι χώροι (%d)',
+		'design'     => 'Μοντέλο',
+		'files'      => 'Τεχνικά στοιχεία και έγγραφα',
+		'request'    => 'Αίτημα',
+		'code_short' => 'Κωδ.',
+		'product'    => 'Το προϊόν',
+		'whole'      => 'Η συλλογή %s',
+		'room_none'  => 'Εικόνα χώρου σε αναμονή για %s',
+		'item_none'  => 'Εικόνα απόχρωσης σε αναμονή για %s',
+		'choose'     => 'Επιλογή',
+		'dimension'  => 'Διαστάσεις',
+	);
+}
+
+// ------------------------------------------------------------------------------------------------- models (D-228)
+
+/** The words of a name, in capitals, each once and in one order: «Reef Narrow» and «NARROW REEF» are the same. */
+function afoideli_picker_name_words( $text ) {
+	$words = array_values( array_unique( preg_split( '/[^\p{L}\p{N}]+/u', mb_strtoupper( (string) $text, 'UTF-8' ), -1, PREG_SPLIT_NO_EMPTY ) ) );
+	sort( $words, SORT_STRING );
+	return $words;
+}
+
+/**
+ * The column of the maker's technical table that is a model's in a finish, by its heading and never by its place: the one
+ * that names the model alone, else the one that names the model and the finish among others («IPN-UPN INOUT COTTO»).
+ *
+ * @param array  $heads The columns' headings, in English.
+ * @param string $model The model's name.
+ * @param string $tone  The finish's name.
+ * @return int|null Null where no heading, or more than one, is its own.
+ */
+function afoideli_picker_model_column( $heads, $model, $tone ) {
+	$name = afoideli_picker_name_words( $model );
+	$both = afoideli_picker_name_words( $model . ' ' . $tone );
+	$own  = array_keys( array_filter( $heads, static fn( $head ) => $name === afoideli_picker_name_words( $head ) ) );
+	$own  = array() !== $own ? $own : array_keys( array_filter( $heads, static fn( $head ) => array() === array_diff( $both, afoideli_picker_name_words( $head ) ) ) );
+	return 1 === count( $own ) ? (int) $own[0] : null;
+}
+
+/**
+ * The maker's tests by column, each only with a value of its own. A row without a standard is no test but paperwork («VOC
+ * Emission: available upon request»): it stays in the record and is asked for (D-226).
+ *
+ * @param array  $record The collection's record.
+ * @param string $lang   "el" or "en".
+ * @return array<int, array<int, array{label: string, norm: string, value: string}>>
+ */
+function afoideli_picker_model_tests( $record, $lang ) {
+	$table = is_array( $record['technical'] ?? null ) ? $record['technical'] : array();
+	$tests = array();
+	foreach ( is_array( $table['rows'] ?? null ) ? $table['rows'] : array() as $row ) {
+		foreach ( is_array( $row['values'] ?? null ) ? array_values( $row['values'] ) : array() as $at => $value ) {
+			$text = afoideli_family_text( $value, $lang );
+			if ( '' !== $text && isset( $table['columns'][ $at ] ) && '' !== afoideli_family_text( $row['norm'] ?? '', $lang ) ) {
+				$tests[ $at ][] = array(
+					'label' => rtrim( afoideli_family_text( $row['label'] ?? '', $lang ), '.' ),
+					'norm'  => afoideli_family_text( $row['norm'] ?? '', $lang ),
+					'value' => $text,
+				);
+			}
+		}
+	}
+	return $tests;
+}
+
+/**
+ * The models of a collection as the page's choices: afoideli_picker_decors(), each finish under its own photograph in its
+ * own product, with its size read whole, its technical column, and the product's page where it has one of its own (a tile's
+ * product leads back to this page, so none is offered for it).
+ *
+ * @param array  $designs afoideli_picker_decors().
+ * @param array  $record  The collection's record.
+ * @param string $lang    "el" or "en".
+ * @return array
+ */
+function afoideli_picker_models( $designs, $record, $lang ) {
+	$heads = array_map( static fn( $head ) => afoideli_family_text( $head, 'en' ), (array) ( $record['technical']['columns'] ?? array() ) );
+	foreach ( $designs as $at => $design ) {
+		$product = afoideli_record( 'product', $design['id'] );
+		$facts   = afoideli_listing_facts( (array) $product );
+		$own     = afoideli_listing_module( afoideli_family_text( $facts['nominal size'] ?? $facts['size'] ?? '', $lang ), $lang );
+		$sizes   = array();
+		foreach ( is_array( $product['formats'] ?? null ) ? $product['formats'] : array() as $row ) {
+			foreach ( is_array( $row['codes'] ?? null ) ? $row['codes'] : array() as $code ) {
+				$sizes[ (string) $code ] = afoideli_listing_module( afoideli_family_text( $row['format'] ?? '', $lang ), $lang );
+			}
+		}
+		foreach ( $design['choices'] as $index => $choice ) {
+			$size = $sizes[ $choice['code'] ] ?? $own;
+			$designs[ $at ]['choices'][ $index ] = array_merge(
+				$choice,
+				array(
+					'size'      => null !== $size ? $size[1] : $choice['size'],
+					'thickness' => null !== $size ? '' : $choice['thickness'], // The third side says it.
+					// Another finish's photograph is never shown for one that has none.
+					'picture'   => $choice['other'] ? null : $choice['picture'],
+					'other'     => false,
+					'chips'     => ! $choice['other'] && null !== $choice['picture'] ? array( afoideli_picker_small( $choice['picture']['url'] ) ) : array(),
+					'column'    => afoideli_picker_model_column( $heads, $design['name'], $choice['tone'] ),
+				)
+			);
+		}
+		$designs[ $at ]['page'] = is_array( $product ) && ! afoideli_ps_is_tile( $product ) ? ( 'en' === $lang ? '/en' : '' ) . '/products/' . $product['slug'] : '';
+	}
+	return $designs;
+}
+
+/**
+ * The rooms of such a collection: the photographs with an association first (`finishSettings`), the card's before the
+ * others, each captioned with every model and finish it shows and linked to it. A photograph without one says the
+ * collection's name: no model is guessed.
+ *
+ * @param array  $gallery afoideli_tc_gallery().
+ * @param array  $record  The collection's record.
+ * @param array  $designs afoideli_picker_models().
+ * @param string $whole   «Η συλλογή %s».
+ * @return array
+ */
+function afoideli_picker_model_rooms( $gallery, $record, $designs, $whole ) {
+	$named = array_column( $designs, null, 'id' );
+	$shows = array();
+	foreach ( is_array( $record['finishSettings'] ?? null ) ? $record['finishSettings'] : array() as $setting ) {
+		$slot    = $setting['picture'] ?? '';
+		$picture = is_int( $slot ) ? ( $record['media']['gallery'][ $slot ] ?? null ) : ( $record['media'][ $slot ] ?? null );
+		foreach ( $named[ $setting['product'] ?? '' ]['choices'] ?? array() as $choice ) {
+			if ( is_string( $picture['src'] ?? null ) && $choice['fin'] === ( $setting['finish'] ?? null ) ) {
+				$shows[ $picture['src'] ][] = array(
+					'text' => $named[ $setting['product'] ]['name'] . ' · ' . $choice['tone'],
+					'code' => '',
+					'own'  => $choice['query'],
+				);
+			}
+		}
+	}
+	$card  = $record['media']['card']['src'] ?? '';
+	$rooms = array();
+	foreach ( $gallery as $at => $photo ) {
+		$photo['rows'] = $shows[ $photo['src'] ] ?? array(
+			array(
+				'text' => '' !== $photo['caption'] ? $photo['caption'] : sprintf( $whole, $record['name'] ),
+				'code' => '',
+			),
+		);
+		$photo['caption'] = '';
+		$rooms[ ( isset( $shows[ $photo['src'] ] ) ? 0 : 1000 ) + ( $card === $photo['src'] ? 0 : 1 + $at ) ] = $photo;
+	}
+	ksort( $rooms, SORT_NUMERIC );
+	return array_values( $rooms );
+}
+
+/**
+ * What the fold of dimensions says: each model's size where there are several, then the collection's and the one module's
+ * own facts, each label once. The maker's note on the glaze closes it.
+ *
+ * @param array  $model   afoideli_tc_model().
+ * @param array  $designs afoideli_picker_models().
+ * @param string $lang    "el" or "en".
+ * @param string $word    «Διαστάσεις».
+ * @return array{rows: array<string, string>, notes: string[]}
+ */
+function afoideli_picker_model_facts( $model, $designs, $lang, $word ) {
+	$rows = array();
+	foreach ( $designs as $design ) {
+		$rows[ count( $designs ) > 1 ? $design['name'] : $word ] = implode( ', ', array_unique( array_filter( array_column( $design['choices'], 'size' ), 'strlen' ) ) );
+	}
+	$facts = (array) ( $model['record']['keyFacts'] ?? array() );
+	if ( 1 === count( $designs ) ) {
+		$facts = array_merge( $facts, (array) ( afoideli_record( 'product', $designs[0]['id'] )['keyFacts'] ?? array() ) );
+	}
+	foreach ( $facts as $fact ) {
+		$label = afoideli_family_text( $fact['label'] ?? '', $lang );
+		// The designer stands under the name, the size and its depth above.
+		if ( '' !== $label && ! isset( $rows[ $label ] ) && ! in_array( afoideli_family_text( $fact['label'] ?? '', 'en' ), array( 'Designer', 'Author', 'Size', 'Nominal size', 'Thickness' ), true ) ) {
+			$rows[ $label ] = afoideli_family_text( $fact['value'] ?? '', $lang );
+		}
+	}
+	return array(
+		'rows'  => array_filter( $rows, 'strlen' ),
+		'notes' => $model['notes'],
+	);
+}
+
 // ------------------------------------------------------------------------------------------------- a floor's printed values (D-227)
 
 /**
@@ -774,8 +984,8 @@ function afoideli_picker_papers( $record, $lang ) {
 			'asks'  => afoideli_picker_mix_papers( $record, $lang ),
 		);
 	}
-	// A floor's papers are the record's own, each asked for by its name (D-227).
-	if ( 'parquet' === ( $record['category'] ?? null ) ) {
+	// A floor's papers are the record's own, each asked for by its name (D-227); so are a screen's (D-228).
+	if ( 'parquet' === ( $record['category'] ?? null ) || afoideli_tc_is_modelled( $record ) ) {
 		$asks = array();
 		foreach ( array_filter( (array) ( $record['downloads'] ?? array() ), 'is_array' ) as $file ) {
 			$asks[ afoideli_family_file_key( $file ) ] = afoideli_family_text( $file['label'] ?? '', $lang );
@@ -880,6 +1090,9 @@ function afoideli_picker_model( $model, $asked ) {
 	$mixes  = in_array( $record['category'], AFOIDELI_TC_BY_MIX, true );
 	$wood   = null !== $range && $range['strip'];
 	$labels = array_merge( $model['labels'], afoideli_picker_labels( $lang, $mixes, $wood ) );
+	// A collection chosen by model has no palette of its own: a finish is a model's (D-228).
+	$modelled = afoideli_tc_is_modelled( $record ) && array() !== $model['products'];
+	$range    = $modelled ? null : $range;
 	// A natural material's colour is asked for by its code too: «92.02 GV25».
 	foreach ( $mixes && null !== $range ? $range['colours'] : array() as $id => $one ) {
 		$range['colours'][ $id ]['alt'] = trim( $one['note'] . ' ' . $one['name'] );
@@ -888,10 +1101,17 @@ function afoideli_picker_model( $model, $asked ) {
 	$articles = afoideli_picker_articles( $range, $record, $lang );
 	$decors   = afoideli_picker_decors( $model['products'], $range, $lang, $labels );
 	$pieces   = afoideli_picker_pieces( $record, $range, $lang, $labels );
+	if ( $modelled ) {
+		$decors   = afoideli_picker_models( $decors, $record, $lang );
+		$modelled = array() !== $decors;
+	}
 	$named    = array_filter( $decors, static fn( $design ) => 1 === preg_match( '/decor|mosaic|strip/i', $design['word'] ) );
 	if ( array() !== $decors && array() === $named ) {
 		$labels['decor']      = $labels['element'];
 		$labels['mode_decor'] = $labels['mode_part'];
+	}
+	if ( $modelled ) {
+		$labels = array_merge( $labels, afoideli_picker_model_labels( $lang, count( $decors ) > 1 ) );
 	}
 
 	// Every code of the page, and where it stands.
@@ -922,6 +1142,16 @@ function afoideli_picker_model( $model, $asked ) {
 		foreach ( $decors as $at => $design ) {
 			foreach ( $design['id'] === $asked['dec'] ? $design['choices'] : array() as $index => $choice ) {
 				if ( null === $pick || $choice['fin'] === $asked['fin'] ) {
+					$pick = array( 'decor', $index, $at );
+				}
+			}
+		}
+		$bad = null === $pick;
+	} elseif ( $modelled && '' !== $asked['fin'] . $asked['col'] ) {
+		// A finish by itself, as an older address or the product's page names it: the first model that comes in it.
+		foreach ( $decors as $at => $design ) {
+			foreach ( null === $pick ? $design['choices'] : array() as $index => $choice ) {
+				if ( null === $pick && $choice['fin'] === ( '' !== $asked['fin'] ? $asked['fin'] : $asked['col'] ) ) {
 					$pick = array( 'decor', $index, $at );
 				}
 			}
@@ -965,7 +1195,7 @@ function afoideli_picker_model( $model, $asked ) {
 	$base   = $article ?? ( null !== $first && 'tile' === $first[0] ? $articles[ $first[1] ] : null );
 	$colour = null === $range ? null : $range['colours'][ null !== $base ? $base['colour'] : (string) $range['chosen']['id'] ];
 
-	$rooms = $wood ? afoideli_picker_floor_rooms( $model['gallery'], $record, $range['colours'] ) : afoideli_picker_rooms( $model['gallery'], $codes );
+	$rooms = $modelled ? afoideli_picker_model_rooms( $model['gallery'], $record, $decors, $labels['whole'] ) : ( $wood ? afoideli_picker_floor_rooms( $model['gallery'], $record, $range['colours'] ) : afoideli_picker_rooms( $model['gallery'], $codes ) );
 	// The room of the colour chosen, a floor's only one: another colour's is never shown for it.
 	$room = $wood ? array_search( $colour['id'], array_column( $rooms, 'colour' ), true ) : ( array() !== $rooms ? 0 : false );
 	// Its photograph's caption names the colour shown.
@@ -1006,6 +1236,17 @@ function afoideli_picker_model( $model, $asked ) {
 		$mode  = false !== $room && ( ! $named || 'settings' === $asked['mode'] ) ? 'room' : 'item';
 	}
 
+	// Several models open on the module, to be told apart; one module on its room. An address that names a choice opens on it.
+	if ( $modelled ) {
+		$mode = array() !== $rooms && ( 'settings' === $asked['mode'] || '' === $tile['url'] || ( ! $from && 1 === count( $decors ) ) ) ? 'room' : 'item';
+		foreach ( $rooms as $index => $photo ) {
+			if ( null !== $choice && in_array( $choice['query'], array_column( $photo['rows'], 'own' ), true ) ) {
+				$room = $index;
+				break;
+			}
+		}
+	}
+
 	// The designer has a line of its own under the name.
 	$design_line = '';
 	$facts       = array();
@@ -1034,6 +1275,9 @@ function afoideli_picker_model( $model, $asked ) {
 			'range'           => $range,
 			'mixes'           => $mixes,
 			'wood'            => $wood,
+			'modelled'        => $modelled,
+			'tests'           => $modelled ? afoideli_picker_model_tests( $record, $lang ) : array(),
+			'about'           => $modelled ? afoideli_picker_model_facts( $model, $decors, $lang, $labels['dimension'] ) : null,
 			'told'            => $wood ? afoideli_picker_floor_facts( $model, $lang ) : array(),
 			'at'              => false !== $room ? $room : 0,
 			'articles'        => $articles,
@@ -1052,7 +1296,7 @@ function afoideli_picker_model( $model, $asked ) {
 			'item'            => $tile,
 			'papers'          => afoideli_picker_papers( $record, $lang ),
 			'designer'        => $design_line,
-			'facts'           => $facts,
+			'facts'           => $modelled ? array() : $facts,
 			'intro'           => '' !== $intro ? $intro : $model['summary'],
 			'selection_query' => $query,
 			'opening'         => 'room' === $mode ? ( $rooms[ (int) $room ] ?? null ) : $tile,
@@ -1155,7 +1399,12 @@ function afoideli_picker_resolve( $record, $asked, $range, $english ) {
 		return null;
 	};
 	$found = $find( afoideli_picker_pieces( $record, $range, 'el', $labels ) );
-	return $found ?? $find( afoideli_picker_decors( afoideli_tc_products( $record, $english ? 'en' : 'el', '' ), $range, 'el', $labels ) );
+	if ( null !== $found ) {
+		return $found;
+	}
+	$modelled = afoideli_tc_is_modelled( $record );
+	$decors   = afoideli_picker_decors( afoideli_tc_products( $record, $english ? 'en' : 'el', '' ), $modelled ? null : $range, 'el', $labels );
+	return $find( $modelled ? afoideli_picker_models( $decors, $record, 'el' ) : $decors );
 }
 
 // ------------------------------------------------------------------------------------------------- the decors' own addresses

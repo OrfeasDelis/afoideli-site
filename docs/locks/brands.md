@@ -20,7 +20,7 @@ Nothing is collected for this page. It reads what the brand, collection and prod
 | The page shows | Record field | Where makers print it | The collector writes | The sidecar decides | Needed to publish | When the source is silent |
 | --- | --- | --- | --- | --- | --- | --- |
 | The maker's name and page | `brand.name`, `brand.slug` | The maker's own name | `brand:name` (existing) | — | No | A placeholder name is not listed |
-| The maker's categories | Derived from `collection.category`, `product.category` | — | — | — | No | No category line; the maker stays in the unfiltered list |
+| The maker's categories | Derived from `collection.category`, `collection.alsoIn` (D-228), `product.category` | — | — | — | No | No category line; the maker stays in the unfiltered list |
 
 ### Pictures
 

@@ -78,6 +78,16 @@ function checkProductBrands(content: ContentSet, index: ContentIndex): Problem[]
   });
 }
 
+/** The other categories that list a collection (D-228): each a category of the taxonomy, and none its own. */
+function checkAlsoIn(content: ContentSet, categories: Categories | null): Problem[] {
+  return content.entities.collection.flatMap(({ file, data }) =>
+    (data.alsoIn ?? []).flatMap((id, at) => {
+      if (id === (data.category ?? null)) return [problem(file, ["alsoIn", at], "rule-2", `"${id}" is the record's own category`)];
+      return categories?.some((item) => item.id === id) ? [] : [problem(file, ["alsoIn", at], "rule-2", `"${id}" is not a category of taxonomy/categories.json`)];
+    }),
+  );
+}
+
 interface Categorized {
   readonly category?: string | null;
   readonly sub?: string | null;
@@ -137,6 +147,7 @@ export function checkReferences(content: ContentSet, entries: readonly RecordEnt
     ...checkProductBrands(content, index),
     ...content.entities.collection.flatMap(({ file, data }) => checkCategory(file, data, categories)),
     ...content.entities.product.flatMap(({ file, data }) => checkCategory(file, data, categories)),
+    ...checkAlsoIn(content, categories),
     ...checkProductSubs(content, index, categories),
     ...checkProductDoors(content, index),
   ];

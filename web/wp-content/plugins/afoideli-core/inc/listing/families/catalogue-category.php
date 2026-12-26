@@ -58,6 +58,15 @@ const AFOIDELI_LCAT_BY_MIX = array( 'natural-materials' );
 /** The categories whose families are their makers (D-227): the category shows its makers, `/categories/<category>/<maker>/` the collections. */
 const AFOIDELI_LCAT_BY_MAKER = array( 'parquet' );
 
+/**
+ * The categories whose collections are chosen by model and finish (D-228): the category shows its collections alone, on the
+ * tiles' cards, a card holds each documented variant, and the filters ask for one variant that has every choice.
+ */
+const AFOIDELI_LCAT_BY_MODEL = array( 'shading' );
+
+/** The most variants such a card holds, and so the most it is filtered by. */
+const AFOIDELI_LCAT_VARIANTS = 96;
+
 /** The most colours the card of such a collection holds: all of the longest range by far, bounded all the same. */
 const AFOIDELI_LCAT_MIXES = 96;
 
@@ -83,6 +92,7 @@ function afoideli_lcat_prepare( $source, string $family ): array {
 	foreach ( $source->records( 'brand' ) as $uid => $record ) {
 		$context['brands'][ $uid ] = is_string( $record['name'] ?? null ) && '' !== $record['name'] ? $record['name'] : (string) $uid;
 	}
+	$modelled = array();
 	foreach ( $source->records( 'collection' ) as $uid => $record ) {
 		$context['collections'][ $uid ] = array(
 			'name'     => (string) ( $record['name'] ?? '' ),
@@ -90,13 +100,20 @@ function afoideli_lcat_prepare( $source, string $family ): array {
 			'sub'      => $record['sub'] ?? null,
 			'products' => array(),
 			'uses'     => array(),
+			'models'   => array(),
 		);
+		if ( array() !== array_intersect( afoideli_listing_categories( $record ), AFOIDELI_LCAT_BY_MODEL ) ) {
+			$modelled[ $uid ] = true;
+		}
 	}
 	foreach ( $source->records( 'product' ) as $uid => $record ) {
 		$set = is_string( $record['collection'] ?? null ) ? $record['collection'] : '';
 		foreach ( $source->langs() as $lang ) {
 			if ( isset( $context['collections'][ $set ] ) && $source->published( 'product', (string) $uid, $lang ) ) {
 				$context['collections'][ $set ]['products'][ $lang ] = ( $context['collections'][ $set ]['products'][ $lang ] ?? 0 ) + 1;
+				if ( isset( $modelled[ $set ] ) ) {
+					$context['collections'][ $set ]['models'][ $lang ][] = afoideli_lcat_model( $record, $lang );
+				}
 				if ( ( $record['category'] ?? $context['collections'][ $set ]['category'] ) === $context['collections'][ $set ]['category'] ) {
 					foreach ( afoideli_lcat_uses( $record, null ) as $use ) {
 						$context['collections'][ $set ]['uses'][ $lang ][ $use ] = true;
@@ -106,6 +123,83 @@ function afoideli_lcat_prepare( $source, string $family ): array {
 		}
 	}
 	return $context;
+}
+
+/**
+ * A module as its collection's card holds it (D-228): its name and each variant the record documents, one finish in one
+ * size with the code printed for the two. A finish the maker does not offer is left out; so is one with no code in a row
+ * that has codes. Where no row is printed the size is the key facts' own. The picture is the finish's in this product's
+ * gallery: two modules may share a swatch, never a photograph.
+ *
+ * @param array  $record A product.
+ * @param string $lang   "el" or "en".
+ * @return array{order: int|float|null, name: string, id: string, variants: array}
+ */
+function afoideli_lcat_model( array $record, string $lang ): array {
+	$facts = afoideli_listing_facts( $record );
+	$rows  = array_values( array_filter( is_array( $record['formats'] ?? null ) ? $record['formats'] : array(), 'is_array' ) );
+	$rows  = array() !== $rows ? $rows : array( array( 'format' => $facts['nominal size'] ?? $facts['size'] ?? '' ) );
+	$found = array();
+	foreach ( $rows as $row ) {
+		$codes = array_filter( is_array( $row['codes'] ?? null ) ? $row['codes'] : array(), static fn( $code ) => is_string( $code ) && '' !== $code );
+		$size  = afoideli_listing_module( afoideli_listing_text( $row['format'] ?? '', $lang ), $lang );
+		foreach ( is_array( $record['finishes'] ?? null ) ? $record['finishes'] : array() as $finish ) {
+			if ( ! is_array( $finish ) || ! is_string( $finish['id'] ?? null ) || 'unavailable' === ( $finish['status'] ?? '' ) || true === ( $finish['separate'] ?? null ) ) {
+				continue;
+			}
+			$code = (string) ( $codes[ $finish['id'] ] ?? '' );
+			if ( array() !== $codes && '' === $code ) {
+				continue;
+			}
+			$photo   = is_int( $finish['image'] ?? null ) ? ( $record['gallery'][ $finish['image'] ] ?? null ) : null;
+			$found[] = array(
+				'model'   => afoideli_listing_text( $record['name'] ?? '', $lang ),
+				'colour'  => array( trim( (string) preg_replace( '/[^\p{L}\p{N}]+/u', '-', afoideli_listing_value_key( afoideli_listing_text( $finish['name'] ?? '', 'en' ) ) ), '-' ), afoideli_listing_text( $finish['name'] ?? '', $lang ) ),
+				'size'    => $size,
+				'code'    => $code,
+				'query'   => '' !== $code ? 'cod=' . rawurlencode( $code ) : 'dec=' . rawurlencode( (string) $record['id'] ) . '&fin=' . rawurlencode( $finish['id'] ),
+				'picture' => is_array( $photo ) && 'cleared' === ( $photo['rights'] ?? '' ) ? afoideli_listing_picture( array( 'media' => array( 'card' => $photo ) ), $lang ) : null,
+			);
+		}
+	}
+	return array(
+		'order'    => is_int( $record['order'] ?? null ) || is_float( $record['order'] ?? null ) ? $record['order'] : null,
+		'name'     => afoideli_listing_text( $record['name'] ?? '', $lang ),
+		'id'       => (string) $record['id'],
+		'variants' => $found,
+	);
+}
+
+/**
+ * The variants of a card in its models' order, bounded.
+ *
+ * @param array  $models afoideli_lcat_model() of each product.
+ * @param string $lang   "el" or "en".
+ * @return array
+ */
+function afoideli_lcat_variants( array $models, string $lang ): array {
+	usort(
+		$models,
+		static fn( $a, $b ) => ( ( null === $a['order'] ) <=> ( null === $b['order'] ) ) ?: ( $a['order'] <=> $b['order'] ) ?: afoideli_listing_compare( $a['name'], $b['name'], $lang ) ?: strcmp( $a['id'], $b['id'] )
+	);
+	return array_slice( array_merge( array(), ...array_column( $models, 'variants' ) ), 0, AFOIDELI_LCAT_VARIANTS );
+}
+
+/**
+ * The first variant of a card that has one of the colours and one of the sizes asked for: the one that made the filter
+ * keep the card, so that the card opens on it. The first of all where nothing is asked; null where none matches.
+ *
+ * @param array    $variants Of the card.
+ * @param string[] $colours  Colour keys, or none.
+ * @param string[] $sizes    Size keys, or none.
+ */
+function afoideli_lcat_match( array $variants, array $colours, array $sizes ): ?array {
+	foreach ( $variants as $variant ) {
+		if ( ( array() === $colours || in_array( $variant['colour'][0], $colours, true ) ) && ( array() === $sizes || in_array( $variant['size'][0] ?? '', $sizes, true ) ) ) {
+			return $variant;
+		}
+	}
+	return null;
 }
 
 /**
@@ -486,11 +580,14 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 	$order    = is_int( $record['order'] ?? null ) || is_float( $record['order'] ?? null ) ? $record['order'] : null;
 
 	if ( 'collection' === $kind ) {
-		$category = (string) ( $record['category'] ?? '' );
-		if ( ! in_array( $category, AFOIDELI_LCAT_CATEGORIES, true ) ) {
+		$places = array_values( array_intersect( afoideli_listing_categories( $record ), AFOIDELI_LCAT_CATEGORIES ) );
+		if ( array() === $places ) {
 			return null;
 		}
-		$picture = afoideli_listing_room_picture( $record, $lang );
+		// Of a collection filed elsewhere this is the category that lists it too (D-228).
+		$category = $places[0];
+		$by_model = in_array( $category, AFOIDELI_LCAT_BY_MODEL, true );
+		$picture  = $by_model ? afoideli_listing_picture( $record, $lang ) : afoideli_listing_room_picture( $record, $lang );
 		$colours = array();
 		$tones   = 0;
 		$by_mix  = in_array( $category, AFOIDELI_LCAT_BY_MIX, true );
@@ -532,6 +629,21 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 			$more['sub']   = is_string( $record['sub'] ?? null ) ? $record['sub'] : '';
 			$more['shows'] = afoideli_lcat_named( $record['media']['card']['caption'] ?? null, $colours, $lang );
 		}
+		$rows = array();
+		if ( $by_model ) {
+			$more['filed']    = (string) ( $record['category'] ?? '' );
+			$more['profile']  = isset( $context['brands'][ $brand_id ] );
+			$more['variants'] = afoideli_lcat_variants( $context['collections'][ $record['id'] ]['models'][ $lang ] ?? array(), $lang );
+			foreach ( $more['variants'] as $variant ) {
+				// A choice's sample is its key, the same in both languages: the page's address says it (?size=6x20x10).
+				$rows[] = array_map(
+					static fn( $pair ) => array( array( $pair[0], $pair[1], $pair[0] ) ),
+					array_filter( array( 'colour' => $variant['colour'], 'size' => $variant['size'] ) )
+				);
+			}
+		}
+		// Its own sub-categories are its own category's: elsewhere it stands on the category's page alone.
+		$subs = $category === ( $record['category'] ?? '' ) ? afoideli_lcat_subs( $category, $uses ) : array();
 		return array(
 			'card'   => $more + array(
 				'id'       => $record['id'],
@@ -546,9 +658,9 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 				'tones'    => $tones,
 			),
 			'set'    => $record['id'],
-			'subs'   => afoideli_lcat_subs( $category, $uses ),
+			'subs'   => array_values( array_unique( array_merge( $subs, $places ) ) ),
 			'search' => array( afoideli_listing_plain_key( $brand['name'] . ' ' . $name ) ),
-			'rows'   => array(),
+			'rows'   => $rows,
 			'sort'   => array(
 				'order'    => $order,
 				'name'     => $name,
@@ -666,7 +778,7 @@ function afoideli_lcat_rank( array $members, string $lang ): array {
 return array(
 	'family'    => 'catalogue-category',
 	'category'  => 'all',
-	'version'   => 5,
+	'version'   => 6,
 	'page_type' => 'list',
 	'kinds'     => array(
 		'collection' => 'collection',
@@ -698,11 +810,30 @@ return array(
 				'en' => 'Maker',
 			),
 		),
+		// What a collection of modules is filtered by (D-228): each row is one documented variant.
+		'colour' => array(
+			'id'         => 4,
+			'order'      => 'text',
+			'count_kind' => 'collection',
+			'label'      => array(
+				'el' => 'Χρώμα',
+				'en' => 'Colour',
+			),
+		),
+		'size'   => array(
+			'id'         => 5,
+			'order'      => 'text',
+			'count_kind' => 'collection',
+			'label'      => array(
+				'el' => 'Διαστάσεις',
+				'en' => 'Dimensions',
+			),
+		),
 	),
 	'reads'     => array(
 		'brand'      => array( 'name' ),
-		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'summary', 'media.card', 'media.hero', 'colours[].id', 'colours[].name', 'colours[].note', 'colours[].swatch', 'colours[].status', 'colours[].desc', 'coverColours', 'lead', 'technical', 'formats', 'formatLegend', 'grades', 'keyFacts' ),
-		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'order', 'imageMode', 'media.card', 'subs', 'gallery' ),
+		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'alsoIn', 'order', 'summary', 'media.card', 'media.hero', 'colours[].id', 'colours[].name', 'colours[].note', 'colours[].swatch', 'colours[].status', 'colours[].desc', 'coverColours', 'lead', 'technical', 'formats', 'formatLegend', 'grades', 'keyFacts' ),
+		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'order', 'imageMode', 'media.card', 'subs', 'gallery', 'finishes[].id', 'finishes[].name', 'finishes[].status', 'finishes[].separate', 'finishes[].image', 'formats[].format', 'formats[].codes', 'keyFacts[].label', 'keyFacts[].value' ),
 	),
 	'prepare'   => 'afoideli_lcat_prepare',
 	'project'   => 'afoideli_lcat_project',

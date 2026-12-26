@@ -1,4 +1,4 @@
-> Made on 25 December 2026 from the records of commit a3a4fd9 and uncommitted changes by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 26 December 2026 from the records of commit 7d87c65 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Listings
 
@@ -16,6 +16,7 @@ What each category page's cards and filters read of its records (`listing.reads`
 | `media.hero` | 0 |  |
 | `keyFacts[].label` | 0 |  |
 | `keyFacts[].value` | 0 |  |
+| `alsoIn` | 0 |  |
 
 ## brands (all)
 
@@ -27,6 +28,7 @@ What each category page's cards and filters read of its records (`listing.reads`
 | `name` | 0 |  |
 | `media.hero` | 0 |  |
 | `media.card` | 0 |  |
+| `alsoIn` | 0 |  |
 
 ### Products: 0
 
@@ -56,6 +58,7 @@ What each category page's cards and filters read of its records (`listing.reads`
 | `formatLegend` | 0 |  |
 | `grades` | 0 |  |
 | `keyFacts` | 0 |  |
+| `alsoIn` | 0 |  |
 
 ### Products: 0
 
@@ -66,6 +69,12 @@ What each category page's cards and filters read of its records (`listing.reads`
 | `type` | 0 |  |
 | `media.card` | 0 |  |
 | `gallery` | 0 |  |
+| `finishes[].id` | 0 |  |
+| `finishes[].name` | 0 |  |
+| `formats[].format` | 0 |  |
+| `formats[].codes` | 0 |  |
+| `keyFacts[].label` | 0 |  |
+| `keyFacts[].value` | 0 |  |
 
 ## furniture-category (furniture)
 

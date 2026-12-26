@@ -373,3 +373,132 @@
     sync();
   }
 })();
+
+/*
+ * Collections chosen by model (D-228; views/catalogue-models.php). The views, the filters and the later cards are the
+ * page's own addresses: the server answers them, and this script takes the parts that changed. It holds no rule of the
+ * catalogue. Back and Forward ask for the address they return to.
+ */
+(() => {
+  "use strict";
+  const d = document, root = d.querySelector("main.sb");
+  if (!root) return;
+  const one = (selector, from = root) => from.querySelector(selector), all = (selector, from = root) => [...from.querySelectorAll(selector)];
+  const plain = event => !(event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey);
+  const place = one("#filters"), error = one(".td-error"), languages = ".fh-lang, .fb-footer-lang a";
+  const at = url => url.pathname + url.search;
+  let request = null, retry = null, shown = at(location);
+
+  async function load(address, apply, quiet = false) {
+    request?.abort();
+    const pending = request = new AbortController();
+    retry = () => load(address, apply, quiet);
+    error.hidden = true;
+    if (!quiet) root.setAttribute("aria-busy", "true");
+    try {
+      const response = await fetch(address, { signal: pending.signal, credentials: "same-origin" });
+      if (!response.ok) throw Error(String(response.status));
+      const page = new DOMParser().parseFromString(await response.text(), "text/html");
+      if (!one("#results", page)) throw Error("not this page");
+      if (pending === request) apply(page);
+    } catch {
+      if (!pending.signal.aborted) error.hidden = false;
+    } finally {
+      if (pending === request) { root.removeAttribute("aria-busy"); request = null; }
+    }
+  }
+
+  /** The list, the tools and the language links of an answer; the filters close. */
+  function take(page) {
+    one("#results").replaceWith(one("#results", page));
+    one("#tools").replaceWith(one("#tools", page));
+    place.replaceChildren();
+    const others = all(languages, page);
+    all(languages, d).forEach((link, i) => { if (others[i]) link.href = others[i].href; });
+    one("a", error).href = one(".td-error a", page).href;
+    one("#announce").textContent = one("#totals").textContent;
+    all(".td-card").forEach(watch);
+  }
+  function go(address, focus) {
+    const url = new URL(address, location.href);
+    url.hash = "";
+    load(url, page => {
+      take(page);
+      shown = at(url);
+      if (at(url) !== at(location)) history.pushState({}, "", url);
+      focus?.()?.focus({ preventScroll: true });
+    });
+  }
+  addEventListener("popstate", () => {
+    if (at(location) === shown) return;
+    const url = new URL(location.href);
+    load(url, page => { take(page); shown = at(url); });
+  });
+
+  // ---- The filters, in place.
+  const close = () => {
+    request?.abort();
+    place.replaceChildren();
+    one(".tl-filter").setAttribute("aria-expanded", "false");
+    one(".tl-filter").focus({ preventScroll: true });
+  };
+  const addressOf = form => {
+    const url = new URL(form.action);
+    url.search = new URLSearchParams(new FormData(form));
+    return url;
+  };
+  root.addEventListener("change", event => {
+    const form = event.target.closest(".tl-panel");
+    if (!form) return;
+    load(addressOf(form), page => { one("output", form).textContent = "(" + parseInt(one("#totals", page).textContent, 10) + ")"; }, true);
+  });
+  root.addEventListener("submit", event => {
+    event.preventDefault();
+    go(addressOf(event.target), () => one(".tl-filter"));
+  });
+  root.addEventListener("keydown", event => {
+    if (event.key === "Escape" && place.childElementCount) { event.preventDefault(); close(); }
+  });
+  root.addEventListener("click", event => {
+    const link = event.target.closest?.("a");
+    if (!link || !plain(event)) return;
+    if (link.matches(".tl-filter")) {
+      event.preventDefault();
+      if (place.childElementCount) { close(); return; }
+      load(link.dataset.open.split("#")[0], page => {
+        place.replaceChildren(...one("#filters", page).childNodes);
+        one(".tl-filter").setAttribute("aria-expanded", "true");
+      });
+    } else if (link.matches("[data-reset], [data-swap]")) {
+      event.preventDefault();
+      const { view } = link.dataset;
+      go(link.href, () => one(view ? `[data-view="${view}"]` : ".tl-filter"));
+    } else if (link.closest(".td-page")) {
+      event.preventDefault();
+      load(link.href, page => {
+        const cards = all("#collections article", page);
+        one(".td-grid").append(...cards);
+        one(".td-page").replaceWith(one(".td-page", page));
+        cards.forEach(watch);
+        cards[0]?.querySelector("h3 a").focus({ preventScroll: true });
+      });
+    } else if (link.closest(".td-error") && retry) {
+      event.preventDefault();
+      retry();
+    }
+  });
+
+  // ---- A picture that cannot be loaded says so in its place.
+  function watch(card) {
+    const img = one(".td-picture img", card);
+    if (!img) return;
+    img.onerror = () => {
+      if (img.hasAttribute("srcset")) { img.removeAttribute("srcset"); img.removeAttribute("sizes"); return; }
+      img.hidden = true;
+      img.parentElement.classList.add("ad-media--empty");
+      one(".ad-media__msg", card).hidden = false;
+    };
+    if (img.complete && !img.naturalWidth && img.getAttribute("src") && img.loading !== "lazy") img.onerror();
+  }
+  all(".td-card").forEach(watch);
+})();

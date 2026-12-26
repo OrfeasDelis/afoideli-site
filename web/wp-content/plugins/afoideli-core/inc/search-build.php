@@ -129,7 +129,9 @@ final class Afoideli_Search_Builder {
 			);
 			foreach ( $langs as $lang ) {
 				if ( $this->source->published( 'collection', $uid, $lang ) && is_string( $collection['category'] ?? null ) ) {
-					$categories_of[ (string) ( $collection['brand'] ?? '' ) ][ $lang ][ $collection['category'] ] = true;
+					foreach ( afoideli_listing_categories( $collection ) as $place ) {
+						$categories_of[ (string) ( $collection['brand'] ?? '' ) ][ $lang ][ $place ] = true;
+					}
 				}
 			}
 		}
