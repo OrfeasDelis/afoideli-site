@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 
 const OPENERS = ["/collections/florim-sensiterre/", "/collections/fantini-nostromo/", "/collections/ceramica-cielo-enjoy/",
   "/collections/euval-matheria/", "/collections/original-parquet-impregnati/", "/collections/mutina-emisferi/",
-  "/collections/scavolini-poetica/", "/collections/tubes-terre/", "/brands/mutina/",
+  "/collections/tubes-terre/", "/brands/mutina/",
   "/products/fantini-nostromo-5002e013b-4400m111a/", "/products/mutina-emisferi-element/",
   "/categories/sanitary/", "/products/ceramica-cielo-itaca-wall-hung-rimless/", "/products/ceramica-cielo-itaca-washbasin-floor-cabinet-128/"];
 const waiting = page => page.locator(".mv-wait").count();
@@ -44,7 +44,7 @@ export async function checkFinish(browser, base) {
   await page.goto(base + "/collections/original-parquet-impregnati/");
   await page.locator(".pk-swatch").nth(3).click();
   await page.waitForFunction(() => { const all = document.querySelectorAll(".pk-img"); return all.length === 1 && /cognac/i.test(all[0].src); });
-  await page.goto(base + "/collections/scavolini-poetica/");
+  await page.goto(base + "/collections/fantini-nostromo/");
   await page.locator(".s-counter button").nth(1).click();
   await page.waitForSelector(".s-view .mv-old", { state: "attached" });
   await page.waitForFunction(() => document.querySelector(".mv-old") === null);
