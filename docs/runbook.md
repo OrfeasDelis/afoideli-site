@@ -78,7 +78,8 @@ products, for `/categories/sanitary/` and its sub-categories' pages and for the 
 `scavolini-poetica` (kitchens, with its compositions) and `tubes-terre` (radiators). Any of
 them opens by typing its address in the bar at the bottom of the preview; add `/en` in front for English. Pages of
 collections that were not imported fall back to the theme's pack or to "Not found". Nothing is saved: closing the tab
-ends it. The pictures come from the picture store, so it needs the internet. It works only while this repository is
+ends it. The pictures come from the picture store, so it needs the internet. The sixteen kitchen pictures of D-230, which the store
+lacks until they are uploaded, come from the design's folders (`tests/preview/`). It works only while this repository is
 public.
 
 Every pull request gets one comment with its own preview link, made by `.github/workflows/preview.yml`. The link holds

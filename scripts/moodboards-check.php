@@ -15,6 +15,8 @@ if ( 'cli' !== PHP_SAPI ) {
 define( 'ABSPATH', __DIR__ . '/' );
 $root = dirname( __DIR__ );
 require $root . '/web/wp-content/plugins/afoideli-core/inc/search/text.php';
+require $root . '/web/wp-content/plugins/afoideli-core/inc/listing/values.php';
+require $root . '/web/wp-content/plugins/afoideli-core/inc/kitchens.php';
 require $root . '/web/wp-content/plugins/afoideli-core/inc/moodboards/derive.php';
 
 $opts  = array();

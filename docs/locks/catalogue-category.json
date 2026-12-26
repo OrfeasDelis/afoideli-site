@@ -2,9 +2,9 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 11,
+  "version": 12,
   "lockedOn": "2026-12-22",
-  "decision": "D-228",
+  "decision": "D-230",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -119,14 +119,15 @@
         "formats[].format",
         "formats[].codes",
         "keyFacts[].label",
-        "keyFacts[].value"
+        "keyFacts[].value",
+        "kitchen.palette"
       ]
     }
   },
   "pins": {
     "docs/locks/catalogue-category.md": "7d6e3b341f4218ec191bb273f4b2b9a0102cdb36539a43e2236e111bf9313235",
     "docs/design/pages/CATALOGUE_CATEGORY.md": "53a70957b7d1bc4c020d028f1a5f7617921d9960a5f90928993dd34f3a2c58db",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "8a079f6ae1cda91f066176ad02850335a22d3b3768c3e142eee1c78b02b26bc3",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "bbaac53e150ca69a36fc7048aca74efc483fe3e2d1b0214df650c2aaab45e4d5",
     "web/wp-content/themes/afoideli/inc/catalogue-category.php": "e9ea15d4971260bf8d11ea2addca1e19196dbe5efdbaef38fe8339645124e006",
     "web/wp-content/themes/afoideli/inc/catalogue-models.php": "dee66a67588e3198714b8107667740cb96cf2a18dbd39619cdb160bf673e90fc",
     "web/wp-content/themes/afoideli/inc/catalogue-views.php": "0a7513ee8bef69c211a3bd700b7e0666c1d23148a95858b99ab1587aa98f6fe5",
@@ -209,6 +210,12 @@
       "date": "2026-12-26",
       "decision": "D-228",
       "note": "Sunbreaks as one grid of collections by model and finish; a collection listed in a second category"
+    },
+    {
+      "version": 12,
+      "date": "2026-12-26",
+      "decision": "D-230",
+      "note": "a kitchen's card carries its layout and finishes, never the maker's number"
     }
   ]
 }

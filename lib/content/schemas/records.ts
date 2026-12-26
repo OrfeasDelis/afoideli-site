@@ -138,6 +138,54 @@ export const DoorDetail = z.strictObject({
     .refine((list) => new Set(list).size === list.length, { error: "lists each colour once" }),
   text: Localized.optional(),
   image: ImageRef.optional(),
+  /** The short name the pages print under its close-up (D-230), where the maker's own is longer: «Ριγέ σατινέ γυαλί». */
+  label: Localized.optional(),
+});
+
+/**
+ * What Afoi Deli writes of a kitchen model (D-230): `lead`, its paragraph on the Kitchens page, and `intro`, the one under
+ * its name on its own page; `image`, the room beside the lead, and `detail`, the `doorDetails` close-up laid over it. The
+ * maker's own summary, introduction and door words stay in their fields.
+ */
+export const KitchenModel = z.strictObject({
+  lead: Localized,
+  intro: Localized,
+  image: ImageRef.optional(),
+  detail: LocalId.optional(),
+});
+
+/** The parts of a kitchen a point of its photograph may name (D-230). */
+export const KITCHEN_PARTS = ["door", "doors", "worktop", "breakfast"] as const;
+
+/** A position on a photograph, in hundredths of its width or height. */
+const Percent = z.number().min(0).max(100);
+
+/**
+ * How one kitchen of a model is told from the others (D-230): its two finishes, as its legend prints them, and the points
+ * of its photograph. `points.image` is the exact file they were placed on, the record's `media.card`: they are not shown
+ * on any other. A point names a part and its material, a name of the legend or a close-up of the collection
+ * (`{ door: id }`, printed by its label); integrity rule 2 holds each against the record's own facts. `portrait` is an
+ * upright view for a narrow screen, `detail` a closer one.
+ */
+export const KitchenVariation = z.strictObject({
+  palette: z.tuple([NonEmpty, NonEmpty]),
+  points: z
+    .strictObject({
+      image: z.string().startsWith("/media/"),
+      at: z
+        .array(
+          z.strictObject({
+            x: Percent,
+            y: Percent,
+            part: z.enum(KITCHEN_PARTS),
+            materials: z.array(z.union([NonEmpty, z.strictObject({ door: LocalId })])).min(1),
+          }),
+        )
+        .min(1),
+    })
+    .optional(),
+  portrait: ImageRef.optional(),
+  detail: ImageRef.optional(),
 });
 
 /**
@@ -267,6 +315,8 @@ export const CollectionSchema = z.strictObject({
   doorDetails: z.array(DoorDetail).min(1, { error: "holds at least one door, or is left out" }).optional(),
   /** A kitchen collection's example cabinets (D-197); left out where none is read. */
   moduleExamples: ModuleExamples.optional(),
+  /** A kitchen collection's words and room by Afoi Deli (D-230). */
+  kitchen: KitchenModel.optional(),
   /** Shading collections (D-194): the setting of each module's colour, the pattern, the maker's packing table as printed. */
   finishSettings: z.array(FinishSetting).min(1, { error: "names at least one setting, or is left out" }).optional(),
   patterns: PatternStudy.optional(),
@@ -370,6 +420,8 @@ export const ProductSchema = z.strictObject({
     .min(1, { error: "names at least one door, or is left out" })
     .refine((list) => new Set(list).size === list.length, { error: "names each door once" })
     .optional(),
+  /** A kitchen's two finishes and the points of its photograph (D-230). */
+  kitchen: KitchenVariation.optional(),
 });
 
 /** A showroom: its address, phones, email, hours and map link, and its page's copy and media. */

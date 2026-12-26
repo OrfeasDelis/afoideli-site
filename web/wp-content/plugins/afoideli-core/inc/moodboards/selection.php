@@ -132,7 +132,7 @@ function afoideli_moodboards_resolve( string $lang, string $pid, ?string $fid, ?
 	}
 	$surface = in_array( $category, AFOIDELI_MOODBOARDS_SURFACES, true );
 	$choice  = $stored;
-	$model   = (string) ( $product['name'] ?? $pid );
+	$model   = afoideli_public_product_name( array( 'name' => $product['name'] ?? $pid ) + $product, null, $lang );
 	if ( null !== $code ) {
 		// The article the page names: a code printed for this product and this finish.
 		$printed = false;
@@ -316,7 +316,7 @@ function afoideli_moodboards_selection( string $lang, string $product, string $c
 			'code'    => null,
 			'href'    => $prefix . '/products/' . (string) ( $record['slug'] ?? $product ) . '?' . implode( '&', array_map( static fn( $pair ) => $pair[0] . '=' . rawurlencode( $pair[1] ), $picked ) ),
 			'save'    => $product . '-' . implode( '-', array_map( static fn( $pair ) => $pair[1], $picked ) ),
-			'name'    => (string) ( $record['name'] ?? $product ),
+			'name'    => afoideli_public_product_name( array( 'name' => $record['name'] ?? $product ) + $record, null, $lang ),
 		);
 	}
 	return array_merge(
@@ -368,7 +368,7 @@ function afoideli_moodboards_page_ref( array $record, array $page, string $lang,
 		'code'    => null,
 		'href'    => ( 'en' === $lang ? '/en' : '' ) . '/products/' . (string) ( $record['slug'] ?? $pid ) . '?' . $page['query'],
 		'save'    => $page['save'],
-		'name'    => (string) ( $record['name'] ?? $pid ),
+		'name'    => afoideli_public_product_name( array( 'name' => $record['name'] ?? $pid ) + $record, null, $lang ),
 	);
 }
 

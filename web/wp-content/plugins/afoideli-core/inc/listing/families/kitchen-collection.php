@@ -1,19 +1,18 @@
 <?php
 /**
- * The listing mapping of the kitchen collection page (docs/locks/kitchen-collection.md,
- * docs/design/pages/KITCHEN_COLLECTION.md): what the import prepares so that a kitchen collection's page reads its
- * compositions as a bounded slice of the listing tables and never their records (D-103, D-196).
+ * The listing mapping of the kitchens (docs/locks/kitchen-collection.md, docs/design/pages/KITCHEN_COLLECTION.md): what the
+ * import prepares so that a kitchen's pages read their variations as a bounded slice of the listing tables and never their
+ * records (D-103, D-196, D-230).
  *
- * Each kitchen collection is a page of this family, `sub` being the collection's id; its compositions (the collection's
- * products) are the page's cards, in the order of their layout (island, linear, corner, U-shaped, then any other) and
- * then of their names. A card holds what the page prints of the composition: its name, its layout, its photograph, the
- * doors and the worktop its maker's legend names (its key facts «Door material» and «Worktop», as printed), the rest of
- * its legend for the disclosure, and the collection's colours its `doors` name, which tie it to the page's door
- * close-ups (D-197). The layout is read from the maker's caption, the product's `type` («Composition with island»,
- * «Linear composition», «Corner composition», «U-shaped composition»), never from a picture.
+ * Each kitchen collection is a page of this family, `sub` being the collection's id: its variations (the collection's
+ * products) are the page's cards, in the order the maker numbers them. The page of every kitchen (`sub` empty) is what
+ * the Kitchens category reads: each model as one card, and every variation after its model's.
  *
- * The page filters its cards in the browser among those its first HTML holds (at most one batch); the mapping offers
- * no filter group of its own.
+ * A variation's card holds its model's name, its layout and its two finishes (inc/kitchens.php), never the maker's number,
+ * its photograph, and the upright and the closer view where the record has one. A model's card holds its maker, Afoi
+ * Deli's paragraph, its room, the close-up laid over it, and how many variations it has of each layout.
+ *
+ * The one filter group is the layout, read from the maker's caption (`type`), never from a picture.
  *
  * Pure functions on a record's JSON: tests/php/kitchen-collection.test.php runs them without WordPress. No record is
  * named here.
@@ -23,96 +22,31 @@ if ( ! defined( 'ABSPATH' ) && ! defined( 'AFOIDELI_LISTING_TEST' ) ) {
 	exit;
 }
 
-/** The category this family's collections belong to: an id of content/taxonomy/categories.json. */
-const AFOIDELI_LKIT_CATEGORY = 'kitchens';
-
-/** The layouts, in the order the page shows them. */
-const AFOIDELI_LKIT_LAYOUTS = array( 'island', 'linear', 'corner', 'u' );
-
-/** The key facts the card shows at once, by their English label: the doors and the worktop. */
-const AFOIDELI_LKIT_DOORS = 'door material';
-const AFOIDELI_LKIT_TOP   = 'worktop';
-
 /**
- * A composition's layout, read from the maker's caption as the record's English `type` prints it; "" for none of the
- * four.
+ * A picture as a card holds it, or null where the record gives none.
  *
- * @param array $record A product record.
- * @return string
+ * @param mixed  $image An ImageRef.
+ * @param string $lang  "el" or "en".
  */
-function afoideli_lkit_layout( array $record ): string {
-	$type = strtolower( afoideli_listing_text( $record['type'] ?? '', 'en' ) );
-	if ( preg_match( '/\bisland\b/', $type ) ) {
-		return 'island';
-	}
-	if ( preg_match( '/\bu-shaped\b/', $type ) ) {
-		return 'u';
-	}
-	if ( preg_match( '/\bcorner\b/', $type ) ) {
-		return 'corner';
-	}
-	if ( preg_match( '/\blinear\b/', $type ) ) {
-		return 'linear';
-	}
-	return '';
+function afoideli_lkit_picture( $image, string $lang ): ?array {
+	$picture = is_array( $image ) ? afoideli_listing_picture( array( 'media' => array( 'card' => $image ) ), $lang ) : array( 'src' => '' );
+	return '' === $picture['src'] ? null : $picture;
 }
 
 /**
- * The legend of a composition as the card prints it: the doors and the worktop (each its key fact's value, as
- * printed), and every other key fact and feature as a row of the disclosure, a feature split at its first colon
- * («Οβάλ πάγκος πρωινού: πάχος 4 cm…»). A fact with no value is left out.
+ * The words under a close-up: its short name, else the maker's.
  *
- * @param array  $record A product record.
- * @param string $lang   "el" or "en".
- * @return array{doors: string, top: string, rows: array<int, array{0: string, 1: string}>}
+ * @param array  $door Of a collection's `doorDetails`.
+ * @param string $lang "el" or "en".
  */
-function afoideli_lkit_legend( array $record, string $lang ): array {
-	$out = array(
-		'doors' => '',
-		'top'   => '',
-		'rows'  => array(),
-	);
-	foreach ( is_array( $record['keyFacts'] ?? null ) ? $record['keyFacts'] : array() as $fact ) {
-		if ( ! is_array( $fact ) ) {
-			continue;
-		}
-		$label = trim( afoideli_listing_text( $fact['label'] ?? '', $lang ) );
-		$value = trim( afoideli_listing_text( $fact['value'] ?? '', $lang ) );
-		if ( '' === $value ) {
-			continue;
-		}
-		$key = strtolower( trim( afoideli_listing_text( $fact['label'] ?? '', 'en' ) ) );
-		if ( AFOIDELI_LKIT_DOORS === $key && '' === $out['doors'] ) {
-			$out['doors'] = $value;
-		} elseif ( AFOIDELI_LKIT_TOP === $key && '' === $out['top'] ) {
-			$out['top'] = $value;
-		} elseif ( '' !== $label ) {
-			$out['rows'][] = array( $label, $value );
-		}
-	}
-	foreach ( is_array( $record['features'] ?? null ) ? $record['features'] : array() as $feature ) {
-		$text = trim( afoideli_listing_text( $feature, $lang ) );
-		if ( '' === $text ) {
-			continue;
-		}
-		$cut = strpos( $text, ':' );
-		if ( false !== $cut && $cut > 0 && $cut < strlen( $text ) - 1 ) {
-			$head = trim( substr( $text, 0, $cut ) );
-			// The maker prints some headings in capitals («OVAL BREAKFAST BENCH»): the card writes them as a sentence.
-			if ( mb_strtoupper( $head, 'UTF-8' ) === $head ) {
-				$head = mb_strtoupper( mb_substr( $head, 0, 1, 'UTF-8' ), 'UTF-8' ) . mb_strtolower( mb_substr( $head, 1, null, 'UTF-8' ), 'UTF-8' );
-			}
-			$out['rows'][] = array( $head, trim( substr( $text, $cut + 1 ) ) );
-		} else {
-			$out['rows'][] = array( '', $text );
-		}
-	}
-	return $out;
+function afoideli_lkit_door( array $door, string $lang ): string {
+	$label = trim( afoideli_listing_text( $door['label'] ?? '', $lang ) );
+	return '' !== $label ? $label : trim( afoideli_listing_text( $door['name'] ?? '', $lang ) );
 }
 
 /**
- * What every projection needs of the whole catalogue, read once: the kitchen collections and the languages each is
- * published in.
+ * What every projection needs of the whole catalogue, read once: the makers' names; the kitchen collections, the
+ * languages each is published in and how many variations it has of each layout.
  *
  * @param object $source The builder's source: records(), published(), langs().
  * @param string $family The family.
@@ -121,10 +55,17 @@ function afoideli_lkit_legend( array $record, string $lang ): array {
 function afoideli_lkit_prepare( $source, string $family ): array {
 	$context = array(
 		'family'      => $family,
+		'brands'      => array(),
 		'collections' => array(),
 	);
+	foreach ( $source->records( 'brand' ) as $uid => $record ) {
+		$context['brands'][ (string) $uid ] = array(
+			'name' => (string) ( $record['name'] ?? $uid ),
+			'slug' => (string) ( $record['slug'] ?? $uid ),
+		);
+	}
 	foreach ( $source->records( 'collection' ) as $uid => $record ) {
-		if ( AFOIDELI_LKIT_CATEGORY !== ( $record['category'] ?? null ) || ! is_string( $record['slug'] ?? null ) || '' === $record['slug'] ) {
+		if ( AFOIDELI_KITCHENS !== ( $record['category'] ?? null ) || ! is_string( $record['slug'] ?? null ) || '' === $record['slug'] ) {
 			continue;
 		}
 		$on = array();
@@ -133,64 +74,128 @@ function afoideli_lkit_prepare( $source, string $family ): array {
 				$on[ $lang ] = true;
 			}
 		}
-		$context['collections'][ (string) $uid ] = array( 'on' => $on );
+		$context['collections'][ (string) $uid ] = array(
+			'on'      => $on,
+			'name'    => $record['name'] ?? '',
+			'order'   => is_int( $record['order'] ?? null ) || is_float( $record['order'] ?? null ) ? $record['order'] : PHP_INT_MAX,
+			'layouts' => array(),
+		);
+	}
+	foreach ( $source->records( 'product' ) as $uid => $record ) {
+		$set = is_string( $record['collection'] ?? null ) ? $record['collection'] : '';
+		if ( ! isset( $context['collections'][ $set ] ) ) {
+			continue;
+		}
+		$layout = afoideli_kitchen_layout( $record );
+		foreach ( $source->langs() as $lang ) {
+			if ( $source->published( 'product', (string) $uid, $lang ) ) {
+				$context['collections'][ $set ]['layouts'][ $lang ][ $layout ] = ( $context['collections'][ $set ]['layouts'][ $lang ][ $layout ] ?? 0 ) + 1;
+			}
+		}
 	}
 	return $context;
 }
 
 /**
- * A composition as a card of its collection's page, or null when the record is not one.
+ * A model as the Kitchens page shows it.
  *
- * @param string $kind    "product".
+ * @param array  $record  A kitchen collection.
+ * @param string $lang    "el" or "en".
+ * @param array  $context afoideli_lkit_prepare().
+ * @return array
+ */
+function afoideli_lkit_model( array $record, string $lang, array $context ): array {
+	$own    = is_array( $record['kitchen'] ?? null ) ? $record['kitchen'] : array();
+	$brand  = (string) ( $record['brand'] ?? '' );
+	$lead   = trim( afoideli_listing_text( $own['lead'] ?? '', $lang ) );
+	$detail = null;
+	foreach ( is_array( $record['doorDetails'] ?? null ) ? $record['doorDetails'] : array() as $door ) {
+		if ( is_array( $door ) && isset( $own['detail'] ) && $own['detail'] === ( $door['id'] ?? null ) ) {
+			$detail = afoideli_lkit_picture( $door['image'] ?? null, $lang );
+			if ( null !== $detail ) {
+				$detail['name'] = afoideli_lkit_door( $door, $lang );
+			}
+		}
+	}
+	return array(
+		'id'      => $record['id'],
+		'slug'    => $record['slug'],
+		'name'    => afoideli_listing_text( $record['name'] ?? '', $lang ),
+		'brand'   => array( 'id' => $brand ) + ( $context['brands'][ $brand ] ?? array(
+			'name' => $brand,
+			'slug' => $brand,
+		) ),
+		'lead'    => '' !== $lead ? $lead : trim( afoideli_listing_text( $record['summary'] ?? '', $lang ) ),
+		'picture' => afoideli_lkit_picture( $own['image'] ?? null, $lang ) ?? afoideli_lkit_picture( $record['media']['hero'] ?? null, $lang ) ?? afoideli_lkit_picture( $record['media']['card'] ?? null, $lang ),
+		'detail'  => $detail,
+		'layouts' => (object) ( $context['collections'][ $record['id'] ]['layouts'][ $lang ] ?? array() ),
+	);
+}
+
+/**
+ * A record as a card, or null when it is not one of the family.
+ *
+ * @param string $kind    "collection" or "product".
  * @param array  $record  The record.
  * @param string $lang    "el" or "en".
  * @param array  $context afoideli_lkit_prepare().
  * @return array|null
  */
 function afoideli_lkit_project( string $kind, array $record, string $lang, array $context ): ?array {
-	if ( 'product' !== $kind || ! is_string( $record['slug'] ?? null ) || '' === $record['slug'] || ! is_string( $record['id'] ?? null ) ) {
+	if ( ! is_string( $record['slug'] ?? null ) || '' === $record['slug'] || ! is_string( $record['id'] ?? null ) ) {
 		return null;
 	}
-	$set = is_string( $record['collection'] ?? null ) ? $record['collection'] : '';
-	if ( '' === $set || empty( $context['collections'][ $set ]['on'][ $lang ] ) ) {
+	$set    = 'collection' === $kind ? $record['id'] : ( is_string( $record['collection'] ?? null ) ? $record['collection'] : '' );
+	$parent = $context['collections'][ $set ] ?? null;
+	if ( null === $parent || empty( $parent['on'][ $lang ] ) ) {
 		return null;
 	}
-	$layout = afoideli_lkit_layout( $record );
-	$legend = afoideli_lkit_legend( $record, $lang );
-	$name   = (string) ( $record['name'] ?? '' );
-	$doors  = array();
-	foreach ( is_array( $record['doors'] ?? null ) ? $record['doors'] : array() as $door ) {
-		if ( is_string( $door ) && '' !== $door ) {
-			$doors[] = $door;
-		}
+	$sort = array(
+		'order' => $parent['order'],
+		'model' => afoideli_listing_text( $parent['name'], $lang ),
+		'set'   => $set,
+		// The maker's own name, for the order alone: it never leaves the tables.
+		'name'  => afoideli_listing_text( $record['name'] ?? '', $lang ),
+	);
+	if ( 'collection' === $kind ) {
+		return array(
+			'card'   => afoideli_lkit_model( $record, $lang, $context ),
+			'set'    => $set,
+			'subs'   => array(),
+			'search' => array(),
+			'rows'   => array(),
+			'sort'   => $sort,
+		);
 	}
+	if ( 'product' !== $kind ) {
+		return null;
+	}
+	$layout = afoideli_kitchen_layout( $record );
 	return array(
 		'card'   => array(
-			'id'      => $record['id'],
-			'slug'    => $record['slug'],
-			'name'    => $name,
-			'layout'  => $layout,
-			'type'    => trim( afoideli_listing_text( $record['type'] ?? '', $lang ) ),
-			'picture' => afoideli_listing_picture( $record, $lang ),
-			'doors'   => $legend['doors'],
-			'top'     => $legend['top'],
-			'rows'    => $legend['rows'],
-			'colours' => array_values( array_unique( $doors ) ),
+			'id'       => $record['id'],
+			'slug'     => $record['slug'],
+			'model'    => afoideli_kitchen_model( $record, $parent['name'], $lang ),
+			'maker'    => $context['brands'][ (string) ( $record['brand'] ?? '' ) ]['name'] ?? '',
+			'setting'  => afoideli_kitchen_setting( $record, $lang ),
+			'layout'   => $layout,
+			'type'     => afoideli_kitchen_layout_word( $record, $lang ),
+			'palette'  => afoideli_kitchen_palette( $record ),
+			'picture'  => afoideli_lkit_picture( $record['media']['card'] ?? null, $lang ),
+			'portrait' => afoideli_lkit_picture( $record['kitchen']['portrait'] ?? null, $lang ),
+			'detail'   => afoideli_lkit_picture( $record['kitchen']['detail'] ?? null, $lang ),
 		),
 		'set'    => $set,
 		'subs'   => array( $set ),
 		'search' => array(),
-		'rows'   => array(),
-		'sort'   => array(
-			'layout' => $layout,
-			'name'   => $name,
-		),
+		'rows'   => '' === $layout ? array() : array( array( 'layout' => array( array( $layout, AFOIDELI_KITCHEN_LAYOUTS[ $layout ][ $lang ] ) ) ) ),
+		'sort'   => $sort,
 	);
 }
 
 /**
- * The order of a page's compositions: by layout (AFOIDELI_LKIT_LAYOUTS, any other last), then by name as numbers read
- * («Poetica 4» before «Poetica 4.1» before «Poetica 5»), then by id.
+ * The order of a page's cards: the models in the catalogue's order, then by name; under each its variations by the
+ * maker's name as numbers read («3» before «3.1» before «4»), then by id.
  *
  * @param array  $members kind → uid → the `sort` of its projection.
  * @param string $lang    "el" or "en".
@@ -202,12 +207,14 @@ function afoideli_lkit_rank( array $members, string $lang ): array {
 		$ids = array_map( 'strval', array_keys( $sorts ) );
 		usort(
 			$ids,
-			static function ( $a, $b ) use ( $sorts ) {
-				$la = array_search( (string) ( $sorts[ $a ]['layout'] ?? '' ), AFOIDELI_LKIT_LAYOUTS, true );
-				$lb = array_search( (string) ( $sorts[ $b ]['layout'] ?? '' ), AFOIDELI_LKIT_LAYOUTS, true );
-				$la = false === $la ? count( AFOIDELI_LKIT_LAYOUTS ) : $la;
-				$lb = false === $lb ? count( AFOIDELI_LKIT_LAYOUTS ) : $lb;
-				return ( $la <=> $lb ) ?: strnatcasecmp( (string) ( $sorts[ $a ]['name'] ?? '' ), (string) ( $sorts[ $b ]['name'] ?? '' ) ) ?: strcmp( $a, $b );
+			static function ( $a, $b ) use ( $sorts, $lang ) {
+				$one = $sorts[ $a ];
+				$two = $sorts[ $b ];
+				return ( $one['order'] <=> $two['order'] )
+					?: afoideli_listing_compare( (string) $one['model'], (string) $two['model'], $lang )
+					?: strcmp( (string) $one['set'], (string) $two['set'] )
+					?: strnatcasecmp( (string) $one['name'], (string) $two['name'] )
+					?: strcmp( $a, $b );
 			}
 		);
 		$order[ $kind ] = $ids;
@@ -217,15 +224,29 @@ function afoideli_lkit_rank( array $members, string $lang ): array {
 
 return array(
 	'family'    => 'kitchen-collection',
-	'category'  => AFOIDELI_LKIT_CATEGORY,
-	'version'   => 1,
+	'category'  => AFOIDELI_KITCHENS,
+	'version'   => 2,
 	'page_type' => 'collection',
-	'kinds'     => array( 'product' => 'product' ),
-	'facets'    => array(),
+	'kinds'     => array(
+		'collection' => 'collection',
+		'product'    => 'product',
+	),
+	'facets'    => array(
+		'layout' => array(
+			'id'     => 1,
+			'order'  => 'given',
+			'values' => array_keys( AFOIDELI_KITCHEN_LAYOUTS ),
+			'label'  => array(
+				'el' => 'Διάταξη',
+				'en' => 'Layout',
+			),
+		),
+	),
 	// The record fields the mapping reads: `npm run locks:check` holds them against the schemas and the family's lock.
 	'reads'     => array(
-		'collection' => array( 'slug', 'category' ),
-		'product'    => array( 'id', 'slug', 'name', 'collection', 'type', 'media.card', 'keyFacts[].label', 'keyFacts[].value', 'features[]', 'doors[]' ),
+		'brand'      => array( 'name', 'slug' ),
+		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'order', 'summary', 'media.hero', 'media.card', 'kitchen.lead', 'kitchen.image', 'kitchen.detail', 'doorDetails[].id', 'doorDetails[].name', 'doorDetails[].label', 'doorDetails[].image' ),
+		'product'    => array( 'id', 'slug', 'name', 'brand', 'collection', 'type', 'media.card', 'kitchen.palette', 'kitchen.portrait', 'kitchen.detail' ),
 	),
 	'prepare'   => 'afoideli_lkit_prepare',
 	'project'   => 'afoideli_lkit_project',

@@ -155,11 +155,26 @@ export const HomeNavigationSchema = z.strictObject({
   pictures: z.record(LocalId, HomePicture),
 });
 
+const CssPosition = z.string().regex(/^[0-9.]+% [0-9.]+%$/, { error: "must be an object-position such as 42% 50%" });
+const KitchenPlan = z.strictObject({ product: NonEmpty, note: Localized });
+/**
+ * The Kitchens page (D-230): the photographs it opens on, in order, each a kitchen's own with the point its crop keeps on a
+ * wide and on an upright screen; for each layout the kitchen it is shown with and Afoi Deli's advice; and the invitation,
+ * with the kitchen whose closer view (`kitchen.detail`) stands beside it. Each id is a product of a kitchen collection
+ * (integrity rule 2). A kitchen not published is passed over, and another of its layout stands in.
+ */
+export const KitchensNavigationSchema = z.strictObject({
+  cover: z.array(z.strictObject({ product: NonEmpty, position: CssPosition.optional(), portraitPosition: CssPosition.optional() })).min(1).max(4),
+  layouts: z.strictObject({ island: KitchenPlan, linear: KitchenPlan, corner: KitchenPlan, u: KitchenPlan }),
+  invitation: z.strictObject({ label: Localized, title: Localized, text: Localized, product: NonEmpty.optional() }),
+});
+
 export const SiteNavigationSchema = z.strictObject({
   header: z.array(NavItem),
   footer: z.array(z.strictObject({ title: Localized, items: z.array(NavItem) })),
   frame: FrameNavigationSchema.optional(),
   home: HomeNavigationSchema.optional(),
+  kitchens: KitchensNavigationSchema.optional(),
 });
 
 /**

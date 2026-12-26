@@ -129,8 +129,8 @@
       "width": 1200,
       "height": 622,
       "alt": {
-        "el": "Poetica 4: γραμμική σύνθεση, ξύλινες πόρτες με πλαίσιο Iron Grey Ash και πορσελανάτο Diamond Cream",
-        "en": "Poetica 4: linear composition, Iron Grey Ash wooden frame doors and Diamond Cream porcelain stoneware"
+        "el": "Poetica: γραμμική σύνθεση, ξύλινες πόρτες με πλαίσιο Iron Grey Ash και πορσελανάτο Diamond Cream",
+        "en": "Poetica: linear composition, Iron Grey Ash wooden frame doors and Diamond Cream porcelain stoneware"
       },
       "caption": {
         "el": "Γραμμική σύνθεση, ξύλινες πόρτες με πλαίσιο Iron Grey Ash και πορσελανάτο Diamond Cream",
@@ -149,12 +149,12 @@
   ],
   "media": {
     "card": {
-      "src": "/media/scavolini/scavolini-poetica-4/daf59857-poetica-pag-48-49.webp",
-      "width": 1200,
-      "height": 622,
+      "src": "/media/scavolini/scavolini-poetica-4/room.webp",
+      "width": 2200,
+      "height": 1006,
       "alt": {
-        "el": "Poetica 4: γραμμική σύνθεση, ξύλινες πόρτες με πλαίσιο Iron Grey Ash και πορσελανάτο Diamond Cream",
-        "en": "Poetica 4: linear composition, Iron Grey Ash wooden frame doors and Diamond Cream porcelain stoneware"
+        "el": "Poetica · Γραμμική · Iron Grey Ash · Diamond Cream",
+        "en": "Poetica · Linear · Iron Grey Ash · Diamond Cream"
       },
       "rights": "cleared",
       "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
@@ -163,5 +163,40 @@
   "imageMode": "context",
   "doors": [
     "iron-grey-ash-scav-1030-anta-telaio-legno-sp-2-3-cm"
-  ]
+  ],
+  "kitchen": {
+    "palette": [
+      "Iron Grey Ash",
+      "Diamond Cream"
+    ],
+    "points": {
+      "image": "/media/scavolini/scavolini-poetica-4/room.webp",
+      "at": [
+        {
+          "x": 35,
+          "y": 34,
+          "part": "door",
+          "materials": [
+            "Diamond Cream"
+          ]
+        },
+        {
+          "x": 45,
+          "y": 63,
+          "part": "worktop",
+          "materials": [
+            "Diamond Cream"
+          ]
+        },
+        {
+          "x": 65,
+          "y": 74,
+          "part": "door",
+          "materials": [
+            "Iron Grey Ash"
+          ]
+        }
+      ]
+    }
+  }
 }

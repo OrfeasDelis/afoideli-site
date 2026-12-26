@@ -142,8 +142,8 @@
       "width": 1200,
       "height": 899,
       "alt": {
-        "el": "Poetica 6: σύνθεση με νησίδα, ξύλινες πόρτες με πλαίσιο Rice Ash και γυάλινες πόρτες Steel Stopsol",
-        "en": "Poetica 6: composition with island, Rice Ash wooden frame doors and Steel Stopsol glass doors"
+        "el": "Poetica: σύνθεση με νησίδα, ξύλινες πόρτες με πλαίσιο Rice Ash και γυάλινες πόρτες Steel Stopsol",
+        "en": "Poetica: composition with island, Rice Ash wooden frame doors and Steel Stopsol glass doors"
       },
       "caption": {
         "el": "Σύνθεση με νησίδα, ξύλινες πόρτες με πλαίσιο Rice Ash και γυάλινες πόρτες Steel Stopsol",
@@ -167,12 +167,12 @@
   ],
   "media": {
     "card": {
-      "src": "/media/scavolini/scavolini-poetica-6/0e5239bd-poetica-pag-72-73.webp",
-      "width": 1200,
-      "height": 899,
+      "src": "/media/scavolini/scavolini-poetica-6/room.webp",
+      "width": 2200,
+      "height": 1168,
       "alt": {
-        "el": "Poetica 6: σύνθεση με νησίδα, ξύλινες πόρτες με πλαίσιο Rice Ash και γυάλινες πόρτες Steel Stopsol",
-        "en": "Poetica 6: composition with island, Rice Ash wooden frame doors and Steel Stopsol glass doors"
+        "el": "Poetica · Με νησίδα · Steel Stopsol · Fusion White",
+        "en": "Poetica · Island · Steel Stopsol · Fusion White"
       },
       "rights": "cleared",
       "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
@@ -181,5 +181,40 @@
   "imageMode": "context",
   "doors": [
     "rice-ash-scav-1028-anta-telaio-legno-sp-2-3-cm"
-  ]
+  ],
+  "kitchen": {
+    "palette": [
+      "Steel Stopsol",
+      "Fusion White"
+    ],
+    "points": {
+      "image": "/media/scavolini/scavolini-poetica-6/room.webp",
+      "at": [
+        {
+          "x": 50,
+          "y": 72,
+          "part": "door",
+          "materials": [
+            "Steel Stopsol"
+          ]
+        },
+        {
+          "x": 69,
+          "y": 57,
+          "part": "worktop",
+          "materials": [
+            "Fusion White"
+          ]
+        },
+        {
+          "x": 83,
+          "y": 38,
+          "part": "door",
+          "materials": [
+            "Rice Ash"
+          ]
+        }
+      ]
+    }
+  }
 }
