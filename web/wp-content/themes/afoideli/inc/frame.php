@@ -27,7 +27,7 @@ function afoideli_frame_text( $text ) {
 }
 
 /**
- * A site path as the pack's address token, its fragment kept after it: "/contact#enquiry" becomes
+ * A site path as the pack's address token, its query and its fragment kept after it: "/contact#enquiry" becomes
  * "%%URL:/contact%%#enquiry", which afoideli_render() turns into the address.
  *
  * @param string $site_path A path of the site, as the prepared data holds it.
@@ -36,8 +36,8 @@ function afoideli_frame_text( $text ) {
 function afoideli_frame_href( $site_path ) {
 	$site_path = (string) $site_path;
 	$hash      = '';
-	$at        = strpos( $site_path, '#' );
-	if ( false !== $at ) {
+	$at        = strcspn( $site_path, '?#' );
+	if ( $at < strlen( $site_path ) ) {
 		$hash      = substr( $site_path, $at );
 		$site_path = substr( $site_path, 0, $at );
 	}
@@ -158,7 +158,8 @@ function afoideli_frame_menu_html( $lang, $data ) {
 			if ( array() !== $subs ) {
 				$rows .= '<details class="fm-sub"><summary aria-label="' . esc_attr( $w( 'tpl.tabs.defaultLabel' ) . ' · ' . (string) $category['label'] ) . '">' . afoideli_frame_icon( 'plus' ) . '</summary><ul>';
 				foreach ( $subs as $sub ) {
-					$rows .= '<li><a href="' . afoideli_frame_href( (string) $sub['href'] ) . '">' . afoideli_frame_text( (string) ( $sub['short'] ?? $sub['label'] ) ) . '</a></li>';
+					// A group that is a view of the category's page (D-229) says which, so that the page can mark its own.
+					$rows .= '<li><a href="' . afoideli_frame_href( (string) $sub['href'] ) . '"' . ( empty( $sub['line'] ) ? '' : ' data-line="' . esc_attr( (string) $sub['id'] ) . '"' ) . '>' . afoideli_frame_text( (string) ( $sub['short'] ?? $sub['label'] ) ) . '</a></li>';
 				}
 				$rows .= '</ul></details>';
 			}
