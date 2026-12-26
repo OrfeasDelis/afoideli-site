@@ -9,6 +9,10 @@ designed anew (D-040).
 production to that collection's page on the finish asked for, else the first. This sheet draws a tile product only where it has no published
 collection, and the products of the other categories as before. A saved item that holds a product's address is still named in a request.
 
+**Accessories say when a photograph is the model's (D-229).** On the sheet of a category browsed by use, a finish without a photograph shows the model's: the
+picture no finish names, else the card's. «Φωτογραφία μοντέλου» stands on it. Where that picture is another finish's own, the saved item has none. Every other
+product is as before.
+
 | Item | Entry |
 | --- | --- |
 | Pages | `/products/<slug>/` and `/en/products/<slug>/` |

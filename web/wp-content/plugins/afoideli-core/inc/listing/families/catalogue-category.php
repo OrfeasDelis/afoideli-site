@@ -859,7 +859,8 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 		}
 		$uses  = array_keys( ( $context['collections'][ $record['id'] ]['uses'][ $lang ] ?? array() ) + ( is_string( $record['sub'] ?? null ) && '' !== $record['sub'] ? array( $record['sub'] => true ) : array() ) );
 		$close = afoideli_listing_picture( $record, $lang );
-		$more  = array( 'close' => $close['src'] !== $picture['src'] ? $close : null, 'room' => null !== afoideli_lcat_room( $record, $lang ) );
+		// Where the card and the room are one photograph, a category browsed by use still cuts each as the record says (D-229).
+		$more  = array( 'close' => $close['src'] !== $picture['src'] || '' !== $close['src'] && isset( AFOIDELI_LCAT_LINES[ $category ] ) ? $close : null, 'room' => null !== afoideli_lcat_room( $record, $lang ) );
 		if ( in_array( $category, AFOIDELI_LCAT_BY_COLOUR, true ) ) {
 			$species          = afoideli_listing_facts( $record )['wood species'] ?? '';
 			$more['compare']  = afoideli_lcat_compare( $record, $colours, $lang );

@@ -99,8 +99,9 @@ $ac_scope = '<p class="td-totals ad-sr">' . esc_html( afoideli_family_series( af
 				<?php if ( 'collections' === $ac_now && 1 === $ac['number'] && '' === $ac['next'] ) : ?>
 				<div class="ac-on" id="products"><a data-swap data-view="products" href="<?php echo $ac_url( $ac['views']['products'] ); ?>"><?php echo esc_html( $ac_l['see'] ); ?> <?php echo $ac_icon( 'M3 12h18m-7-7 7 7-7 7' ); ?></a></div>
 				<?php endif; ?>
-				<div class="td-page"><?php if ( '' !== $ac['next'] ) : ?><a href="<?php echo $ac_url( $ac['next'] ); ?>"><?php echo esc_html( $ac_l[ 'products' === $ac_now ? 'more' : 'more_c' ] ); ?> <?php echo $ac_icon( 'M12 3v18m-7-7 7 7 7-7' ); ?></a><?php endif; ?>
-					<?php if ( $ac_state['total'] > $ac['batch'] ) : ?><span class="type-body-sm"><?php echo esc_html( ( $ac['offset'] + count( $ac['sets'] ) + count( $ac['pieces'] ) ) . ' ' . $ac_l['of'] . ' ' . $ac_state['total'] ); ?></span><?php endif; ?></div>
+				<?php if ( $ac_state['total'] > $ac['batch'] ) : ?><div class="td-page"><?php if ( '' !== $ac['next'] ) : ?><a href="<?php echo $ac_url( $ac['next'] ); ?>"><?php echo esc_html( $ac_l[ 'products' === $ac_now ? 'more' : 'more_c' ] ); ?> <?php echo $ac_icon( 'M12 3v18m-7-7 7 7 7-7' ); ?></a><?php endif; ?>
+					<span class="type-body-sm"><?php echo esc_html( ( $ac['offset'] + count( $ac['sets'] ) + count( $ac['pieces'] ) ) . ' ' . $ac_l['of'] . ' ' . $ac_state['total'] ); ?></span></div><?php endif; ?>
+
 			</section>
 		</div>
 	</section>

@@ -9,6 +9,33 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-229 · 2026-12-26 · Accessories are browsed as the tiles, by one list of groups, types and finishes
+
+**Decided by the owner**, by merging the design of #157 at 9ea0d4c and in his build brief of 26 December 2026: "fix accessories to share the same navigation and
+layout as tiles as well. Normalize categories and filters". Merging the pull request approves the build.
+
+It replaces, for accessories alone, D-216's page (collections and products together, one-choice lines of links) and its seven kinds.
+
+1. **`/categories/accessories/` is the tiles' page** (D-221): the opener, the line, the tools, the filters in place and the cards, with the tiles' script. It opens on the
+   collections; «Προϊόντα» is one tap away; a group or a filter opens the matching products. «Συλλογές» then shows the ranges that hold a match, or, where every match stands
+   alone, all of them.
+2. **One list** (`AFOIDELI_LCAT_LINES`, in the listing mapping) holds the seven groups and fourteen types in both languages. The menu's fold, the line, the filter and what
+   is marked come from it. Accessories keep one page: a group is a view of it (`?line=<key>`), never a sub-category of the taxonomy. The fourteen categories stay.
+3. **A product needs no collection.** Zucchetti's 19 have none: they stand in «Όλα» and in every group and filter they belong to.
+4. **Seventeen families of finishes** (`AFOIDELI_LCAT_FINISHES`): each part of a name between slashes, never its width. Four names have no family and stay choices on
+   their product. Counts are of products.
+5. **A finish chosen is an exact article**: its name, its own photograph by `gallery[finish.image]`, its code, `?cod=<article>#sheet`. Without a photograph of its own the
+   model's stands, with «Φωτογραφία μοντέλου», on the card and on the product's page.
+6. **Addresses say keys**, the same in both languages. The words of either language and D-216's (`?line=Paper holders`) are still understood.
+
+**Decided by the build, for the owner:**
+
+- The three opening photographs and their order are named in the theme as the lock's slots; the crops are the records'. A collection added later follows them.
+- A group of the line drops a finish, collection or maker that would leave it empty.
+- In the saved list, ZAF126 in PVD Brushed Chocolate has no picture: every photograph of that model is another finish's, and the list has no room to say so.
+- The import names a type no group knows («for editorial review»); it does not fail.
+- The tiles' script serves both pages. For the tiles nothing changes.
+
 ## D-228 · 2026-12-26 · Sunbreaks go straight to the collections, each by model and finish
 
 **Decided by the owner**, by merging the design of #154 at fe6dc21 and in his build brief of 26 December 2026: "Entering Sunbreaks must immediately show a

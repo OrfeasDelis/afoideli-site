@@ -349,7 +349,8 @@ function afoideli_frame_shell( $lang ) {
 							'label' => (string) $sub['label'],
 						);
 					},
-					(array) $categories[ $id ]['subs']
+					// The sub-categories with a page; a group that is a view of the category's page (D-229) is the menu's alone.
+					array_values( array_filter( (array) $categories[ $id ]['subs'], static fn( $sub ) => empty( $sub['line'] ) ) )
 				),
 			);
 		}

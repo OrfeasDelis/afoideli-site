@@ -23,12 +23,8 @@ const AFOIDELI_CATLINES_FACETS = array( 'kind', 'finish', 'set', 'maker' );
 /** The most choices of a group a page offers. */
 const AFOIDELI_CATLINES_OPTIONS = 60;
 
-/** The collections whose photograph opens the page, in the approved order, and how each is cut where its record does not say. The rest follow. */
-const AFOIDELI_CATLINES_ROOMS = array(
-	'decor-walther-crystal' => '45% 60%',
-	'decor-walther-stone'   => '50% 60%',
-	'decor-walther-brownie' => '30% 60%',
-);
+/** The collections whose photograph opens the page, in the approved order. The rest follow. */
+const AFOIDELI_CATLINES_ROOMS = array( 'decor-walther-crystal', 'decor-walther-stone', 'decor-walther-brownie' );
 
 /** How much of its frame a cut-out piece fills, and the most it is enlarged. */
 const AFOIDELI_CATLINES_FILL = array( .69, 2.5 );
@@ -374,11 +370,8 @@ function afoideli_catlines_dress( $cards, $families, $prefix ) {
  */
 function afoideli_catlines_opener( $sets, $prefix ) {
 	$deck  = afoideli_catviews_opener( array( 'lang' => '' === $prefix ? 'el' : 'en', 'sets' => array_values( array_filter( $sets, static fn( $set ) => ! empty( $set['room'] ) ) ) ) );
-	$order = array_flip( array_keys( AFOIDELI_CATLINES_ROOMS ) );
+	$order = array_flip( AFOIDELI_CATLINES_ROOMS );
 	usort( $deck, static fn( $a, $b ) => ( $order[ $a['id'] ] ?? PHP_INT_MAX ) <=> ( $order[ $b['id'] ] ?? PHP_INT_MAX ) );
-	foreach ( $deck as $at => $room ) {
-		$deck[ $at ]['at'] = '' !== $room['at'] ? $room['at'] : ( AFOIDELI_CATLINES_ROOMS[ $room['id'] ] ?? '' );
-	}
 	return $deck;
 }
 
@@ -520,7 +513,7 @@ function afoideli_catlines_model( $hit, $lang ) {
  */
 function afoideli_catlines_marked( $page, $line ) {
 	if ( is_array( $page ) && '' !== $line ) {
-		$page['pre'] = str_replace( ' data-line="' . $line . '"', ' data-line="' . $line . '" aria-current="page"', $page['pre'] );
+		$page['post'] = str_replace( ' data-line="' . $line . '"', ' data-line="' . $line . '" aria-current="page"', $page['post'] );
 	}
 	return $page;
 }
