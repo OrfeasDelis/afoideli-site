@@ -20,6 +20,9 @@ reached through plain links; part 4 says what loads when.
 - **Loading.** No record read. Only the drawn room has high priority. The pool of 12 changes by the day; a page cache may serve an older one, still valid.
 - **Shared sheet.** Part 1 of `tile-category.css` is also the other categories' (D-216).
 
+**Accessories run on this page's script (D-229).** `assets/js/tile-category.js` and the opener's draw serve them too: an opener that says `data-order` shows its rooms
+from the first, all in turn, and Back restores the one shown. No tile page says it, and none changes.
+
 | Item | Entry |
 | --- | --- |
 | Pages | `/categories/tiles/` and `/en/categories/tiles/`; `/categories/tiles/<look>/` and `/en/categories/tiles/<look>/` for each look of `content/taxonomy/categories.json` that holds a published collection in the language: 11 of the 12 looks on 15 December 2026 (Wallpaper holds none) |

@@ -145,6 +145,11 @@ the site (no record has one), Polylang Pro. A visitor who attached a special pie
 Safari, Firefox, a real phone, a screen reader, Polylang Pro, the production stage with approved records, the pictures
 on a real page from the live store, an automated accessibility scan, a child page with more than 96 colours.
 
+## Accessories (D-229)
+
+Safari, Firefox, a real phone, a finger's swipe (touch was simulated), a screen reader, Polylang Pro, a second page of collections (there are three), a product of
+several rows of `formats`, the production stage with approved records.
+
 ## Sunbreaks (D-228)
 
 Safari, Firefox, a real phone, a finger's swipe (touch was simulated), a screen reader, Polylang Pro, a second page of collections with real pictures.

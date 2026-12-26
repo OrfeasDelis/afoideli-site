@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-26, Athens time, on the branch `kitchens-3-variation`: **the kitchens' three pages are built from the design of #159**, from the owner's brief of the same day, in three pull requests that stand on one another: the model's page and what the three share (D-230), the Kitchens page (D-231), a page for each of Poetica's nine variations (D-232). A kitchen is called by its model everywhere; the maker's number stays in the records, the ids and the addresses. Tested on MariaDB and SQLite sites, 638 other pages against `main`, in Chromium at 320 to 1920 px with captured mail; not on a real phone, Safari, Firefox, with a screen reader, nor with Polylang Pro. **Waiting on the owner:** the three merges in that order; then the sixteen new pictures, which the store lacks: copy them into `public/media` and `public/media-widths` and run `upload-images.bat`; deploying is his. **Next for kitchens:** the first pin of `kitchen-product` in a small pull request; then take the picture bridge out of `blueprint.json` and `tests/preview/`. #160 (accessories) changes some of the same files: whichever is merged second needs `main` merged into it and its locks pinned again.
+Updated 2026-12-26, Athens time, on the branch `kitchens-3-variation`: **the kitchens' three pages are built from the design of #159**, from the owner's brief of the same day, in three pull requests that stand on one another: the model's page and what the three share (D-230), the Kitchens page (D-231), a page for each of Poetica's nine variations (D-232). A kitchen is called by its model everywhere; the maker's number stays in the records, the ids and the addresses. Tested on MariaDB and SQLite sites, 638 other pages against `main` (before #160), in Chromium at 320 to 1920 px with captured mail; not on a real phone, Safari, Firefox, with a screen reader, nor with Polylang Pro. **Waiting on the owner:** the three merges in that order; then the sixteen new pictures, which the store lacks: copy them into `public/media` and `public/media-widths` and run `upload-images.bat`; deploying is his. **Next for kitchens:** the first pin of `kitchen-product` in a small pull request; then take the picture bridge out of `blueprint.json` and `tests/preview/`. #160 (accessories) was merged first and is in these three.
 
 ## Phase
 
@@ -39,7 +39,7 @@ on (D-210).
 
 - **v2 is on `main`** (#97). Work starts from `main`; `release/v2` is finished. Its rollback is in `docs/v1-archive.md`.
 - **Redesigned in v2 and locked:** the frame, home, brand pages, Moodboards, tap collection (D-184), tiles category (D-186),
-  the kitchens' three pages (D-230 to D-232), and the collection page (D-181), which draws every other category's collections since D-216; natural materials (D-226), parquet (D-227) and sunbreaks (D-228) are on the tiles' picker.
+  the kitchens' three pages (D-230 to D-232), and the collection page (D-181), which draws every other category's collections since D-216; natural materials (D-226), parquet (D-227) and sunbreaks (D-228) are on the tiles' picker; accessories' category is on the tiles' page (D-229).
 - **Locked, still with a v1 body in the v2 frame:** the tile product sheet, the tap product and category, and the
   sanitary pages until #141 is merged.
 - **Built from the records and locked:** the bathroom furniture category (D-211, D-213), in its own files since D-222.
@@ -72,6 +72,8 @@ on (D-210).
 - **The finish layer is over every page** (D-214): a family built or redesigned later adds its opener to the list in `finish.css` (`afd-photo`,
   once on a page) and its picture frames to `FRAMES`, `SLIDES` or `PHOTOS` in `finish.js`. To see a page without the
   layer, empty `AFOIDELI_FINISH`. `tests/browser/finish.mjs` holds it.
+- **Accessories' groups, types and finishes are one list** (D-229): `AFOIDELI_LCAT_LINES` and `AFOIDELI_LCAT_FINISHES` in the plugin's `families/catalogue-category.php`.
+  Change it, raise the mapping's `version`, import: the menu, the line and the filters follow. The page runs `tile-category.js`: a change there is accessories' too.
 - **A family is written on the base** (D-115): `docs/architecture.md`, "How a family is built". The base is pinned by
   the tile collection's lock, so a change to `inc/family.php` needs that lock pinned again. Ten one-line aliases of
   earlier names (`afoideli_tc_*`) at its end are called by nothing and can go with the next change to the base.

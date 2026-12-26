@@ -983,6 +983,7 @@ dialog.fm::backdrop { background: rgb(22 18 14 / 48%); }
 .fm-sub ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; padding-bottom: 10px; }
 .fm :is(.fm-sub a, .fm-more ul a) { display: flex; align-items: center; min-height: 40px; font-size: 15px; font-weight: 400; color: var(--muted-on-reference); }
 .fm :is(.fm-sub a, .fm-more ul a):hover { color: var(--ink); }
+.fm .fm-sub a[aria-current] { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
 .fm-more { grid-column: 1 / -1; border-top: 1px solid var(--line); margin-top: 8px; }
 .fm .fm-more > summary { display: flex; align-items: center; gap: 12px; min-height: var(--size-touch); list-style: none; font-size: 15px; font-weight: 400; color: var(--muted-on-reference); }
 .fm-more ul { display: flex; flex-wrap: wrap; gap: 0 28px; }

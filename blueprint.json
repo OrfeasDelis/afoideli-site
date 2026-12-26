@@ -175,6 +175,22 @@
 			"command": "wp afd import --collection=tubes-terre"
 		},
 		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=decor-walther-crystal"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=decor-walther-stone"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=decor-walther-brownie"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --type=product --only=zucchetti-r97778,zucchetti-z95030,zucchetti-z95340,zucchetti-z95345,zucchetti-zad813,zucchetti-zad815,zucchetti-zad855,zucchetti-zad856,zucchetti-zaf120,zucchetti-zaf121,zucchetti-zaf122,zucchetti-zaf125,zucchetti-zaf126,zucchetti-zaf132,zucchetti-zaf133,zucchetti-zaf134,zucchetti-zaf135,zucchetti-zaf150,zucchetti-zaf151"
+		},
+		{
 			"step": "runPHP",
 			"code": "<?php require '/wordpress/wp-load.php'; delete_transient( 'pll_activation_redirect' );"
 		},

@@ -2,9 +2,9 @@
   "id": "tile-category",
   "title": "Tiles category page",
   "state": "locked",
-  "version": 13,
+  "version": 14,
   "lockedOn": "2026-12-15",
-  "decision": "D-221",
+  "decision": "D-229",
   "specification": "docs/design/pages/TILE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -88,14 +88,14 @@
     }
   },
   "pins": {
-    "docs/locks/tile-category.md": "b15e1c9447182c2ebf3ad0e9fa97d20f0640fe3f837c05323b4f9ad2fb2583b1",
+    "docs/locks/tile-category.md": "f385671cdad4694d6cfd9a05ac75ca183a6ad5c4473c3b732ed933c24578466f",
     "docs/design/pages/TILE_CATEGORY.md": "102b4b6250e9ffed4a79813b4e2340a969993b3f37665b7781dc77df5253177f",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "1e6298c3154a45c4ea8914f443626fbdd796aeb2745c0122446a7d68907acb07",
-    "web/wp-content/themes/afoideli/inc/tile-category.php": "5601122b3969cea129fafd9127a96a19a42963695cd15730ede15da0b1b3d9e3",
+    "web/wp-content/themes/afoideli/inc/tile-category.php": "06b37e43d71348879497376c976a112a63c5b446f6a478652625f6f103f2d297",
     "web/wp-content/themes/afoideli/views/tile-category.php": "f049c32a2d93f80b62eb4124fdea26703cfec83b0b53ec4511594a335f6411f0",
     "web/wp-content/themes/afoideli/views/tile-category-card.php": "fc8292372cd214c3a302ee220970db2118f23dbdeff535900dd3d5568f7ae62e",
     "web/wp-content/themes/afoideli/assets/css/tile-category.css": "840f1ceae0a0cef3e1834e2dd15471ef2cffe554f03902a2f54903872b9917fb",
-    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "09b02825dbd3797fc5346f2b75337aa8daafcc5df53bcd6c6ad3575c4716089b"
+    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "4bf597569e23bec6c638da249c036507d525fa69036e8609bfa82c0f724ab162"
   },
   "history": [
     {
@@ -175,6 +175,12 @@
       "date": "2026-12-24",
       "decision": "D-221",
       "note": "opens on a room, filters in place, rooms or materials"
+    },
+    {
+      "version": 14,
+      "date": "2026-12-26",
+      "decision": "D-229",
+      "note": "The script and the opener's draw serve accessories too; no tile page changes (D-229)"
     }
   ]
 }
