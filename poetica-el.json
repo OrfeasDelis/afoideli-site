@@ -1,0 +1,129 @@
+{
+ "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+ "landingPage": "/collections/scavolini-poetica/",
+ "preferredVersions": {
+  "php": "8.3",
+  "wp": "latest"
+ },
+ "features": {
+  "networking": true
+ },
+ "steps": [
+  {
+   "step": "defineWpConfigConsts",
+   "consts": {
+    "WP_ENVIRONMENT_TYPE": "staging",
+    "AFD_CONTENT_DIR": "/tmp/afoideli-data/content"
+   }
+  },
+  {
+   "step": "writeFiles",
+   "writeToPath": "/tmp/afoideli-data/content",
+   "filesTree": {
+    "resource": "git:directory",
+    "url": "https://github.com/OrfeasDelis/afoideli-site",
+    "ref": "kitchens-3-variation",
+    "refType": "branch",
+    "path": "content"
+   }
+  },
+  {
+   "step": "writeFiles",
+   "writeToPath": "/tmp/afoideli-data/schema",
+   "filesTree": {
+    "resource": "git:directory",
+    "url": "https://github.com/OrfeasDelis/afoideli-site",
+    "ref": "kitchens-3-variation",
+    "refType": "branch",
+    "path": "schema"
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "polylang"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "git:directory",
+    "url": "https://github.com/OrfeasDelis/afoideli-site",
+    "ref": "kitchens-3-variation",
+    "refType": "branch",
+    "path": "web/wp-content/plugins/afoideli-core"
+   },
+   "options": {
+    "activate": true,
+    "targetFolderName": "afoideli-core"
+   }
+  },
+  {
+   "step": "wp-cli",
+   "command": "wp afd setup"
+  },
+  {
+   "step": "wp-cli",
+   "command": "wp afd import --type=taxonomy,site,showroom"
+  },
+  {
+   "step": "wp-cli",
+   "command": "wp afd import --collection=scavolini-poetica"
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/wp-load.php'; delete_transient( 'pll_activation_redirect' );"
+  },
+  {
+   "step": "installTheme",
+   "themeData": {
+    "resource": "git:directory",
+    "url": "https://github.com/OrfeasDelis/afoideli-site",
+    "ref": "kitchens-3-variation",
+    "refType": "branch",
+    "path": "web/wp-content/themes/afoideli"
+   },
+   "options": {
+    "activate": true,
+    "targetFolderName": "afoideli"
+   }
+  },
+  {
+   "step": "writeFiles",
+   "writeToPath": "/wordpress/afd-preview-media/rooms",
+   "filesTree": {
+    "resource": "git:directory",
+    "url": "https://github.com/OrfeasDelis/afoideli-site",
+    "ref": "kitchens-3-variation",
+    "refType": "branch",
+    "path": "docs/design/proposals/catalogue-category/kitchens/images"
+   }
+  },
+  {
+   "step": "writeFiles",
+   "writeToPath": "/wordpress/afd-preview-media/doors",
+   "filesTree": {
+    "resource": "git:directory",
+    "url": "https://github.com/OrfeasDelis/afoideli-site",
+    "ref": "kitchens-3-variation",
+    "refType": "branch",
+    "path": "docs/design/proposals/kitchen-collection/photos"
+   }
+  },
+  {
+   "step": "writeFiles",
+   "writeToPath": "/wordpress/wp-content/mu-plugins",
+   "filesTree": {
+    "resource": "git:directory",
+    "url": "https://github.com/OrfeasDelis/afoideli-site",
+    "ref": "kitchens-3-variation",
+    "refType": "branch",
+    "path": "tests/preview"
+   }
+  }
+ ]
+}
