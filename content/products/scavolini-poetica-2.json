@@ -150,8 +150,8 @@
       "width": 1200,
       "height": 899,
       "alt": {
-        "el": "Poetica 2: γραμμική σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash και Pecan Ash με ριγέ σατινέ γυαλί",
-        "en": "Poetica 2: linear composition, Rice Ash and Pecan Ash wooden frame doors with Satin finish Ribbed glass"
+        "el": "Poetica: γραμμική σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash και Pecan Ash με ριγέ σατινέ γυαλί",
+        "en": "Poetica: linear composition, Rice Ash and Pecan Ash wooden frame doors with Satin finish Ribbed glass"
       },
       "caption": {
         "el": "Γραμμική σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash και Pecan Ash με ριγέ σατινέ γυαλί",
@@ -175,12 +175,12 @@
   ],
   "media": {
     "card": {
-      "src": "/media/scavolini/scavolini-poetica-2/3b69865f-poetica-pag-22-23.webp",
-      "width": 1200,
-      "height": 899,
+      "src": "/media/scavolini/scavolini-poetica-2/room.webp",
+      "width": 2200,
+      "height": 1275,
       "alt": {
-        "el": "Poetica 2: γραμμική σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash και Pecan Ash με ριγέ σατινέ γυαλί",
-        "en": "Poetica 2: linear composition, Rice Ash and Pecan Ash wooden frame doors with Satin finish Ribbed glass"
+        "el": "Poetica · Γραμμική · Rice Ash · Breccia Medicea",
+        "en": "Poetica · Linear · Rice Ash · Breccia Medicea"
       },
       "rights": "cleared",
       "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
@@ -190,5 +190,42 @@
   "doors": [
     "rice-ash-scav-1028-anta-telaio-legno-sp-2-3-cm",
     "pecan-ash-scav-1029-anta-telaio-legno-vetro-millerighe-sp-2-3-cm"
-  ]
+  ],
+  "kitchen": {
+    "palette": [
+      "Rice Ash",
+      "Breccia Medicea"
+    ],
+    "points": {
+      "image": "/media/scavolini/scavolini-poetica-2/room.webp",
+      "at": [
+        {
+          "x": 26,
+          "y": 35,
+          "part": "door",
+          "materials": [
+            {
+              "door": "ribbed-glass"
+            }
+          ]
+        },
+        {
+          "x": 19,
+          "y": 63,
+          "part": "worktop",
+          "materials": [
+            "Breccia Medicea"
+          ]
+        },
+        {
+          "x": 63,
+          "y": 53,
+          "part": "door",
+          "materials": [
+            "Rice Ash"
+          ]
+        }
+      ]
+    }
+  }
 }

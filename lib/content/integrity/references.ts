@@ -140,6 +140,62 @@ function checkProductDoors(content: ContentSet, index: ContentIndex): Problem[] 
   });
 }
 
+/** The legend's lines a part of a kitchen is read from: its key facts by their English label, or its features by a word. */
+const KITCHEN_SOURCES = { door: "door material", doors: "door material", worktop: "worktop" } as const;
+
+/**
+ * A kitchen's finishes and points say what its own legend says (D-230): each finish of the palette is printed in one of its
+ * facts, each material of a point in the fact of its part, a close-up it names is one of its collection's whose colours its
+ * `doors` name, and the points lie on the photograph the record shows. A collection's `detail` is one of its close-ups.
+ */
+function checkKitchens(content: ContentSet, index: ContentIndex): Problem[] {
+  const printed = (value: unknown): string => (typeof value === "string" ? value : value !== null && typeof value === "object" && "en" in value ? String(value.en) : "").toLowerCase();
+  const problems = content.entities.collection.flatMap(({ file, data }) =>
+    data.kitchen?.detail === undefined || (data.doorDetails ?? []).some((door) => door.id === data.kitchen?.detail)
+      ? []
+      : [problem(file, ["kitchen", "detail"], "rule-3", `"${data.kitchen.detail}" is not one of the collection's doorDetails (D-230)`)],
+  );
+  for (const { file, data } of content.entities.product) {
+    if (data.kitchen === undefined) continue;
+    const collection = data.collection === null ? undefined : index.entities.collection.get(data.collection);
+    const facts = (data.keyFacts ?? []).map((fact) => ({ label: printed(fact.label).trim(), value: printed(fact.value) }));
+    const features = (data.features ?? []).map(printed);
+    const legend = [...facts.map((fact) => fact.value), ...features].join("\n");
+    data.kitchen.palette.forEach((name, i) => {
+      if (!legend.includes(name.toLowerCase())) problems.push(problem(file, ["kitchen", "palette", i], "rule-2", `"${name}" is not printed in the kitchen's own legend (D-230)`));
+    });
+    const points = data.kitchen.points;
+    if (points === undefined) continue;
+    if (points.image !== data.media.card?.src) problems.push(problem(file, ["kitchen", "points", "image"], "rule-2", "the points were placed on another photograph than media.card (D-230)"));
+    points.at.forEach((point, i) => {
+      const source = point.part === "breakfast" ? features.filter((line) => line.includes("breakfast")).join("\n") : facts.filter((fact) => fact.label === KITCHEN_SOURCES[point.part as keyof typeof KITCHEN_SOURCES]).map((fact) => fact.value).join("\n");
+      point.materials.forEach((material, j) => {
+        const holds =
+          typeof material === "string"
+            ? source.includes(material.toLowerCase())
+            : (collection?.doorDetails ?? []).some((door) => door.id === material.door && door.colours.some((colour) => (data.doors ?? []).includes(colour)));
+        if (!holds) problems.push(problem(file, ["kitchen", "points", "at", i, "materials", j], "rule-2", `${JSON.stringify(material)} is not in the legend's line for the ${point.part} (D-230)`));
+      });
+    });
+  }
+  const page = content.navigation?.data.kitchens;
+  if (content.navigation && page) {
+    const asked: [readonly (string | number)[], string][] = [
+      ...page.cover.map((view, i): [readonly (string | number)[], string] => [["cover", i, "product"], view.product]),
+      ...Object.entries(page.layouts).map(([layout, plan]): [readonly (string | number)[], string] => [["layouts", layout, "product"], plan.product]),
+      ...(page.invitation.product === undefined ? [] : [[["invitation", "product"], page.invitation.product] as [readonly (string | number)[], string]]),
+    ];
+    for (const [path, id] of asked) {
+      // A kitchen that is gone is passed over by the page; tests/content/kitchen-doors.test.ts holds the repository's own picks.
+      const product = index.entities.product.get(id);
+      if (product === undefined) continue;
+      const category = product.category ?? (product.collection ? index.entities.collection.get(product.collection)?.category : undefined);
+      if (category !== "kitchens") problems.push(problem(content.navigation.file, ["kitchens", ...path], "rule-2", `"${id}" is not a kitchen (D-230)`));
+    }
+  }
+  return problems;
+}
+
 export function checkReferences(content: ContentSet, entries: readonly RecordEntry[], index: ContentIndex): Problem[] {
   const categories = content.categories?.data ?? null;
   return [
@@ -150,5 +206,6 @@ export function checkReferences(content: ContentSet, entries: readonly RecordEnt
     ...checkAlsoIn(content, categories),
     ...checkProductSubs(content, index, categories),
     ...checkProductDoors(content, index),
+    ...checkKitchens(content, index),
   ];
 }

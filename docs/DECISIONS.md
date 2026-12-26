@@ -9,6 +9,36 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-230 · 2026-12-26 · Kitchens: one model name, nine selections, and a model's page of its variations
+
+**Decided by the owner**, by merging the design of #159 at 1076dcb and in his build brief of 26 December 2026: "Whatever we design here is final." And: "Keep one model
+name and nine distinct selections." "Never display numbered names such as “Poetica 1” or “Poetica 3.1”." "Show only the collection highlights." "Leave production untouched."
+Merging the pull request approves the build. The question of the design's notes, section 8, is settled: the invitation to bring a floor plan stays.
+
+It replaces D-196 to D-198 for what the kitchen collection's page shows, and for kitchens D-216's strip of other collections at its end. The Kitchens page and a variation's page follow in D-231 and D-232.
+
+1. **A kitchen's public name** is its model's: the collection's name. One is told from another by its photograph, its layout and its two finishes. The maker's number stays in the record's
+   `name`, its id, its slug and its address, and is shown nowhere. One rule, `afoideli-core/inc/kitchens.php`, for cards, search, saved list, enquiry labels and email, boards, titles, structured
+   data and WordPress's own post titles. Kitchens alone.
+2. **The two finishes are the kitchen's own** (`kitchen.palette`): `npm run content:check` refuses one its legend does not print. The owner's matrix of the nine holds against the records.
+3. **The model's page** opens on every variation; a layout is a choice of the page and of its address (`?layout=corner`), kept from search engines. The older addresses that lead to a
+   variation's place on the page (`#scavolini-poetica-3-1`) still do.
+4. **Four selected materials**, the same section on the model and on every variation, from `doorDetails` in the record's order: a close-up and a name.
+5. **Out of the pages, kept in the records:** codes, door words, thicknesses, cabinet modules, the finish catalogue, the list of rooms of a door, the documents.
+6. **The words are Afoi Deli's**, approved with the design: `kitchen.lead` and `kitchen.intro` of the collection, `kitchens` of `content/site/navigation.json` for the Kitchens page.
+
+**Decided by the build, for the owner:**
+
+- A list saved before today is shown by the new names, in the language of the page, through one small public answer (`/wp-json/afd/v1/kitchens`). What the browser stores is not rewritten.
+- `media.card` of the nine is now the catalogue's whole photograph, which the design uses and the points stand on. The maker's web pictures stay in each `gallery`; the home's picture is unchanged.
+- The boards' choices of Poetica's finishes lose the number too; nothing else of Moodboards changes.
+- The band offers a kitchen two kinds of request, information and a showroom visit: a new optional `types` of the shared band; every other page keeps its four. The
+  band's heading is the design's, «Να το δούμε μαζί;» (`heading`, optional too). Its look stays the site's own on every page.
+- The router lets a family's page answer before the pack's redirect where the family says so (`native`). Nothing says so yet: a variation's page does, in D-232. Until that is merged
+  a variation's card leads back to its place on the model's page.
+- **Sixteen new pictures** (nine rooms, the upright garden view, the arched room, the counter by the window, four close-ups) are the design's own files, byte for byte, under `/media/scavolini/`. They
+  are in the picture list; the store has them once the owner runs `upload-images.bat`. Until then the pages show the pending frame, but for the preview links, which take them from the design's folder.
+
 ## D-229 · 2026-12-26 · Accessories are browsed as the tiles, by one list of groups, types and finishes
 
 **Decided by the owner**, by merging the design of #157 at 9ea0d4c and in his build brief of 26 December 2026: "fix accessories to share the same navigation and

@@ -30,6 +30,7 @@ const AFOIDELI_LISTING_ENGINE = 2;
 
 require_once __DIR__ . '/listing/values.php';
 require_once __DIR__ . '/listing/groups.php';
+require_once __DIR__ . '/kitchens.php';
 
 /**
  * The listing tables' names, with the site's prefix.
@@ -775,6 +776,34 @@ function afoideli_listing_card( string $family, array $list, string $lang, strin
 		return null;
 	}
 	return afoideli_listing_cards( array( $id ), $kind )[0] ?? null;
+}
+
+/**
+ * Several cards of a family's build in a language by their records' ids, in the order of the ids; those it does not hold
+ * are left out. Two reads, however many are asked (D-230: the saved list's kitchens).
+ *
+ * @param string   $family A family.
+ * @param array    $list   afoideli_listing_list() of a page of it.
+ * @param string   $lang   "el" or "en".
+ * @param string   $kind   A kind of the family.
+ * @param string[] $uids   The records' ids, at most 96.
+ * @return array<int, array>
+ */
+function afoideli_listing_cards_by_uid( string $family, array $list, string $lang, string $kind, array $uids ): array {
+	global $wpdb;
+	$uids = array_slice( array_values( array_unique( array_map( 'strval', $uids ) ) ), 0, 96 );
+	if ( array() === $uids ) {
+		return array();
+	}
+	$t     = afoideli_listing_tables();
+	$marks = implode( ',', array_fill( 0, count( $uids ), '%s' ) );
+	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders -- the table name is the site's own; the rest are placeholders.
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, uid FROM {$t['items']} WHERE build = %d AND family = %s AND lang = %s AND kind = %s AND uid IN ({$marks})", array_merge( array( (int) $list['build'], $family, $lang, $kind ), $uids ) ) );
+	$ids  = array();
+	foreach ( (array) $rows as $row ) {
+		$ids[ (string) $row->uid ] = (int) $row->id;
+	}
+	return afoideli_listing_cards( array_values( array_filter( array_map( static fn( $uid ) => $ids[ $uid ] ?? 0, $uids ) ) ), $kind );
 }
 
 /**

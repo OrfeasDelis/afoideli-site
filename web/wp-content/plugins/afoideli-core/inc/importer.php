@@ -280,12 +280,14 @@ final class Afoideli_Importer {
 					$r['features'] ?? array()
 				);
 				$summary  = isset( $r['summary'] ) ? (string) afoideli_l10n( $r['summary'], $lang ) : '';
+				// WordPress prints a post's title in places no template of ours reaches: a kitchen's carries no number (D-230).
+				$name = afoideli_public_product_name( $r, null, $lang );
 				return array(
-					'title'   => (string) $r['name'],
+					'title'   => $name,
 					'excerpt' => '' !== $summary ? $summary : $type,
 					'content' => $this->html( array( $type, $summary ), $features ),
 					'card'    => array(
-						'name'       => (string) $r['name'],
+						'name'       => $name,
 						'brand'      => $brand,
 						'type'       => $type,
 						'collection' => $r['collection'] ?? null,

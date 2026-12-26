@@ -32,6 +32,8 @@ const TEST_ADDRESSES = [
   ["/collections/zz-test-mix-mute", "/categories/natural-materials"],
   ["/collections/zz-test-kitchen-sparse", "/categories/kitchens"],
   ["/products/zz-test-kitchen-sparse-1", "/categories/kitchens"],
+  ["/collections/zz-test-kitchen-long", "/categories/kitchens"],
+  ...Array.from({ length: 26 }, (_, i) => [`/products/zz-test-kitchen-long-${i + 1}`, "/categories/kitchens"]), // kitchen-collection.mjs
   ...Array.from({ length: SANCOL_TEST_PRODUCTS }, (_, i) => [`/products/zz-test-sanicol-aria-${String(i + 1).padStart(2, "0")}`, "/categories/sanitary"]),
   ...Array.from({ length: 25 }, (_, i) => `zz-test-screen-${String(i).padStart(2, "0")}`).flatMap((id) => [[`/collections/${id}`, "/categories/shading"], [`/products/${id}-m`, "/categories/shading"]]), // sunbreaks.mjs
 ];

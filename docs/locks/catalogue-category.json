@@ -2,9 +2,9 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 13,
+  "version": 14,
   "lockedOn": "2026-12-22",
-  "decision": "D-229",
+  "decision": "D-230",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -130,14 +130,15 @@
         "formats[].format",
         "formats[].codes",
         "keyFacts[].label",
-        "keyFacts[].value"
+        "keyFacts[].value",
+        "kitchen.palette"
       ]
     }
   },
   "pins": {
     "docs/locks/catalogue-category.md": "63c5b6b01ee8d364c7de8f3da88e9b72f23b40a820ff776a3c1993a3c191f2d5",
     "docs/design/pages/CATALOGUE_CATEGORY.md": "905ea5c1c0142c188bdb569d014675ead8cc76641f79f7d957ebd13e88c381ec",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "caf4630253ab9dbefd28915f395f10b3c2c05f3ff4a4de6d825b261fe537ab44",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "bb17c1029c3dba9899ecb5f46ff261c2c02f9f5183b4cee2128208f911d9ef0d",
     "web/wp-content/themes/afoideli/inc/catalogue-category.php": "e7d9acad7e089abaaf537be5499e8628203476597d5bf7ed9cda6b8051a884a4",
     "web/wp-content/themes/afoideli/inc/catalogue-models.php": "dee66a67588e3198714b8107667740cb96cf2a18dbd39619cdb160bf673e90fc",
     "web/wp-content/themes/afoideli/inc/catalogue-lines.php": "134bf75a72d8b241bf7dccec9a77e855429f3615cbe60e0852a337e8f64c95ee",
@@ -234,6 +235,12 @@
       "date": "2026-12-26",
       "decision": "D-229",
       "note": "Each accessory collection's card keeps its own crop; no empty paging line (D-229)"
+    },
+    {
+      "version": 14,
+      "date": "2026-12-26",
+      "decision": "D-230",
+      "note": "a kitchen's card carries its layout and finishes, never the maker's number"
     }
   ]
 }

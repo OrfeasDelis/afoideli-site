@@ -10,6 +10,8 @@
  *   name      the name the band asks about
  *   page      the page's site path, which the server resolves (inc/enquiry/site.php)
  *   showrooms [ { id, name } ]
+ *   types     optional: the kinds of request offered, of the band's four; all where it is left out (D-230)
+ *   heading   optional: the band's visible heading, in place of the site's own (D-230)
  *   consent   the consent sentence of the language
  *   title     the form's visually hidden heading
  *   props     the form state, with a page item for an individual product only
@@ -45,6 +47,9 @@ $afoideli_band_types = array(
 	'project'  => array( 'typeProject', 'typeProjectDesc', 'Μελέτη έργου', 'Επιλογές για ολόκληρο έργο', 'Project study', 'Choices for a whole project' ),
 	'showroom' => array( 'typeShowroom', 'typeShowroomDesc', 'Ραντεβού showroom', 'Συνάντηση με σύμβουλο', 'Showroom appointment', 'Meet an adviser' ),
 );
+if ( ! empty( $afoideli_band['types'] ) ) {
+	$afoideli_band_types = array_intersect_key( $afoideli_band_types, array_flip( $afoideli_band['types'] ) );
+}
 $afoideli_band_roles = array(
 	'homeowner' => array( 'roleHomeowner', 'Ιδιώτης', 'Homeowner' ),
 	'designer'  => array( 'roleDesigner', 'Αρχιτέκτονας ή διακοσμητής', 'Architect or designer' ),
@@ -53,9 +58,9 @@ $afoideli_band_roles = array(
 	'other'     => array( 'roleOther', 'Άλλο', 'Other' ),
 );
 $afoideli_band_product = ! empty( $afoideli_band['props']['context'] );
-$afoideli_band_ask     = $afoideli_band_product
+$afoideli_band_ask     = ! empty( $afoideli_band['heading'] ) ? $afoideli_band['heading'] : ( $afoideli_band_product
 	? str_replace( '{name}', $afoideli_band['name'], $afoideli_band_w( 'site.common.askAbout', 'Ρωτήστε για το {name}', 'Ask about {name}' ) )
-	: $afoideli_band['title'];
+	: $afoideli_band['title'] );
 ?>
 <section class="ad-section site-section--request site-enquiry-band" id="enquiry"><div class="ad-wrap"><div class="ad-enquiry"><div class="ad-stack"><div class="ad-stack site-sechead"><p class="ad-eyebrow"><?php echo esc_html( $afoideli_band_w( 'site.common.enquiry', 'Αίτημα', 'Enquiry' ) ); ?></p><h2 class="ad-h2"><?php echo esc_html( $afoideli_band_ask ); ?></h2></div></div><form class="ad-form site-enquiry--compact" novalidate="" aria-labelledby="<?php echo esc_attr( $afoideli_band_id ); ?>-title" action="#enquiry" enctype="multipart/form-data" method="POST" data-afd-form="enquiry" data-afd="LiveEnquiryForm" data-afd-i="0"><div class="ad-notice ad-notice--error" hidden="" tabindex="-1"><?php echo $afoideli_band_alert; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a fixed icon. ?><div><p class="ad-notice__title"><?php echo esc_html( $afoideli_band_w( 'tpl.enquiryForm.errorSummaryTitle', 'Ελέγξτε τα παρακάτω:', 'Check the following:' ) ); ?></p><ul></ul></div></div><h2 class="ad-sr" id="<?php echo esc_attr( $afoideli_band_id ); ?>-title" tabindex="-1"><?php echo esc_html( $afoideli_band['title'] ); ?></h2><fieldset class="ad-fieldset"><legend><?php echo esc_html( $afoideli_band_w( 'tpl.enquiryForm.typeLegend', 'Τι χρειάζεστε;', 'What do you need?' ) ); ?></legend><div class="ad-choices">
 <?php

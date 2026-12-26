@@ -3732,6 +3732,22 @@
               "rights"
             ],
             "additionalProperties": false
+          },
+          "label": {
+            "type": "object",
+            "properties": {
+              "el": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "el",
+              "en"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -3838,6 +3854,218 @@
         "source",
         "note",
         "rows"
+      ],
+      "additionalProperties": false
+    },
+    "kitchen": {
+      "type": "object",
+      "properties": {
+        "lead": {
+          "type": "object",
+          "properties": {
+            "el": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "el",
+            "en"
+          ],
+          "additionalProperties": false
+        },
+        "intro": {
+          "type": "object",
+          "properties": {
+            "el": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "el",
+            "en"
+          ],
+          "additionalProperties": false
+        },
+        "image": {
+          "type": "object",
+          "properties": {
+            "src": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\/(?!\\/)[^\\s?#\\\\]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "alt": {
+              "type": "object",
+              "properties": {
+                "el": {
+                  "type": "string"
+                },
+                "en": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "el",
+                "en"
+              ],
+              "additionalProperties": false
+            },
+            "caption": {
+              "type": "object",
+              "properties": {
+                "el": {
+                  "type": "string"
+                },
+                "en": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "el",
+                "en"
+              ],
+              "additionalProperties": false
+            },
+            "position": {
+              "type": "string",
+              "pattern": "^[a-z0-9.%\\s-]+$"
+            },
+            "rights": {
+              "type": "string",
+              "enum": [
+                "cleared",
+                "review",
+                "none"
+              ]
+            },
+            "rightsSource": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "credit": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "shown": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "product": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "size": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "ref": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "brand",
+                          "collection",
+                          "product",
+                          "showroom",
+                          "story"
+                        ]
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "product",
+                  "size"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "pdfPage": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "view": {
+              "type": "string",
+              "enum": [
+                "product",
+                "detail"
+              ]
+            }
+          },
+          "required": [
+            "src",
+            "width",
+            "height",
+            "alt",
+            "rights"
+          ],
+          "additionalProperties": false
+        },
+        "detail": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+      },
+      "required": [
+        "lead",
+        "intro"
       ],
       "additionalProperties": false
     },

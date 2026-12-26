@@ -953,12 +953,18 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 		}
 	}
 	$uses  = afoideli_lcat_uses( $record, $parent['sub'] ?? null );
+	// A kitchen shows its model, and its layout with its two finishes; the maker's number only orders it (D-230).
+	$title = $name;
+	if ( AFOIDELI_KITCHENS === $category ) {
+		$title = afoideli_kitchen_model( $record, $parent['name'] ?? '', $lang );
+		$type  = afoideli_kitchen_setting( $record, $lang );
+	}
 	$coded = '' !== $type && in_array( $category, AFOIDELI_LCAT_CODED, true ) && 1 !== preg_match( '/\p{Ll}/u', $name );
 	return array(
 		'card'   => $more + array(
 			'id'      => $record['id'],
 			'slug'    => $record['slug'],
-			'name'    => $coded ? $type : $name,
+			'name'    => $coded ? $type : $title,
 			'brand'   => $brand,
 			'type'    => $coded ? $name : $type,
 			'set'     => (string) ( $parent['name'] ?? '' ),
@@ -970,7 +976,7 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 		) : array() ),
 		'set'    => $set,
 		'subs'   => array_merge( afoideli_lcat_subs( $category, $uses ), '' !== $set ? array( $set ) : array() ),
-		'search' => array( afoideli_listing_plain_key( implode( ' ', array( $brand['name'], $parent['name'] ?? '', $name, $type ) ) ) ),
+		'search' => array( afoideli_listing_plain_key( implode( ' ', array( $brand['name'], $parent['name'] ?? '', $title, $type ) ) ) ),
 		'rows'   => $listed ? array( $row ) : array(),
 		'sort'   => array(
 			'order'    => $order,
@@ -1043,7 +1049,7 @@ function afoideli_lcat_rank( array $members, string $lang ): array {
 return array(
 	'family'    => 'catalogue-category',
 	'category'  => 'all',
-	'version'   => 7,
+	'version'   => 8,
 	'page_type' => 'list',
 	'kinds'     => array(
 		'collection' => 'collection',
@@ -1119,7 +1125,7 @@ return array(
 	'reads'     => array(
 		'brand'      => array( 'name' ),
 		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'alsoIn', 'order', 'summary', 'media.card', 'media.hero', 'colours[].id', 'colours[].name', 'colours[].note', 'colours[].swatch', 'colours[].status', 'colours[].desc', 'coverColours', 'lead', 'technical', 'formats', 'formatLegend', 'grades', 'keyFacts' ),
-		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'order', 'imageMode', 'media.card', 'subs', 'gallery', 'finishes[].id', 'finishes[].name', 'finishes[].status', 'finishes[].separate', 'finishes[].image', 'finishes[].note', 'formats[].format', 'formats[].codes', 'keyFacts[].label', 'keyFacts[].value' ),
+		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'order', 'imageMode', 'media.card', 'subs', 'gallery', 'finishes[].id', 'finishes[].name', 'finishes[].status', 'finishes[].separate', 'finishes[].image', 'finishes[].note', 'formats[].format', 'formats[].codes', 'keyFacts[].label', 'keyFacts[].value', 'kitchen.palette' ),
 	),
 	'prepare'   => 'afoideli_lcat_prepare',
 	'project'   => 'afoideli_lcat_project',

@@ -142,8 +142,8 @@
       "width": 1200,
       "height": 749,
       "alt": {
-        "el": "Poetica 5: γωνιακή σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash, ξύλινες πόρτες με πλαίσιο Iron Grey Ash και Rice Ash με ριγέ σατινέ γυαλί",
-        "en": "Poetica 5: corner composition, Rice Ash wooden frame doors, Iron Grey Ash and Rice Ash wooden frame doors with Satin finish Ribbed glass"
+        "el": "Poetica: γωνιακή σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash, ξύλινες πόρτες με πλαίσιο Iron Grey Ash και Rice Ash με ριγέ σατινέ γυαλί",
+        "en": "Poetica: corner composition, Rice Ash wooden frame doors, Iron Grey Ash and Rice Ash wooden frame doors with Satin finish Ribbed glass"
       },
       "caption": {
         "el": "Γωνιακή σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash, ξύλινες πόρτες με πλαίσιο Iron Grey Ash και Rice Ash με ριγέ σατινέ γυαλί",
@@ -167,12 +167,12 @@
   ],
   "media": {
     "card": {
-      "src": "/media/scavolini/scavolini-poetica-5/b814b8f3-poetica-pag-64-65.webp",
-      "width": 1200,
-      "height": 749,
+      "src": "/media/scavolini/scavolini-poetica-5/room.webp",
+      "width": 2200,
+      "height": 1276,
       "alt": {
-        "el": "Poetica 5: γωνιακή σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash, ξύλινες πόρτες με πλαίσιο Iron Grey Ash και Rice Ash με ριγέ σατινέ γυαλί",
-        "en": "Poetica 5: corner composition, Rice Ash wooden frame doors, Iron Grey Ash and Rice Ash wooden frame doors with Satin finish Ribbed glass"
+        "el": "Poetica · Γωνιακή · Iron Grey Ash · Pietra Beige",
+        "en": "Poetica · Corner · Iron Grey Ash · Pietra Beige"
       },
       "rights": "cleared",
       "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
@@ -183,5 +183,53 @@
     "rice-ash-scav-1028-anta-telaio-legno-sp-2-3-cm",
     "iron-grey-ash-scav-1030-anta-telaio-legno-sp-2-3-cm",
     "rice-ash-scav-1028-anta-telaio-legno-vetro-millerighe-sp-2-3-cm"
-  ]
+  ],
+  "kitchen": {
+    "palette": [
+      "Iron Grey Ash",
+      "Pietra Beige"
+    ],
+    "points": {
+      "image": "/media/scavolini/scavolini-poetica-5/room.webp",
+      "at": [
+        {
+          "x": 23,
+          "y": 29,
+          "part": "door",
+          "materials": [
+            {
+              "door": "ribbed-glass"
+            }
+          ]
+        },
+        {
+          "x": 48,
+          "y": 52,
+          "part": "worktop",
+          "materials": [
+            "Pietra Beige"
+          ]
+        },
+        {
+          "x": 83,
+          "y": 49,
+          "part": "door",
+          "materials": [
+            "Iron Grey Ash"
+          ]
+        }
+      ]
+    },
+    "detail": {
+      "src": "/media/scavolini/scavolini-poetica-5/detail.webp",
+      "width": 1966,
+      "height": 1256,
+      "alt": {
+        "el": "Στρογγυλεμένος πάγκος δίπλα στο παράθυρο της Poetica",
+        "en": "Curved counter by the window in Poetica"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  }
 }
