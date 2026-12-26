@@ -9,6 +9,38 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-229 · 2026-12-26 · Mirrors on the tiles' page, by kind and by what the maker documents
+
+**Decided by the owner**, by merging the design of #158 and in his build brief of 26 December 2026: "Same navigation and layout as tiles, normalize
+categories and filters as well." And: "Use Collage and additional official mirror references for this design only." Merging the pull request approves the build.
+
+It replaces D-216 for the mirrors' category page alone. The fourteen primary categories, the furniture catalogue and every other category stay.
+
+1. **One page, two states.** `/categories/mirrors/` stands on the tiles' opener, line, tools, cards, sheet and script (`AFOIDELI_LCAT_BY_KIND`). Each control shows only where it
+   offers a choice: the line and the menu's fold from two kinds, a filter where it narrows, the second view where a collection has a model. With Collage alone it is one
+   photograph, the collection, its maker's profile and the way to its 21 codes.
+2. **One kind each, from evidence**: a cabinet, else a shelf of its own, else a decorative piece, else its one way of mounting. Kinds and filters are written once, in both
+   languages and in order (`AFOIDELI_LISTING_PIECES['mirrors']`, `AFOIDELI_LISTING_MIRRORS`); the menu, the line, the filters and the addresses read them.
+   A mirror of no one kind stands in «Όλοι» and `npm run content:check` names it.
+3. **`mirror` is a new, optional part of a collection or a product**: storage, decorative, shape, mounting, lighting, frame, size, the documented `versions` and the source. A
+   filter asks for one version that meets every choice, and counts a model once. What a maker does not say meets no choice. Widths compare in millimetres, at 500, 700 and 900
+   inclusive. Optional, so `schema/VERSION` stays 6. Integrity rule 2: mirrors alone state it.
+4. **A collection without a model of its own is one of the models too**, marked «Συλλογή», so that a view never loses it.
+5. **The codes a maker prints only for a whole collection are references** (`codes` of the record), listed on the collection's page and found by the search, whole and whatever
+   the capitals: `?cod=COLLAGE353W#references`. They are no product, variant, saved item or enquiry item, and no photograph, build, size or light is tied to one.
+6. **The design's eight sample collections are nowhere** in the records, the store, the theme or the search. A populated page is tested on invented records
+   (`tests/fixtures/mirrors.mjs`).
+
+**Decided by the build, for the owner:**
+
+- Collage's record states two things of every mirror in it: decorative, for the printed collages, and a metal frame, which both builds of its data sheet print. The design
+  classed it so. Nothing else about it is stated.
+- The codes are listed on Collage's own page, not on the category's: the address, the search and a later catalogue all lead to one place. They are plain links, not the design's selector.
+- With Collage alone the page names it once more under the photograph, with its summary: without that, the two links would have no place.
+- A mirror product opens on the shared product sheet (D-215), which until now did not list mirrors.
+- A collection filed under another category whose products include a mirror shows that mirror among the models; the collection itself needs `alsoIn: ["mirrors"]`.
+- `media.hero.position` of Collage is `50% 19%`, the design's crop: both printed heads stay in the opener.
+
 ## D-228 · 2026-12-26 · Sunbreaks go straight to the collections, each by model and finish
 
 **Decided by the owner**, by merging the design of #154 at fe6dc21 and in his build brief of 26 December 2026: "Entering Sunbreaks must immediately show a

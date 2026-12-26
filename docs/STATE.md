@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-26, Athens time, on the branch `sunbreaks-v2-build`: **sunbreaks open straight on their collections, each by model and finish (D-228)**, the design of #154, from the owner's brief. `/categories/shading/` shows every collection of every maker with two filters and two views; Icon and Reef, filed under tiles, are listed there too by a new field, `alsoIn`; the three have the tiles' picker by model. Medes, Bloc and Volta are samples of a test only. Tested on SQLite and MariaDB sites and in Chromium at 320 to 1440 px; not on a real phone, Safari, Firefox, with a screen reader, nor with Polylang Pro. **Waiting on the owner:** the merge; deploying is his. **Next for sunbreaks:** the rooms of Emisferi in Light Blue (`ambient-04`) and Brown (`ambient-03`), and of Icon and Reef in Sand and Narrow; records, product identities and pictures for Medes, Bloc and Volta, and Ferrés's brand record. Still open from before: the eight other rooms of Impregnati (the maker's originals, `roomPhoto` in `collected.json`, their widths, his upload, then the sidecar's `settings[]`); his reading of the 42 drafted colour descriptions and of Matheria's nine; photographs and records for outdoor spa and hydromassage bathtubs; Octo X of #143, designed and not built; Itaca's wall-hung WC tracing; the originals of 15 rooms; better pictures of 781821 and 787178; clearance of the two SensiTerre PDFs.
+Updated 2026-12-26, afternoon Athens time, on the branch `mirrors-v2-build`: **mirrors are on the tiles' page, by kind and by what the maker documents (D-229)**, the design of #158, from the owner's brief. With Collage alone the page is one photograph with its links; its 21 codes are listed on its own page and found by the search. The line, the menu's kinds, the seven filters and the two views appear by themselves as records with `mirror` arrive (`docs/design/collect/mirrors.md`), and are tested on invented records only. **Waiting on the owner:** the merge; deploying is his. **Next for mirrors:** the code photographs of Collage from Antonio Lupi, which build each code has, and records of mirrors sold on their own. Still open from before: for sunbreaks, the rooms of Emisferi in Light Blue (`ambient-04`) and Brown (`ambient-03`), and of Icon and Reef in Sand and Narrow; records, product identities and pictures for Medes, Bloc and Volta, and Ferrés's brand record; the eight other rooms of Impregnati (the maker's originals, `roomPhoto` in `collected.json`, their widths, his upload, then the sidecar's `settings[]`); his reading of the 42 drafted colour descriptions and of Matheria's nine; photographs and records for outdoor spa and hydromassage bathtubs; Octo X of #143, designed and not built; Itaca's wall-hung WC tracing; the originals of 15 rooms; better pictures of 781821 and 787178; clearance of the two SensiTerre PDFs.
 
 ## Phase
 
@@ -39,12 +39,12 @@ No lock is a draft. What is being built is in the open pull requests on GitHub, 
 
 - **v2 is on `main`** (#97). Work starts from `main`; `release/v2` is finished. Its rollback is in `docs/v1-archive.md`.
 - **Redesigned in v2 and locked:** the frame, home, brand pages, Moodboards, tap collection (D-184), tiles category (D-186),
-  kitchen collection (D-205), and the collection page (D-181), which draws every other category's collections since D-216; natural materials (D-226), parquet (D-227) and sunbreaks (D-228) are on the tiles' picker.
+  kitchen collection (D-205), and the collection page (D-181), which draws every other category's collections since D-216; natural materials (D-226), parquet (D-227) and sunbreaks (D-228) are on the tiles' picker; the mirrors' category (D-229) is on the tiles category's page.
 - **Locked, still with a v1 body in the v2 frame:** the tile product sheet, the tap product and category, and the
   sanitary pages until #141 is merged.
 - **Built from the records and locked:** the bathroom furniture category (D-211, D-213), in its own files since D-222.
 - **Not built:** a product page of their own for furniture, wall panels, accessories, radiators, wellness and shading: they are
-  on the tile product's sheet (D-215). Mirrors, parquet and natural materials have no product; shower enclosures have no record.
+  on the tile product's sheet (D-215). A mirror would open on that sheet too (D-229). Mirrors, parquet and natural materials have no product; shower enclosures have no record.
 
 ### What the next session needs to know
 
@@ -213,7 +213,7 @@ One line each. The full text is in [`docs/state/open-questions.md`](state/open-q
 | 38 | The tap product's build | Built, his to change |
 | 39 | Aurelia's English names, Fima's capitals | **Open** |
 | 40 | The coverage report's choices | Built, his to change |
-| 41 | Order of accessories, radiators and mirrors | **Open**; the radiator collection is built |
+| 41 | Order of accessories, radiators and mirrors | **Open** for accessories and radiators; mirrors are built (D-229), the radiator collection too |
 | 42 | Pages that are not categories | Home, brands and search are locked; showrooms, the collections index and the spaces are **open** |
 | 43, 44 | Where "what to collect" waits; its proposals | **Open**, decided with each family |
 | 45 | Data questions of the survey | **Open** |

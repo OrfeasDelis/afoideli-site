@@ -2,9 +2,9 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 13,
+  "version": 14,
   "lockedOn": "2026-12-14",
-  "decision": "D-221",
+  "decision": "D-229",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -134,7 +134,7 @@
   "pins": {
     "docs/locks/product-sheet.md": "5a3e3838f4e9a52e0867f39cbbe8452c03a57e2e2420040d73c665358b55b2f3",
     "docs/design/pages/PRODUCT_SHEET.md": "7ec1523de865c197f4019f283fc3d5aa28dc2b6f5d6165e01f6cb389d13d1fbd",
-    "web/wp-content/themes/afoideli/inc/product-sheet.php": "00b4198a4e2698334e69f31189d61458089a0c7d9b02dce0a0bc98fda07dde18",
+    "web/wp-content/themes/afoideli/inc/product-sheet.php": "615ea8bbb0f8cb85150e4d4539e2ae9eed12129c81fb8d76f2a69640d1cebb9d",
     "web/wp-content/themes/afoideli/inc/product-look.php": "45e77acebd9ba72d8913bc848210d869f26dd4567541d59e1be6542321bf0ab3",
     "web/wp-content/themes/afoideli/views/product-sheet.php": "c1b5af665bcc3b2b8e9ae27983113a50cfe84f4184b9b5d956796fe2927e95d4",
     "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "971b587e8f29ffb1be5ee839c89cc96286a6fa612c8f8856b54a5f2b8e871906",
@@ -218,6 +218,12 @@
       "date": "2026-12-24",
       "decision": "D-221",
       "note": "tile decors open in their collection"
+    },
+    {
+      "version": 14,
+      "date": "2026-12-26",
+      "decision": "D-229",
+      "note": "A mirror's page is the shared product sheet"
     }
   ]
 }
