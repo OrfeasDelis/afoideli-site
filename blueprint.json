@@ -211,39 +211,6 @@
 				"activate": true,
 				"targetFolderName": "afoideli"
 			}
-		},
-		{
-			"step": "writeFiles",
-			"writeToPath": "/wordpress/afd-preview-media/rooms",
-			"filesTree": {
-				"resource": "git:directory",
-				"url": "https://github.com/OrfeasDelis/afoideli-site",
-				"ref": "main",
-				"refType": "branch",
-				"path": "docs/design/proposals/catalogue-category/kitchens/images"
-			}
-		},
-		{
-			"step": "writeFiles",
-			"writeToPath": "/wordpress/afd-preview-media/doors",
-			"filesTree": {
-				"resource": "git:directory",
-				"url": "https://github.com/OrfeasDelis/afoideli-site",
-				"ref": "main",
-				"refType": "branch",
-				"path": "docs/design/proposals/kitchen-collection/photos"
-			}
-		},
-		{
-			"step": "writeFiles",
-			"writeToPath": "/wordpress/wp-content/mu-plugins",
-			"filesTree": {
-				"resource": "git:directory",
-				"url": "https://github.com/OrfeasDelis/afoideli-site",
-				"ref": "main",
-				"refType": "branch",
-				"path": "tests/preview"
-			}
 		}
 	]
 }
